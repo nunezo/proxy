@@ -1,0 +1,19 @@
+{
+  "name": "valentino",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-mux": "2.1.8",
+    "@mercuryworkshop/epoxy-transport": "2.1.29",
+    "@titaniumnetwork-dev/ultraviolet": "3.2.10",
+    "express": "5.2.1",
+    "@mercuryworkshop/wisp-js": "0.5.4"
+  }
+}

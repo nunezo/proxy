@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f6">
+    <title>Valentino — a softer way to search</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #351c25;
+        --muted: #8d727a;
+        --rose: #ce3655;
+        --rose-dark: #a92342;
+        --pink: #f8dce2;
+        --paper: #fffaf8;
+        --line: #f0e2e3;
+        --sidebar: #fff4f2;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      button, input { font: inherit; }
+      button { color: inherit; }
+
+      .app-shell { display: flex; min-height: 100vh; }
+
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+        display: flex;
+        width: 248px;
+        flex-direction: column;
+        padding: 29px 18px 22px;
+        border-right: 1px solid var(--line);
+        background: var(--sidebar);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 0 0 49px 8px;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -.8px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--rose);
+        color: white;
+        font-family: var(--serif);
+        font-size: 20px;
+        font-style: italic;
+      }
+
+      .side-label {
+        margin: 0 0 11px 12px;
+        color: #b19ba1;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+      }
+
+      .nav-list { display: grid; gap: 5px; }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 45px;
+        padding: 0 13px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: #785d66;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: left;
+        transition: background .18s ease, color .18s ease;
+      }
+
+      .nav-item:hover { background: #fce8e9; color: var(--rose-dark); }
+      .nav-item.active { background: #f9e1e4; color: var(--rose-dark); }
+      .nav-icon { display: grid; width: 19px; place-items: center; font-size: 17px; }
+      .nav-item .soon { margin-left: auto; color: #b89da4; font-size: 10px; font-weight: 500; }
+      .sidebar-spacer { flex: 1; }
+
+      .privacy-card {
+        margin: 17px 2px 0;
+        padding: 15px 14px;
+        border: 1px solid #f1dadd;
+        border-radius: 15px;
+        background: #fff9f7;
+      }
+
+      .privacy-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+      .privacy-dot { width: 8px; height: 8px; border-radius: 50%; background: #73a887; box-shadow: 0 0 0 3px #e6f3e9; }
+      .privacy-card p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 13px 5px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .avatar {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 50%;
+        background: #f3c9d1;
+        color: #8a3448;
+        font-family: var(--serif);
+        font-size: 15px;
+      }
+
+      .profile-name { font-size: 12px; font-weight: 700; }
+      .profile-note { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .profile-more { margin-left: auto; color: #9c828a; font-size: 17px; }
+
+      main {
+        width: calc(100% - 248px);
+        min-height: 100vh;
+        margin-left: 248px;
+        padding: 0 6.1%;
+      }
+
+      .topbar {
+        display: flex;
+        height: 88px;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 27px;
+      }
+
+      .top-link {
+        border: 0;
+        background: none;
+        color: #765d65;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .top-link:hover { color: var(--rose-dark); }
+      .top-link .sparkle { margin-right: 6px; color: var(--rose); }
+      .top-divider { width: 1px; height: 20px; background: var(--line); }
+      .top-avatar { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #f0ccd3; border-radius: 50%; color: var(--rose); font-family: var(--serif); font-size: 15px; }
+
+      .content { width: min(900px, 100%); margin: 48px auto 0; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 19px;
+        color: var(--rose);
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before { width: 23px; height: 1px; background: #db7890; content: ""; }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(42px, 5vw, 65px);
+        font-weight: 400;
+        letter-spacing: -2px;
+        line-height: 1.08;
+      }
+
+      h1 em { color: var(--rose); font-weight: 400; }
+      .intro { margin: 17px 0 31px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+      .search-box {
+        display: flex;
+        min-height: 66px;
+        align-items: center;
+        gap: 13px;
+        padding: 8px 9px 8px 20px;
+        border: 1px solid #ecd7d9;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 9px 30px #742a3a0c, 0 2px 5px #742a3a08;
+        transition: border-color .2s, box-shadow .2s;
+      }
+
+      .search-box:focus-within { border-color: #df8d9e; box-shadow: 0 0 0 4px #ce365510, 0 9px 30px #742a3a0c; }
+      .search-icon { flex: none; color: #a17d87; font-size: 19px; }
+      .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
+      .search-box input::placeholder { color: #b29fa4; }
+
+      .search-button {
+        display: flex;
+        flex: none;
+        min-height: 47px;
+        align-items: center;
+        gap: 8px;
+        padding: 0 19px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--rose);
+        color: white;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background .18s, transform .18s;
+      }
+
+      .search-button:hover { transform: translateY(-1px); background: var(--rose-dark); }
+
+      .search-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding-bottom: 19px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab {
+        padding: 8px 13px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #927b82;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .tab:hover { background: #fff0ef; color: var(--rose-dark); }
+      .tab.active { background: #f9e4e6; color: var(--rose-dark); }
+      .search-hint { margin-left: auto; color: #aa969b; font-size: 11px; }
+
+      .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 31px 0 15px; }
+      .section-heading h2 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+      .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+      .view-all { border: 0; background: none; color: var(--rose-dark); cursor: pointer; font-size: 11px; font-weight: 700; }
+
+      .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .topic-card {
+        position: relative;
+        display: flex;
+        min-height: 150px;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        padding: 17px;
+        border: 1px solid #f0e1e1;
+        border-radius: 15px;
+        background: white;
+        cursor: pointer;
+        text-align: left;
+        transition: transform .18s, box-shadow .18s, border-color .18s;
+      }
+
+      .topic-card:hover { transform: translateY(-3px); border-color: #e8bec6; box-shadow: 0 10px 24px #742a3a0c; }
+      .topic-card::after { position: absolute; right: -17px; bottom: -34px; width: 106px; height: 106px; border-radius: 50%; background: var(--wash, #f8e5e6); content: ""; }
+      .topic-card:nth-child(2)::after { width: 75px; height: 75px; right: 6px; bottom: -25px; }
+      .topic-card:nth-child(3)::after { width: 90px; height: 90px; right: -10px; bottom: 12px; }
+      .topic-icon { z-index: 1; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--wash, #f8e5e6); color: var(--rose-dark); font-size: 16px; }
+      .topic-title { z-index: 1; margin-top: 19px; font-size: 13px; font-weight: 700; }
+      .topic-meta { z-index: 1; margin-top: 5px; color: var(--muted); font-size: 10px; }
+      .topic-arrow { position: absolute; z-index: 1; right: 15px; bottom: 15px; color: #a16f7c; font-size: 14px; }
+
+      .bottom-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 27px 0 30px;
+        padding: 13px 15px;
+        border-radius: 12px;
+        background: #fff2ef;
+        color: #886b72;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .note-icon { color: var(--rose); font-size: 15px; }
+      .message { min-height: 18px; margin: 13px 2px 0; color: var(--rose-dark); font-size: 12px; }
+      .results-frame {
+        display: none;
+        width: 100%;
+        height: min(72vh, 760px);
+        min-height: 480px;
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+      }
+
+      .results-frame.visible { display: block; }
+      .mobile-brand { display: none; }
+
+      @media (max-width: 900px) {
+        .sidebar { width: 215px; padding-right: 14px; padding-left: 14px; }
+        main { width: calc(100% - 215px); margin-left: 215px; padding: 0 5%; }
+        .content { margin-top: 37px; }
+        .topic-grid { gap: 10px; }
+        .topic-card { min-height: 140px; padding: 13px; }
+      }
+
+      @media (max-width: 650px) {
+        .app-shell { display: block; }
+        .sidebar { position: relative; inset: auto; width: 100%; height: auto; padding: 14px 18px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .brand { margin: 0 0 13px; font-size: 23px; }
+        .brand-mark { width: 32px; height: 32px; font-size: 18px; }
+        .side-label, .sidebar-spacer, .privacy-card, .profile { display: none; }
+        .nav-list { display: flex; gap: 5px; overflow-x: auto; }
+        .nav-item { min-height: 37px; flex: none; gap: 7px; padding: 0 11px; font-size: 11px; }
+        .nav-item .soon { display: none; }
+        main { width: 100%; margin: 0; padding: 0 20px; }
+        .topbar { display: none; }
+        .content { margin: 38px auto 0; }
+        h1 { font-size: clamp(39px, 11vw, 55px); }
+        .intro { max-width: 360px; font-size: 13px; }
+        .search-box { min-height: 59px; gap: 9px; padding-left: 14px; }
+        .search-button { min-height: 42px; padding: 0 13px; }
+        .search-button span { display: none; }
+        .search-tabs { gap: 2px; overflow-x: auto; }
+        .tab { flex: none; padding: 8px 10px; }
+        .search-hint { display: none; }
+        .topic-grid { grid-template-columns: repeat(2, 1fr); }
+        .topic-card { min-height: 135px; }
+        .topic-card:last-child { display: none; }
+        .section-heading { margin-top: 27px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#" aria-label="Valentino home">
+          <span class="brand-mark" aria-hidden="true">v</span>
+          <span>valentino</span>
+        </a>
+
+        <p class="side-label">Workspace</p>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" type="button" data-view="Home">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Home
+          </button>
+          <button class="nav-item" type="button" data-view="Search">
+            <span class="nav-icon" aria-hidden="true">⌕</span> Search
+          </button>
+          <button class="nav-item" type="button" data-view="Discover">
+            <span class="nav-icon" aria-hidden="true">✧</span> Discover
+          </button>
+          <button class="nav-item" type="button" data-view="Saved">
+            <span class="nav-icon" aria-hidden="true">♡</span> Saved
+            <span class="soon">SOON</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <div class="privacy-title"><span class="privacy-dot" aria-hidden="true"></span> A little more private</div>
+          <p>Your searches should feel personal. Privacy features are on our list.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">V</div>
+          <div><div class="profile-name">Your space</div><div class="profile-note">A lovely place to begin</div></div>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="top-link" type="button" data-message="A calmer way to explore is coming soon."><span class="sparkle" aria-hidden="true">✦</span>What is Valentino?</button>
+          <span class="top-divider" aria-hidden="true"></span>
+          <button class="top-link" type="button" data-message="Your preferences will live here in a future update.">Settings</button>
+          <span class="top-avatar" aria-hidden="true">V</span>
+        </header>
+
+        <section class="content" aria-labelledby="welcome-heading">
+          <div class="eyebrow">A little lovely corner of the internet</div>
+          <h1 id="welcome-heading">Find your next<br><em>favorite thing.</em></h1>
+          <p class="intro">A fresh place to look things up, follow a feeling, and see where curiosity takes you.</p>
+
+          <form class="search-box" id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" aria-label="Search Valentino" placeholder="What are you curious about today?" autocomplete="off">
+            <button class="search-button" type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="message" id="search-message" aria-live="polite"></p>
+
+          <div class="search-tabs" role="tablist" aria-label="Search category">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-category="All">✧ &nbsp;All</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Images">Images</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Videos">Videos</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="News">News</button>
+            <span class="search-hint">Powered by Bing · proxied with Ultraviolet</span>
+          </div>
+
+          <iframe class="results-frame" id="results-frame" title="Bing search results" referrerpolicy="no-referrer"></iframe>
+
+          <div class="section-heading">
+            <div><h2>A few places to start</h2><p>Little sparks for your next search</p></div>
+            <button class="view-all" type="button" data-message="More ideas are on their way.">Explore all&nbsp; ↗</button>
+          </div>
+
+          <div class="topic-grid">
+            <button class="topic-card" type="button" data-query="Design inspiration" style="--wash:#fae3e6">
+              <span class="topic-icon" aria-hidden="true">✿</span>
+              <span><span class="topic-title">Design inspiration</span><span class="topic-meta">Color, spaces & pretty things</span></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="topic-card" type="button" data-query="Weekend escapes" style="--wash:#f6e8df">
+              <span class="topic-icon" aria-hidden="true">☼</span>
+              <span><span class="topic-title">Weekend escapes</span><span class="topic-meta">Somewhere new to wander</span></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="topic-card" type="button" data-query="Things to read" style="--wash:#eee5f2">
+              <span class="topic-icon" aria-hidden="true">⌑</span>
+              <span><span class="topic-title">Things to read</span><span class="topic-meta">Stories worth staying up for</span></span>
+              <span class="topic-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="bottom-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <span><strong>Still becoming.</strong> Valentino’s search experience is just getting started. The real searching comes next.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/baremux/index.js"></script>
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+    <script src="/register-sw.js"></script>
+    <script>
+      const searchForm = document.querySelector("#search-form");
+      const searchInput = document.querySelector("#search-input");
+      const searchMessage = document.querySelector("#search-message");
+      const resultsFrame = document.querySelector("#results-frame");
+      const searchTargets = {
+        All: "https://www.bing.com/search?q=%s",
+        Images: "https://www.bing.com/images/search?q=%s",
+        Videos: "https://www.bing.com/videos/search?q=%s",
+        News: "https://www.bing.com/news/search?q=%s"
+      };
+      let selectedCategory = "All";
+      let transportReady = false;
+      const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+
+      searchForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const query = searchInput.value.trim();
+        if (!query) {
+          searchMessage.textContent = "Type something you’re curious about to get started.";
+          searchInput.focus();
+          return;
+        }
+
+        searchMessage.textContent = "Connecting to Bing through Ultraviolet…";
+        try {
+          await registerSW();
+          if (!transportReady) {
+            const wispUrl = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
+            await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+            transportReady = true;
+          }
+
+          const target = searchTargets[selectedCategory].replace("%s", encodeURIComponent(query));
+          resultsFrame.src = __uv$config.prefix + __uv$config.encodeUrl(target);
+          resultsFrame.classList.add("visible");
+          searchMessage.textContent = `Showing ${selectedCategory.toLowerCase()} results for “${query}”.`;
+        } catch (error) {
+          searchMessage.textContent = `Search could not start: ${error.message}`;
+        }
+      });
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((item) => {
+            item.classList.remove("active");
+            item.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          selectedCategory = tab.dataset.category;
+        });
+      });
+
+      document.querySelectorAll(".nav-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
+          item.classList.add("active");
+          if (item.dataset.view === "Search") searchInput.focus();
+          else if (item.dataset.view !== "Home") searchMessage.textContent = `${item.dataset.view} is coming soon.`;
+          else searchMessage.textContent = "";
+        });
+      });
+
+      document.querySelectorAll("[data-query]").forEach((card) => {
+        card.addEventListener("click", () => {
+          searchInput.value = card.dataset.query;
+          searchForm.requestSubmit();
+        });
+      });
+
+      document.querySelectorAll("[data-message]").forEach((button) => {
+        button.addEventListener("click", () => {
+          searchMessage.textContent = button.dataset.message;
+        });
+      });
+    </script>
+  </body>
+</html>
