@@ -52,14 +52,35 @@ server.on("upgrade", (request, socket, head) => {
   socket.end();
 });
 
+const hasExplicitPort = process.env.PORT !== undefined;
 const port = Number.parseInt(process.env.PORT ?? "8080", 10);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT must be a valid TCP port.");
 }
 
-server.listen(port, "0.0.0.0", () => {
-  console.log(`Valentino listening on port ${port}`);
-});
+const listen = (candidatePort) => {
+  const onError = (error) => {
+    server.removeListener("listening", onListening);
+    if (error.code === "EADDRINUSE" && !hasExplicitPort && candidatePort < 65535) {
+      console.warn(`Port ${candidatePort} is already in use; trying ${candidatePort + 1}.`);
+      listen(candidatePort + 1);
+      return;
+    }
+
+    console.error(`Valentino could not listen on port ${candidatePort}: ${error.message}`);
+    process.exitCode = 1;
+  };
+  const onListening = () => {
+    server.removeListener("error", onError);
+    console.log(`Valentino listening at http://localhost:${candidatePort}`);
+  };
+
+  server.once("error", onError);
+  server.once("listening", onListening);
+  server.listen(candidatePort, "0.0.0.0");
+};
+
+listen(port);
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {

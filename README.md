@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:8080`. Ultraviolet service workers require HTTPS outside localhost, so deploy behind an HTTPS-enabled host. GitHub Pages alone cannot run the Node/Wisp server. Opening `index.html` directly from a file is supported as a preview, but search opens the selected provider directly because browsers do not allow Ultraviolet service workers on `file://`.
+Open the localhost URL printed at startup (normally `http://localhost:8080`). If that port is busy and `PORT` isn't set, Valentino tries the next available port. Ultraviolet service workers require HTTPS outside localhost, so deploy behind an HTTPS-enabled host. GitHub Pages alone cannot run the Node/WISP server. Opening `index.html` directly from a file is supported as a preview, but search opens the selected provider directly because browsers do not allow Ultraviolet service workers on `file://`.
 
 ## Notes
 
