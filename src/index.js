@@ -10,7 +10,15 @@ import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = express();
 
-wisp.options.hostname_whitelist = [/^(?:[a-z0-9-]+\.)*bing\.com$/i];
+wisp.options.hostname_whitelist = [
+  /^(?:[a-z0-9-]+\.)*bing\.com$/i,
+  /^(?:[a-z0-9-]+\.)*duckduckgo\.com$/i,
+  /^(?:[a-z0-9-]+\.)*duck\.com$/i,
+  /^(?:[a-z0-9-]+\.)*google\.com$/i,
+  /^(?:[a-z0-9-]+\.)*gstatic\.com$/i,
+  /^(?:[a-z0-9-]+\.)*googleusercontent\.com$/i,
+  /^(?:[a-z0-9-]+\.)*brave\.com$/i,
+];
 wisp.options.port_whitelist = [80, 443];
 wisp.options.allow_udp_streams = false;
 wisp.options.allow_direct_ip = false;
