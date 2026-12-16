@@ -3,121 +3,163 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d060c">
-    <title>Valentino OS — Desktop</title>
+    <meta name="theme-color" content="#0d070c">
+    <title>ValentinoOS — Desktop Proxy</title>
     <style>
       :root {
         color-scheme: dark;
-        --ink: #fff5f8;
-        --muted: #b093a2;
+        --ink: #fcf4f7;
+        --muted: #bca4b2;
         --crimson: #e11d48;
-        --crimson-deep: #881337;
+        --crimson-deep: #9f1239;
         --rose: #ff3b6b;
         --pink: #ff85a2;
-        --pink-soft: #ffc2d1;
-        --bg: #0c060b;
-        --glass: rgba(24, 12, 22, 0.82);
-        --glass-strong: rgba(19, 9, 18, 0.94);
-        --line: rgba(255, 133, 162, 0.18);
-        --line-strong: rgba(255, 133, 162, 0.36);
+        --gold: #ffd166;
+        --bg: #0d070c;
+        --panel: rgba(38, 22, 31, 0.82);
+        --panel-solid: #24141e;
+        --card: rgba(76, 48, 63, 0.72);
+        --card-solid: #4b2f3e;
+        --card-hover: rgba(104, 64, 85, 0.85);
+        --sidebar-active: rgba(138, 84, 109, 0.68);
+        --line: rgba(255, 165, 190, 0.22);
+        --line-strong: rgba(255, 165, 190, 0.4);
         --sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
-        --mono: "Cascadia Code", "Fira Code", Consolas, monospace;
         --serif: Georgia, "Times New Roman", serif;
+        --drag-smooth: 0;
+        --brightness: 1;
       }
 
       * { box-sizing: border-box; }
 
       html, body {
         margin: 0;
-        height: 100svh;
-        overflow: hidden;
-        background:
-          radial-gradient(ellipse 75% 55% at 62% 28%, color-mix(in srgb, var(--crimson) 28%, transparent), transparent 70%),
-          radial-gradient(ellipse 55% 48% at 22% 76%, color-mix(in srgb, var(--pink) 18%, transparent), transparent 65%),
-          radial-gradient(ellipse 50% 45% at 88% 82%, rgba(136, 19, 55, 0.32), transparent 65%),
-          var(--bg);
+        min-height: 100svh;
+        background: var(--bg);
         color: var(--ink);
         font-family: var(--sans);
         -webkit-font-smoothing: antialiased;
-        user-select: none;
+        overflow-x: hidden;
       }
 
-      button, input, select, textarea { font: inherit; }
+      button, input, select { font: inherit; }
       button { color: inherit; }
 
-      /* Wallpaper: Flowing Red & Pink Ribbons + Particles */
+      /* Wallpaper & Festive Ribbons */
       .wallpaper {
         position: fixed;
         inset: 0;
         z-index: 0;
         pointer-events: none;
         overflow: hidden;
+        background:
+          radial-gradient(ellipse 70% 52% at 55% 22%, color-mix(in srgb, var(--crimson) 26%, transparent), transparent 70%),
+          radial-gradient(ellipse 50% 45% at 16% 78%, color-mix(in srgb, var(--pink) 15%, transparent), transparent 65%),
+          radial-gradient(ellipse 48% 42% at 86% 74%, rgba(159, 18, 57, 0.24), transparent 65%),
+          linear-gradient(160deg, #120811 0%, #1a0c18 48%, #0b050a 100%);
+        transition: filter 0.25s ease;
       }
 
-      .wallpaper svg {
+      .wallpaper-ribbons {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        opacity: 0.65;
       }
 
-      .particles {
-        position: absolute;
-        inset: 0;
-        background-image:
-          radial-gradient(2px 2px at 18% 24%, #ffc2d1 70%, transparent 100%),
-          radial-gradient(2.5px 2.5px at 36% 18%, #ff85a2 70%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 54% 32%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 72% 22%, #ff3b6b 70%, transparent 100%),
-          radial-gradient(2.5px 2.5px at 84% 46%, #ffc2d1 70%, transparent 100%),
-          radial-gradient(2px 2px at 64% 68%, #ff85a2 70%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 42% 74%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 26% 58%, #ff3b6b 70%, transparent 100%);
-        opacity: 0.75;
+      .wallpaper.night-light {
+        filter: sepia(0.42) saturate(1.25) hue-rotate(-18deg) brightness(0.92);
       }
 
-      .watermark {
+      body:not(.liquid-glass) .window,
+      body:not(.liquid-glass) .taskbar,
+      body:not(.liquid-glass) .start-menu {
+        backdrop-filter: none !important;
+        background: var(--panel-solid) !important;
+      }
+
+      body:not(.taskbar-glass) .taskbar {
+        background: #170c14 !important;
+        backdrop-filter: none !important;
+      }
+
+      body:not(.dark-theme) {
+        --bg: #fdf2f6;
+        --ink: #2b111d;
+        --muted: #734a5c;
+        --panel: rgba(255, 240, 246, 0.88);
+        --panel-solid: #fff0f6;
+        --card: rgba(255, 224, 235, 0.85);
+        --card-solid: #ffe0eb;
+        --card-hover: rgba(255, 204, 222, 0.92);
+        --sidebar-active: rgba(255, 188, 212, 0.85);
+        --line: rgba(225, 29, 72, 0.2);
+        --line-strong: rgba(225, 29, 72, 0.38);
+      }
+
+      body:not(.dark-theme) .wallpaper {
+        background:
+          radial-gradient(ellipse 65% 50% at 55% 20%, rgba(255, 133, 162, 0.42), transparent 70%),
+          radial-gradient(ellipse 50% 45% at 15% 80%, rgba(225, 29, 72, 0.22), transparent 65%),
+          linear-gradient(155deg, #fff5f8 0%, #ffe2ec 55%, #ffd0e0 100%);
+      }
+
+      .screen-dim {
         position: fixed;
-        right: 26px;
-        bottom: 68px;
-        z-index: 1;
-        text-align: right;
+        inset: 0;
+        z-index: 90;
         pointer-events: none;
-        opacity: 0.55;
+        background: #000;
+        opacity: calc(1 - var(--brightness));
       }
 
-      .watermark strong {
-        display: block;
-        font-family: var(--serif);
-        font-size: 22px;
-        letter-spacing: -0.5px;
-        background: linear-gradient(120deg, #fff, var(--pink), var(--rose));
-        background-clip: text;
-        color: transparent;
+      /* Snow / Festive Particles */
+      .snow-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        overflow: hidden;
+        display: none;
       }
 
-      .watermark span {
-        font-size: 11px;
-        color: var(--muted);
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
+      body.festive .snow-layer { display: block; }
+
+      .snowflake {
+        position: absolute;
+        top: -12px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 8px var(--pink), 0 0 14px var(--rose);
+        opacity: 0.85;
+        animation: snowfall linear infinite;
       }
 
-      /* Desktop Workspace */
+      @keyframes snowfall {
+        to { transform: translateY(105vh) translateX(40px); }
+      }
+
+      /* Desktop Layout */
       .desktop {
         position: relative;
-        z-index: 2;
-        height: calc(100svh - 54px);
-        padding: 20px 22px;
+        z-index: 5;
+        min-height: 100svh;
+        padding: 22px 24px 86px;
+        display: grid;
+        grid-template-columns: 196px 1fr;
+        gap: 20px;
+        align-items: start;
       }
 
-      /* 2-Column App Icon Grid */
-      .icon-grid {
+      /* Left Desktop Icon Grid (2 columns like BrewOS screenshot 3) */
+      .icon-rail {
         display: grid;
-        grid-template-columns: repeat(2, 92px);
-        gap: 14px 10px;
-        width: max-content;
+        grid-template-columns: repeat(2, 88px);
+        gap: 12px 8px;
+        align-content: start;
       }
 
       .desk-icon {
@@ -125,134 +167,153 @@
         flex-direction: column;
         align-items: center;
         gap: 7px;
-        width: 92px;
+        width: 86px;
         padding: 10px 6px;
         border: 1px solid transparent;
         border-radius: 14px;
         background: transparent;
         cursor: pointer;
         text-align: center;
-        transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
       }
 
       .desk-icon:hover {
-        background: rgba(255, 133, 162, 0.14);
+        background: rgba(255, 133, 162, 0.16);
         border-color: var(--line);
       }
 
       .desk-icon.active {
-        background: rgba(225, 29, 72, 0.22);
+        background: rgba(225, 29, 72, 0.24);
         border-color: var(--line-strong);
       }
 
-      .desk-icon:active { transform: scale(0.95); }
+      .desk-icon:active { transform: scale(0.96); }
 
-      .app-tile-icon {
+      .desk-glyph {
         display: grid;
         place-items: center;
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 194, 209, 0.38);
-        background: linear-gradient(145deg, var(--pink) 0%, var(--rose) 52%, var(--crimson-deep) 100%);
-        box-shadow:
-          0 10px 24px rgba(0, 0, 0, 0.45),
-          0 0 18px color-mix(in srgb, var(--rose) 32%, transparent),
-          inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        color: #fff;
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 175, 198, 0.36);
+        background: linear-gradient(145deg, rgba(255, 133, 162, 0.32), rgba(225, 29, 72, 0.42));
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        color: #fff2f7;
+        font-size: 20px;
+        font-weight: 700;
+        font-style: italic;
+        font-family: var(--serif);
       }
 
-      .app-tile-icon svg {
-        width: 25px;
-        height: 25px;
-        stroke: #fff;
-        fill: none;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      .desk-glyph.gold {
+        background: linear-gradient(145deg, #ffd166, #e11d48);
+      }
+
+      .desk-glyph.cream {
+        background: linear-gradient(145deg, #fff0f5, #ff9ebb);
+        color: #7c1538;
+        font-style: normal;
       }
 
       .desk-label {
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 600;
-        color: #fff;
-        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.8);
-        line-height: 1.2;
+        color: #f7e6ee;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+        line-height: 1.15;
       }
 
-      /* Desktop Windows */
-      .os-window {
-        position: absolute;
-        top: var(--win-top, 26px);
-        left: var(--win-left, 236px);
-        width: var(--win-width, min(860px, calc(100vw - 264px)));
-        max-height: calc(100svh - 84px);
-        display: flex;
-        flex-direction: column;
+      body:not(.dark-theme) .desk-label {
+        color: #3b1325;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
+
+      /* Main Window Frame */
+      .window {
+        width: min(940px, 100%);
+        margin: 4px auto 0;
         border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        background: var(--glass);
-        backdrop-filter: blur(28px) saturate(150%);
+        border-radius: 18px;
+        background: var(--panel);
+        backdrop-filter: blur(26px) saturate(145%);
         box-shadow:
-          0 28px 80px rgba(0, 0, 0, 0.68),
-          0 0 40px color-mix(in srgb, var(--crimson) 16%, transparent),
-          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+          0 26px 76px rgba(0, 0, 0, 0.62),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
         overflow: hidden;
-        transition: opacity 0.16s ease, transform 0.16s ease;
+        transition: width 0.2s ease, margin 0.2s ease, border-radius 0.2s ease, transform 0.2s ease;
       }
 
-      .os-window[hidden] { display: none; }
-
-      .os-window.maximized {
-        top: 12px !important;
-        left: 12px !important;
-        width: calc(100vw - 24px) !important;
-        height: calc(100svh - 78px);
-        max-height: none;
+      body.window-anim-genie .window {
+        animation: genieIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       }
+
+      body.window-anim-off * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      @keyframes genieIn {
+        from { transform: scaleY(0.86) translateY(14px); opacity: 0.7; }
+        to { transform: scaleY(1) translateY(0); opacity: 1; }
+      }
+
+      .window.maximized {
+        width: 100%;
+        margin: 0;
+      }
+
+      .window.minimized .window-body { display: none; }
+
+      .window.rolled-up .window-body { display: none; }
 
       .titlebar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 42px;
-        padding: 0 12px 0 15px;
+        height: 44px;
+        padding: 0 12px 0 16px;
         border-bottom: 1px solid var(--line);
-        background: linear-gradient(90deg, rgba(225, 29, 72, 0.22), rgba(20, 10, 19, 0.82));
-        cursor: grab;
-        flex: none;
+        background: rgba(28, 14, 24, 0.66);
+        font-size: 12px;
+        user-select: none;
       }
-
-      .titlebar:active { cursor: grabbing; }
 
       .title-left {
         display: flex;
         align-items: center;
         gap: 9px;
-        font-size: 12.5px;
         font-weight: 650;
-        color: #fff;
+        color: #f9edf3;
       }
 
-      .title-pill {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
+      .title-badge {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
         background: linear-gradient(135deg, var(--pink), var(--crimson));
-        box-shadow: 0 0 10px var(--rose);
+        color: #fff;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 700;
+        font-size: 13px;
       }
 
-      .win-controls { display: flex; gap: 6px; }
+      .win-controls {
+        display: flex;
+        gap: 6px;
+      }
 
       .win-btn {
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 24px;
+        width: 32px;
+        height: 26px;
         border: 0;
-        border-radius: 6px;
-        background: rgba(255, 255, 255, 0.04);
-        color: #e4cdd7;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #eadbe3;
         cursor: pointer;
         font-size: 12px;
         transition: background 0.14s ease, color 0.14s ease;
@@ -262,63 +323,65 @@
       .win-btn.close:hover { background: var(--crimson); color: #fff; }
 
       .window-body {
-        padding: 26px clamp(18px, 4vw, 38px) 28px;
-        overflow-y: auto;
-        user-select: text;
+        padding: 30px clamp(18px, 4.5vw, 42px) 30px;
+        text-align: center;
       }
 
-      /* Browser Window Content */
-      .browser-hero { text-align: center; }
-
-      .brand-badge {
+      .pill {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 5px 13px;
+        padding: 6px 13px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 133, 162, 0.34);
+        border: 1px solid rgba(255, 155, 185, 0.34);
         background: rgba(225, 29, 72, 0.18);
-        color: var(--pink-soft);
+        color: var(--pink);
         font-size: 11px;
         font-weight: 650;
       }
 
-      .browser-hero h1 {
+      h1 {
         margin: 12px 0 6px;
-        font-size: clamp(40px, 5.8vw, 62px);
-        font-weight: 750;
-        letter-spacing: -2.2px;
+        font-size: clamp(42px, 6vw, 66px);
+        font-weight: 700;
+        letter-spacing: -2.4px;
         line-height: 1.02;
       }
 
-      .browser-hero h1 span {
-        background: linear-gradient(120deg, var(--pink-soft) 0%, var(--pink) 40%, var(--rose) 75%, var(--crimson) 100%);
+      h1 span {
+        background: linear-gradient(120deg, var(--pink) 8%, var(--rose) 52%, var(--crimson) 100%);
         background-clip: text;
         color: transparent;
       }
 
       .subtitle {
-        max-width: 450px;
+        max-width: 500px;
         margin: 0 auto 20px;
         color: var(--muted);
         font-size: 13.5px;
+        line-height: 1.5;
       }
 
+      /* Search Box */
       .search-box {
         display: flex;
         align-items: center;
-        gap: 10px;
-        min-height: 54px;
-        padding: 5px 6px 5px 16px;
-        border-radius: 13px;
+        gap: 12px;
+        min-height: 56px;
+        padding: 6px 6px 6px 18px;
+        border-radius: 14px;
         border: 1px solid var(--line-strong);
-        background: rgba(12, 6, 11, 0.88);
+        background: rgba(18, 9, 15, 0.82);
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
+      body:not(.dark-theme) .search-box {
+        background: rgba(255, 255, 255, 0.86);
+      }
+
       .search-box:focus-within {
-        border-color: var(--pink);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose) 26%, transparent);
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose) 24%, transparent);
       }
 
       .search-box input {
@@ -327,37 +390,81 @@
         border: 0;
         outline: 0;
         background: transparent;
-        color: #fff;
+        color: var(--ink);
         font-size: 14px;
       }
 
-      .search-box input::placeholder { color: #8c707f; }
+      .search-box input::placeholder { color: #9b8191; }
 
       .search-btn {
         display: inline-flex;
         align-items: center;
         gap: 7px;
         min-height: 42px;
-        padding: 0 18px;
-        border: 1px solid rgba(255, 194, 209, 0.35);
-        border-radius: 9px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 10px;
         background: linear-gradient(135deg, var(--pink) 0%, var(--rose) 48%, var(--crimson) 100%);
-        box-shadow: 0 6px 20px color-mix(in srgb, var(--crimson) 40%, transparent);
         color: #fff;
         font-size: 13px;
         font-weight: 650;
         cursor: pointer;
-        transition: filter 0.15s ease, transform 0.14s ease;
+        transition: filter 0.15s ease, transform 0.15s ease;
       }
 
-      .search-btn:hover { filter: brightness(1.08); }
+      .search-btn:hover { filter: brightness(1.09); }
       .search-btn:active { transform: scale(0.98); }
 
       .message {
         min-height: 18px;
-        margin: 9px 0 0;
+        margin: 10px 0 0;
         color: var(--pink);
         font-size: 12px;
+      }
+
+      /* BrewOS-style Rounded Quick Cards inside main window */
+      .brew-card-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+        text-align: left;
+      }
+
+      .brew-card {
+        padding: 13px 15px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .brew-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brew-card strong { font-size: 12.5px; color: var(--ink); }
+      .brew-card span { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+      .mini-pill-btn {
+        padding: 5px 10px;
+        border-radius: 9px;
+        border: 1px solid var(--line-strong);
+        background: rgba(255, 133, 162, 0.14);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mini-pill-btn:hover {
+        border-color: var(--rose);
+        background: rgba(225, 29, 72, 0.26);
       }
 
       .tabs {
@@ -366,48 +473,49 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        margin-top: 6px;
+        margin-top: 14px;
       }
 
       .tab {
-        padding: 6px 14px;
+        padding: 7px 15px;
         border: 1px solid transparent;
-        border-radius: 8px;
-        background: transparent;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
         color: var(--muted);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 650;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
 
-      .tab:hover { background: rgba(255, 133, 162, 0.12); color: var(--pink-soft); }
+      .tab:hover { background: rgba(255, 133, 162, 0.14); color: #ffd6e2; }
       .tab.active {
-        border-color: rgba(255, 133, 162, 0.38);
-        background: rgba(225, 29, 72, 0.24);
-        color: var(--pink-soft);
+        border-color: rgba(255, 155, 185, 0.42);
+        background: rgba(225, 29, 72, 0.28);
+        color: #fff;
       }
 
       .hint {
         width: 100%;
-        margin-top: 7px;
-        color: #8b707f;
+        margin-top: 6px;
+        color: var(--muted);
         font-size: 11px;
       }
 
       .results-frame {
         display: none;
         width: 100%;
-        height: min(56vh, 560px);
-        min-height: 360px;
-        margin-top: 14px;
+        height: min(62vh, 640px);
+        min-height: 410px;
+        margin-top: 16px;
         border: 1px solid var(--line-strong);
-        border-radius: 12px;
-        background: #0d060c;
+        border-radius: 14px;
+        background: #0c070c;
       }
 
       .results-frame.visible { display: block; }
 
+      /* Pinned Tiles (6+ apps) */
       .tiles {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -421,12 +529,12 @@
         align-items: center;
         justify-content: center;
         gap: 7px;
-        min-height: 74px;
+        min-height: 78px;
         padding: 10px 6px;
         border: 1px solid var(--line);
-        border-radius: 12px;
-        background: rgba(28, 13, 24, 0.78);
-        color: #f4e2ea;
+        border-radius: 13px;
+        background: var(--card);
+        color: var(--ink);
         text-decoration: none;
         font-size: 11px;
         font-weight: 600;
@@ -435,252 +543,305 @@
 
       .tile:hover {
         transform: translateY(-2px);
-        border-color: var(--pink);
-        background: rgba(225, 29, 72, 0.24);
+        border-color: var(--rose);
+        background: var(--card-hover);
         color: #fff;
       }
 
       .tile-icon {
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-        background: linear-gradient(135deg, rgba(255, 133, 162, 0.25), rgba(225, 29, 72, 0.28));
-        color: var(--pink-soft);
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: rgba(255, 133, 162, 0.2);
+        color: var(--pink);
         font-size: 14px;
         font-weight: 700;
       }
 
-      /* Secondary App Grids (Games, Store, Files) */
-      .app-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+      /* Secondary App Drawer / Panels */
+      .app-drawer {
+        margin-top: 18px;
+        padding: 18px;
+        border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        background: rgba(24, 12, 21, 0.88);
+        text-align: left;
       }
 
-      .app-card {
+      body:not(.dark-theme) .app-drawer {
+        background: rgba(255, 240, 246, 0.92);
+      }
+
+      .app-drawer[hidden] { display: none; }
+
+      .drawer-top {
         display: flex;
-        flex-direction: column;
-        gap: 6px;
-        padding: 15px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .drawer-top h2 { margin: 0; font-size: 15px; color: var(--pink); }
+
+      .drawer-close {
         border: 1px solid var(--line);
-        border-radius: 13px;
-        background: rgba(28, 13, 24, 0.75);
-        text-decoration: none;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
         color: var(--ink);
-        text-align: left;
+        padding: 5px 11px;
+        font-size: 11px;
         cursor: pointer;
+      }
+
+      .drawer-close:hover { border-color: var(--rose); color: var(--pink); }
+
+      .drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .mini-card {
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        cursor: pointer;
+        text-align: left;
         transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
       }
 
-      .app-card:hover {
-        border-color: var(--pink);
-        background: rgba(225, 29, 72, 0.2);
-        transform: translateY(-2px);
+      .mini-card:hover {
+        border-color: var(--rose);
+        background: var(--card-hover);
+        transform: translateY(-1px);
       }
 
-      .app-card strong { font-size: 13.5px; color: #fff; }
-      .app-card span { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-      .app-card .tag {
-        align-self: flex-start;
-        margin-top: 4px;
-        padding: 2px 8px;
-        border-radius: 999px;
-        background: rgba(255, 59, 107, 0.2);
-        color: var(--pink-soft);
-        font-size: 10px;
-        font-weight: 650;
-      }
+      .mini-card strong { display: block; font-size: 12.5px; color: var(--ink); }
+      .mini-card span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
 
-      /* Code Scratchpad */
-      .code-split {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        min-height: 300px;
-      }
-
-      .code-editor {
-        width: 100%;
-        min-height: 280px;
-        padding: 12px;
-        border: 1px solid var(--line-strong);
-        border-radius: 11px;
-        background: #0d060c;
-        color: var(--pink-soft);
-        font-family: var(--mono);
-        font-size: 12px;
-        resize: vertical;
-        outline: none;
-      }
-
-      .code-preview {
-        width: 100%;
-        min-height: 280px;
-        border: 1px solid var(--line-strong);
-        border-radius: 11px;
-        background: #140a13;
-      }
-
-      /* Terminal App */
+      /* Terminal inside Drawer */
       .terminal-box {
-        padding: 14px;
+        margin-top: 10px;
         border: 1px solid var(--line-strong);
         border-radius: 12px;
-        background: #0a0509;
-        font-family: var(--mono);
-        font-size: 12.5px;
+        background: #12070e;
+        padding: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: #ffd6e5;
       }
 
-      .term-log {
-        max-height: 240px;
+      .terminal-log {
+        min-height: 120px;
+        max-height: 220px;
         overflow-y: auto;
-        display: grid;
-        gap: 6px;
+        white-space: pre-wrap;
+        line-height: 1.5;
         margin-bottom: 10px;
-        color: #f3dce5;
       }
 
-      .term-line { display: flex; align-items: center; gap: 8px; }
-      .term-prompt { color: var(--pink); font-weight: 700; }
-      .term-input {
+      .terminal-input-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .terminal-input-row input {
         flex: 1;
-        border: 0;
-        outline: 0;
-        background: transparent;
+        background: #1f0d19;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
         color: #fff;
-        font-family: var(--mono);
-        font-size: 12.5px;
+        font-family: inherit;
+        font-size: 12px;
       }
 
-      /* Start Launcher */
+      /* Start Menu */
       .start-menu {
         position: fixed;
-        left: 50%;
+        left: 16px;
         bottom: 64px;
-        transform: translateX(-50%);
-        z-index: 30;
-        width: min(440px, calc(100vw - 24px));
-        padding: 18px;
+        z-index: 35;
+        width: min(360px, calc(100vw - 32px));
+        padding: 16px;
         border: 1px solid var(--line-strong);
-        border-radius: 18px;
-        background: var(--glass-strong);
-        backdrop-filter: blur(28px);
-        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+        border-radius: 16px;
+        background: var(--panel-solid);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 22px 65px rgba(0, 0, 0, 0.78);
       }
 
       .start-menu[hidden] { display: none; }
 
-      .start-header {
+      .start-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .start-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--crimson));
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        overflow: hidden;
+      }
+
+      .start-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+      .start-title {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        color: var(--pink);
+      }
+
+      .start-list { display: grid; gap: 4px; }
+
+      .start-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 14px;
-      }
-
-      .start-header strong {
+        width: 100%;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
         font-size: 13px;
-        color: var(--pink-soft);
-        letter-spacing: 0.4px;
-      }
-
-      .start-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .start-app {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        padding: 10px 6px;
-        border: 1px solid transparent;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.03);
         cursor: pointer;
-        font-size: 11px;
-        font-weight: 600;
-        color: #f6e4ec;
+        text-align: left;
       }
 
-      .start-app:hover {
-        border-color: var(--pink);
-        background: rgba(225, 29, 72, 0.24);
-      }
+      .start-item:hover { background: rgba(255, 133, 162, 0.16); color: var(--pink); }
 
-      /* Bottom Taskbar Dock (Centered like your screenshot) */
+      /* Taskbar with Festive String Lights (Screenshot 3) */
       .taskbar {
         position: fixed;
         inset: auto 0 0 0;
-        z-index: 25;
+        z-index: 30;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 54px;
-        padding: 0 16px;
+        height: 52px;
+        padding: 0 14px;
         border-top: 1px solid var(--line-strong);
-        background: linear-gradient(180deg, rgba(24, 11, 21, 0.88), rgba(14, 7, 13, 0.95));
-        backdrop-filter: blur(24px);
-      }
-
-      .task-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+        background: rgba(26, 13, 22, 0.88);
+        backdrop-filter: blur(22px);
         font-size: 12px;
-        font-weight: 650;
-        color: var(--pink-soft);
       }
 
-      .task-dock {
+      /* String lights on top edge of taskbar when festive is on */
+      .festive-lights {
+        position: absolute;
+        top: -10px;
+        left: 0;
+        right: 0;
+        height: 18px;
+        pointer-events: none;
+        display: none;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 18px;
+      }
+
+      body.festive .festive-lights { display: flex; }
+
+      .light-bulb {
+        width: 7px;
+        height: 10px;
+        border-radius: 50% 50% 45% 45%;
+        background: var(--bulb, #ff3b6b);
+        box-shadow: 0 0 10px var(--bulb, #ff3b6b), 0 0 18px var(--bulb, #ff3b6b);
+        transform-origin: top center;
+        animation: sway 2.8s ease-in-out infinite alternate;
+      }
+
+      @keyframes sway {
+        from { transform: rotate(-10deg); }
+        to { transform: rotate(10deg); }
+      }
+
+      .taskbar-left, .taskbar-center, .taskbar-right {
         display: flex;
         align-items: center;
         gap: 8px;
       }
 
-      .dock-btn {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border: 1px solid rgba(255, 165, 188, 0.24);
-        border-radius: 10px;
-        background: rgba(255, 133, 162, 0.1);
-        color: var(--pink-soft);
-        cursor: pointer;
-        transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      .taskbar-center {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 8px;
       }
 
-      .dock-btn:hover {
-        transform: translateY(-2px);
-        background: rgba(225, 29, 72, 0.3);
-        border-color: var(--pink);
+      .task-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 11px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+      }
+
+      .task-btn:hover, .task-btn.active {
+        background: rgba(255, 133, 162, 0.18);
+        border-color: rgba(255, 155, 185, 0.34);
         color: #fff;
       }
 
-      .dock-btn.running::after {
-        content: "";
-        position: absolute;
-        bottom: -4px;
-        width: 12px;
-        height: 3px;
-        border-radius: 999px;
-        background: var(--pink);
-        box-shadow: 0 0 8px var(--rose);
+      .task-icon-pill {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 36px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 165, 190, 0.25);
+        background: rgba(255, 133, 162, 0.14);
+        cursor: pointer;
+        font-size: 15px;
+        transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
       }
 
-      .dock-btn svg {
-        width: 18px;
-        height: 18px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      .task-icon-pill:hover, .task-icon-pill.active {
+        background: rgba(225, 29, 72, 0.34);
+        border-color: var(--rose);
+        transform: translateY(-2px);
+      }
+
+      .start-logo {
+        display: grid;
+        place-items: center;
+        width: 23px;
+        height: 23px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, var(--pink), var(--crimson));
+        color: #fff;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 700;
       }
 
       .tray {
@@ -688,11 +849,10 @@
         align-items: center;
         gap: 12px;
         height: 36px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
+        padding: 0 11px;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.03);
-        color: #e2ccd6;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
         font-size: 11px;
         font-variant-numeric: tabular-nums;
       }
@@ -701,132 +861,234 @@
       .tray-dot { width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; }
       .tray-dot.offline { background: var(--rose); }
 
-      /* Settings Dialog */
+      /* BrewOS-Style Full Settings Dialog (Screenshots 1,2,4,5,6,7,8,9) */
       .settings-dialog {
-        width: min(800px, calc(100vw - 24px));
-        max-height: min(84svh, 720px);
+        width: min(960px, calc(100vw - 24px));
+        max-height: min(88svh, 740px);
         padding: 0;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--line-strong);
         border-radius: 18px;
-        background: #160b14;
+        background: var(--panel-solid);
         color: var(--ink);
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+        box-shadow: 0 30px 95px rgba(0, 0, 0, 0.86);
       }
 
-      .settings-dialog::backdrop { background: rgba(6, 2, 6, 0.74); backdrop-filter: blur(6px); }
+      .settings-dialog::backdrop {
+        background: rgba(6, 2, 5, 0.74);
+        backdrop-filter: blur(7px);
+      }
 
-      .settings-header {
+      .settings-shell {
+        display: flex;
+        flex-direction: column;
+        height: min(88svh, 740px);
+      }
+
+      .settings-topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 18px 22px;
+        padding: 12px 16px;
         border-bottom: 1px solid var(--line);
+        background: rgba(28, 14, 24, 0.65);
       }
 
-      .settings-heading { margin: 0; font-size: 18px; font-weight: 700; color: var(--pink-soft); }
-      .settings-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
-
-      .icon-button {
-        display: grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #231120;
-        color: #f3dce6;
-        cursor: pointer;
-        font-size: 18px;
-      }
-
-      .icon-button:hover { border-color: var(--pink); color: var(--pink); }
-
-      .settings-tabs {
+      .settings-topbar-left {
         display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        padding: 10px 20px;
-        border-bottom: 1px solid var(--line);
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .settings-layout {
+        display: grid;
+        grid-template-columns: 215px 1fr;
+        flex: 1;
+        min-height: 0;
+      }
+
+      /* Left Sidebar matching BrewOS settings */
+      .settings-sidebar {
+        padding: 14px 10px;
+        border-right: 1px solid var(--line);
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: rgba(18, 9, 15, 0.45);
       }
 
       .settings-tab {
-        padding: 7px 13px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 12px;
         border: 0;
-        border-radius: 8px;
+        border-radius: 11px;
         background: transparent;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 650;
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 550;
         cursor: pointer;
+        text-align: left;
+        transition: background 0.14s ease;
+      }
+
+      .settings-tab:hover {
+        background: rgba(255, 133, 162, 0.12);
       }
 
       .settings-tab[aria-selected="true"] {
-        background: rgba(225, 29, 72, 0.26);
-        color: var(--pink-soft);
+        background: var(--sidebar-active);
+        font-weight: 650;
+        box-shadow: inset 0 0 0 1px var(--line-strong);
       }
 
-      .settings-panel { padding: 20px 22px; }
-      .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .setting-card {
-        padding: 15px;
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        background: #1e0f1b;
-      }
-      .setting-card.wide { grid-column: 1 / -1; }
-      .setting-card h3 { margin: 0 0 6px; font-size: 13px; font-weight: 650; }
-      .setting-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-      .setting-card label { display: block; margin: 12px 0 6px; font-size: 11px; font-weight: 600; color: #e5ced8; }
-
-      .setting-select, .setting-input {
-        width: 100%;
-        min-height: 38px;
-        padding: 0 11px;
-        border: 1px solid var(--line-strong);
-        border-radius: 8px;
-        background: #11070f;
-        color: #fff;
+      .settings-content {
+        padding: 22px 26px;
+        overflow-y: auto;
+        background: rgba(34, 18, 28, 0.52);
       }
 
-      .setting-row {
+      .settings-panel[hidden] { display: none; }
+
+      .panel-heading {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .panel-sub {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      /* BrewOS Stacked Rounded Setting Cards */
+      .brew-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .brew-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 16px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       }
-      .setting-row + .setting-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-      .setting-row-copy strong { display: block; font-size: 12px; }
-      .setting-row-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
 
-      .setting-toggle {
-        width: 38px;
-        height: 20px;
+      .brew-row-copy { flex: 1; min-width: 0; }
+      .brew-row-copy strong { display: block; font-size: 13.5px; color: var(--ink); }
+      .brew-row-copy span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+      /* Sliders */
+      .brew-slider {
+        width: 170px;
+        accent-color: var(--rose);
+        cursor: pointer;
+      }
+
+      /* BrewOS Pill Toggle Switch */
+      .brew-toggle {
+        width: 46px;
+        height: 24px;
         appearance: none;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: #31192c;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: #311c29;
         cursor: pointer;
         position: relative;
-        transition: background 0.16s ease;
+        flex: none;
+        transition: background 0.16s ease, border-color 0.16s ease;
       }
 
-      .setting-toggle::before {
+      .brew-toggle::before {
         content: "";
         position: absolute;
         top: 2px;
         left: 2px;
-        width: 14px;
-        height: 14px;
+        width: 18px;
+        height: 18px;
         border-radius: 50%;
-        background: #e2ccd6;
-        transition: transform 0.16s ease;
+        background: #d6c3ce;
+        transition: transform 0.16s ease, background 0.16s ease;
       }
 
-      .setting-toggle:checked { background: var(--crimson); border-color: var(--pink); }
-      .setting-toggle:checked::before { transform: translateX(18px); background: #fff; }
+      .brew-toggle:checked {
+        background: linear-gradient(135deg, var(--crimson), var(--rose));
+        border-color: var(--pink);
+      }
 
-      .theme-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .brew-toggle:checked::before {
+        transform: translateX(22px);
+        background: #fff;
+      }
+
+      /* Segmented Controls (like 90% 100% 110% 125% 150%) */
+      .brew-segment {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 11px;
+        border: 1px solid var(--line-strong);
+        background: rgba(16, 8, 14, 0.65);
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+
+      .brew-seg-btn {
+        padding: 6px 11px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      .brew-seg-btn.active {
+        background: var(--sidebar-active);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      }
+
+      .brew-select {
+        min-width: 125px;
+        padding: 8px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(20, 10, 17, 0.82);
+        color: var(--ink);
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .brew-btn {
+        padding: 8px 15px;
+        border: 1px solid var(--line-strong);
+        border-radius: 11px;
+        background: rgba(255, 133, 162, 0.16);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        flex: none;
+      }
+
+      .brew-btn:hover {
+        border-color: var(--rose);
+        background: rgba(225, 29, 72, 0.3);
+      }
+
+      .theme-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
       .theme-option {
         display: inline-flex;
         align-items: center;
@@ -834,509 +1096,842 @@
         padding: 7px 12px;
         border: 1px solid var(--line-strong);
         border-radius: 999px;
-        background: #130811;
-        color: #ead5de;
-        font-size: 11px;
+        background: rgba(20, 10, 17, 0.72);
+        color: var(--ink);
+        font-size: 11.5px;
         cursor: pointer;
       }
-      .theme-option[aria-pressed="true"] { border-color: var(--pink); background: rgba(225, 29, 72, 0.28); color: #fff; }
+      .theme-option[aria-pressed="true"] { border-color: var(--rose); background: rgba(225, 29, 72, 0.3); color: #fff; }
       .theme-swatch { width: 13px; height: 13px; border-radius: 50%; background: var(--swatch); }
-      .custom-color { width: 38px; height: 30px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 8px; background: #130811; cursor: pointer; }
+      .custom-color { width: 34px; height: 26px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 7px; background: #120d16; cursor: pointer; }
 
-      .settings-action {
-        margin-top: 12px;
-        padding: 8px 12px;
-        border: 1px solid var(--line-strong);
-        border-radius: 8px;
-        background: #291425;
+      .profile-banner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .profile-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--crimson));
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        font-weight: 700;
         color: #fff;
-        font-size: 11px;
+      }
+
+      .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+      .settings-feedback {
+        padding: 8px 16px;
+        border-top: 1px solid var(--line);
+        margin: 0;
+        min-height: 30px;
+        color: var(--pink);
+        font-size: 11.5px;
+        background: rgba(18, 9, 15, 0.72);
+      }
+
+      /* Festive Ornament Cursor */
+      body.festive {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='13' r='7' fill='%23e11d48' stroke='%23ffd166' stroke-width='2'/%3E%3Crect x='10' y='3' width='4' height='4' rx='1' fill='%23ffd166'/%3E%3C/svg%3E") 12 12, auto;
+      }
+
+      /* Screen Saver Overlay */
+      .screensaver {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        display: none;
+        place-items: center;
+        background: radial-gradient(circle at center, rgba(225, 29, 72, 0.32), rgba(10, 4, 9, 0.96));
+        backdrop-filter: blur(10px);
+        text-align: center;
         cursor: pointer;
       }
-      .settings-action:hover { border-color: var(--pink); color: var(--pink-soft); }
-      .settings-feedback { min-height: 16px; margin: 0 22px 16px; color: var(--pink); font-size: 11px; }
 
-      body.large-text { font-size: 110%; }
+      .screensaver.visible { display: grid; }
+      .screensaver h2 {
+        font-size: clamp(38px, 7vw, 74px);
+        margin: 0;
+        font-family: var(--serif);
+        font-style: italic;
+        background: linear-gradient(120deg, var(--pink), var(--rose), var(--crimson));
+        background-clip: text;
+        color: transparent;
+      }
+      .screensaver p { color: var(--pink); margin-top: 8px; font-size: 13px; }
+
+      body.large-text { font-size: 114%; }
       body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
 
-      @media (max-width: 820px) {
-        html, body { overflow: auto; height: auto; }
-        .desktop { height: auto; min-height: calc(100svh - 54px); padding-bottom: 76px; }
-        .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
-        .desk-icon { width: 100%; }
-        .os-window {
-          position: relative !important;
-          top: auto !important;
-          left: auto !important;
-          width: 100% !important;
-          margin-top: 16px;
-          max-height: none;
-        }
-        .tiles, .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .code-split, .settings-grid { grid-template-columns: 1fr; }
-        .setting-card.wide { grid-column: auto; }
-        .watermark, .task-left { display: none; }
+      body.jelly-windows .window.jelly {
+        animation: jellyWobble 0.45s ease;
+      }
+
+      @keyframes jellyWobble {
+        0% { transform: scale(1, 1); }
+        30% { transform: scale(1.025, 0.975) skewX(-0.8deg); }
+        60% { transform: scale(0.985, 1.015) skewX(0.6deg); }
+        100% { transform: scale(1, 1); }
+      }
+
+      @media (max-width: 860px) {
+        .desktop { grid-template-columns: 1fr; padding: 14px 12px 78px; }
+        .icon-rail { grid-template-columns: repeat(4, 76px); overflow-x: auto; }
+        .tiles, .drawer-grid, .brew-card-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .settings-layout { grid-template-columns: 1fr; }
+        .settings-sidebar { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+        .settings-tab { width: auto; white-space: nowrap; }
+        .taskbar-center { display: none; }
+      }
+
+      @media (max-width: 540px) {
+        .tray .hide-sm { display: none; }
+        .brew-row { flex-direction: column; align-items: flex-start; }
+        .brew-slider { width: 100%; }
       }
     </style>
   </head>
-  <body>
-    <!-- Flowing Red & Pink Ribbon Wallpaper -->
-    <div class="wallpaper" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <body class="dark-theme liquid-glass festive taskbar-glass">
+    <!-- Wallpaper + Wavy Ribbons (Screenshot 3 aesthetic in Red/Pink) -->
+    <div class="wallpaper" id="wallpaper">
+      <svg class="wallpaper-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="ribbon1" x1="0%" y1="100%" x2="80%" y2="0%">
-            <stop offset="0%" stop-color="#881337" stop-opacity="0.75"/>
-            <stop offset="55%" stop-color="#ff3b6b" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#ffc2d1" stop-opacity="0.15"/>
+          <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff85a2" stop-opacity="0.42"/>
+            <stop offset="55%" stop-color="#e11d48" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#5c0f2b" stop-opacity="0.15"/>
           </linearGradient>
-          <linearGradient id="ribbon2" x1="20%" y1="100%" x2="100%" y2="10%">
-            <stop offset="0%" stop-color="#e11d48" stop-opacity="0.65"/>
-            <stop offset="60%" stop-color="#ff85a2" stop-opacity="0.42"/>
-            <stop offset="100%" stop-color="#fff0f3" stop-opacity="0.1"/>
+          <linearGradient id="rib2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff3b6b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ffd166" stop-opacity="0.14"/>
           </linearGradient>
         </defs>
-        <path d="M260,920 C310,640 420,440 620,120" stroke="url(#ribbon1)" stroke-width="26" fill="none" stroke-linecap="round"/>
-        <path d="M470,920 C440,620 580,380 860,60" stroke="url(#ribbon2)" stroke-width="32" fill="none" stroke-linecap="round"/>
-        <path d="M710,920 C670,690 740,480 980,220" stroke="url(#ribbon1)" stroke-width="22" fill="none" stroke-linecap="round"/>
-        <path d="M960,920 C910,650 1050,410 1290,140" stroke="url(#ribbon2)" stroke-width="28" fill="none" stroke-linecap="round"/>
-        <path d="M1190,920 C1150,700 1240,510 1420,300" stroke="url(#ribbon1)" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M980,-40 C1040,180 890,310 960,520 C1030,730 910,840 995,960" fill="none" stroke="url(#rib1)" stroke-width="46" stroke-linecap="round"/>
+        <path d="M1140,-30 C1080,190 1240,330 1165,550 C1095,760 1210,860 1130,960" fill="none" stroke="url(#rib2)" stroke-width="38" stroke-linecap="round"/>
+        <path d="M760,140 C830,290 710,430 790,610 C860,770 740,870 820,980" fill="none" stroke="url(#rib1)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M1320,120 C1250,310 1380,460 1295,650 C1235,790 1340,890 1260,980" fill="none" stroke="url(#rib2)" stroke-width="42" stroke-linecap="round"/>
       </svg>
-      <div class="particles"></div>
     </div>
 
-    <div class="watermark" aria-hidden="true">
-      <strong>Valentino OS</strong>
-      <span>Crimson &amp; Rose Edition</span>
-    </div>
+    <div class="screen-dim" id="screen-dim" aria-hidden="true"></div>
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-    <main class="desktop" id="desktop">
-      <!-- 2-Column Desktop Icons -->
-      <aside class="icon-grid" aria-label="Desktop applications">
-        <button class="desk-icon" type="button" data-app="files">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-          </span>
-          <span class="desk-label">Files</span>
-        </button>
-
-        <button class="desk-icon" type="button" data-app="games">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
-          </span>
-          <span class="desk-label">Games</span>
-        </button>
-
-        <button class="desk-icon active" type="button" data-app="browser">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          </span>
+    <!-- Desktop Environment -->
+    <div class="desktop">
+      <aside class="icon-rail" aria-label="Valentino Desktop Icons">
+        <button class="desk-icon active" type="button" data-open="home">
+          <span class="desk-glyph">v</span>
           <span class="desk-label">Valentino</span>
         </button>
-
-        <button class="desk-icon" type="button" data-app="store">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M6 7h12l1 12H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-          </span>
-          <span class="desk-label">App Store</span>
+        <button class="desk-icon" type="button" data-open="files">
+          <span class="desk-glyph cream">🗀</span>
+          <span class="desk-label">Files</span>
         </button>
-
-        <button class="desk-icon" type="button" data-app="code">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </span>
+        <button class="desk-icon" type="button" data-open="discover">
+          <span class="desk-glyph gold">✦</span>
+          <span class="desk-label">Discover</span>
+        </button>
+        <button class="desk-icon" type="button" data-open="saved">
+          <span class="desk-glyph cream">♡</span>
+          <span class="desk-label">Saved</span>
+        </button>
+        <button class="desk-icon" type="button" data-open="games">
+          <span class="desk-glyph gold">🎮</span>
+          <span class="desk-label">Games</span>
+        </button>
+        <button class="desk-icon" type="button" data-open="code">
+          <span class="desk-glyph">&lt;/&gt;</span>
           <span class="desk-label">Valentino Code</span>
         </button>
-
-        <button class="desk-icon" type="button" data-app="settings">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.5" fill="#fff"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.5" fill="#fff"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2.5" fill="#fff"/></svg>
-          </span>
-          <span class="desk-label">Settings</span>
-        </button>
-
-        <button class="desk-icon" type="button" data-app="terminal">
-          <span class="app-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          </span>
+        <button class="desk-icon" type="button" data-open="terminal">
+          <span class="desk-glyph cream">&gt;_</span>
           <span class="desk-label">Terminal</span>
+        </button>
+        <button class="desk-icon" type="button" data-open="settings">
+          <span class="desk-glyph gold">⚙</span>
+          <span class="desk-label">Settings</span>
         </button>
       </aside>
 
-      <!-- Window 1: Valentino Browser (Open by Default) -->
-      <section class="os-window" id="win-browser" style="--win-top:24px;--win-left:232px;--win-width:min(860px, calc(100vw - 260px));z-index:10;" aria-labelledby="hero-title">
-        <div class="titlebar" data-drag="win-browser">
-          <div class="title-left">
-            <span class="title-pill" aria-hidden="true"></span>
-            <span>Valentino Browser — Ultraviolet Proxy</span>
-          </div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-browser" title="Minimize">―</button>
-            <button class="win-btn" type="button" data-max="win-browser" title="Maximize">□</button>
-            <button class="win-btn close" type="button" data-close="win-browser" title="Close">×</button>
-          </div>
-        </div>
-
-        <div class="window-body browser-hero">
-          <div class="brand-badge">Valentino OS · Crimson &amp; Pink Proxy</div>
-          <h1 id="hero-title">valen<span>tino.</span></h1>
-          <p class="subtitle">Browse privately, launch apps from your desktop, or customize Valentino.</p>
-
-          <form class="search-box" id="search-form" role="search">
-            <span aria-hidden="true" style="color:var(--pink);font-size:18px;">⌕</span>
-            <input id="search-input" type="search" aria-label="Search Valentino" placeholder="Search the web or enter a URL..." autocomplete="off">
-            <button class="search-btn" type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
-          </form>
-          <p class="message" id="search-message" aria-live="polite"></p>
-
-          <div class="tabs" role="tablist" aria-label="Search category">
-            <button class="tab active" type="button" role="tab" aria-selected="true" data-category="All">All</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Images">Images</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Videos">Videos</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="News">News</button>
-            <div class="hint" id="provider-credit">Powered by Bing · proxied with Ultraviolet</div>
-          </div>
-
-          <iframe class="results-frame" id="results-frame" title="Search results" referrerpolicy="no-referrer"></iframe>
-
-          <div class="tiles" aria-label="Quick shortcuts">
-            <a class="tile" href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">♪</span><span>TikTok</span>
-            </a>
-            <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">▶</span><span>YouTube</span>
-            </a>
-            <a class="tile" href="https://github.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">⌘</span><span>GitHub</span>
-            </a>
-            <a class="tile" href="https://play.geforcenow.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">✦</span><span>GeForce NOW</span>
-            </a>
-            <a class="tile" href="https://tubitv.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">T</span><span>Tubi</span>
-            </a>
-            <a class="tile" href="https://pluto.tv/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">P</span><span>Pluto TV</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Window 2: Games -->
-      <section class="os-window" id="win-games" hidden style="--win-top:58px;--win-left:272px;--win-width:min(760px, calc(100vw - 300px));z-index:9;">
-        <div class="titlebar" data-drag="win-games">
-          <div class="title-left"><span class="title-pill"></span><span>Valentino Games</span></div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-games">―</button>
-            <button class="win-btn" type="button" data-max="win-games">□</button>
-            <button class="win-btn close" type="button" data-close="win-games">×</button>
-          </div>
-        </div>
-        <div class="window-body">
-          <div class="app-grid">
-            <a class="app-card" href="https://play.geforcenow.com/" target="_blank" rel="noreferrer">
-              <strong>GeForce NOW</strong>
-              <span>Stream PC games right in your browser.</span>
-              <span class="tag">Cloud Gaming</span>
-            </a>
-            <a class="app-card" href="https://poki.com/" target="_blank" rel="noreferrer">
-              <strong>Poki Arcade</strong>
-              <span>Instant web games with zero downloads.</span>
-              <span class="tag">Web Games</span>
-            </a>
-            <a class="app-card" href="https://www.crazygames.com/" target="_blank" rel="noreferrer">
-              <strong>CrazyGames</strong>
-              <span>3D action, racing, and multiplayer titles.</span>
-              <span class="tag">Multiplayer</span>
-            </a>
-            <a class="app-card" href="https://www.xbox.com/play" target="_blank" rel="noreferrer">
-              <strong>Xbox Cloud Gaming</strong>
-              <span>Play console hits from anywhere.</span>
-              <span class="tag">Cloud</span>
-            </a>
-            <a class="app-card" href="https://krunker.io/" target="_blank" rel="noreferrer">
-              <strong>Krunker.io</strong>
-              <span>Fast-paced browser FPS arena.</span>
-              <span class="tag">FPS</span>
-            </a>
-            <a class="app-card" href="https://slowroads.io/" target="_blank" rel="noreferrer">
-              <strong>Slow Roads</strong>
-              <span>Endless scenic driving synthesizer.</span>
-              <span class="tag">Chill</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Window 3: App Store -->
-      <section class="os-window" id="win-store" hidden style="--win-top:76px;--win-left:294px;--win-width:min(760px, calc(100vw - 320px));z-index:9;">
-        <div class="titlebar" data-drag="win-store">
-          <div class="title-left"><span class="title-pill"></span><span>Valentino App Store</span></div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-store">―</button>
-            <button class="win-btn" type="button" data-max="win-store">□</button>
-            <button class="win-btn close" type="button" data-close="win-store">×</button>
-          </div>
-        </div>
-        <div class="window-body">
-          <div class="app-grid">
-            <a class="app-card" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-              <strong>YouTube</strong>
-              <span>Videos, music, and live streams.</span>
-              <span class="tag">Media</span>
-            </a>
-            <a class="app-card" href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
-              <strong>TikTok</strong>
-              <span>Short-form video feed and creators.</span>
-              <span class="tag">Social</span>
-            </a>
-            <a class="app-card" href="https://open.spotify.com/" target="_blank" rel="noreferrer">
-              <strong>Spotify Web</strong>
-              <span>Playlists, podcasts, and mood mixes.</span>
-              <span class="tag">Music</span>
-            </a>
-            <a class="app-card" href="https://tubitv.com/" target="_blank" rel="noreferrer">
-              <strong>Tubi TV</strong>
-              <span>Free movies and series on demand.</span>
-              <span class="tag">Streaming</span>
-            </a>
-            <a class="app-card" href="https://discord.com/app" target="_blank" rel="noreferrer">
-              <strong>Discord</strong>
-              <span>Voice, text, and community servers.</span>
-              <span class="tag">Chat</span>
-            </a>
-            <a class="app-card" href="https://github.com/" target="_blank" rel="noreferrer">
-              <strong>GitHub</strong>
-              <span>Repositories, gists, and open source.</span>
-              <span class="tag">Developer</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Window 4: Files -->
-      <section class="os-window" id="win-files" hidden style="--win-top:68px;--win-left:264px;--win-width:min(720px, calc(100vw - 290px));z-index:9;">
-        <div class="titlebar" data-drag="win-files">
-          <div class="title-left"><span class="title-pill"></span><span>Valentino Files — Saved Quick Searches</span></div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-files">―</button>
-            <button class="win-btn" type="button" data-max="win-files">□</button>
-            <button class="win-btn close" type="button" data-close="win-files">×</button>
-          </div>
-        </div>
-        <div class="window-body">
-          <div class="app-grid">
-            <button class="app-card" type="button" data-quick-search="trending music 2026">
-              <strong>Music &amp; Charts.val</strong>
-              <span>Click to run search in Valentino Browser.</span>
-              <span class="tag">Saved Query</span>
-            </button>
-            <button class="app-card" type="button" data-quick-search="modern red and pink UI design">
-              <strong>Design Inspiration.val</strong>
-              <span>Click to run search in Valentino Browser.</span>
-              <span class="tag">Saved Query</span>
-            </button>
-            <button class="app-card" type="button" data-quick-search="latest gaming news">
-              <strong>Gaming News.val</strong>
-              <span>Click to run search in Valentino Browser.</span>
-              <span class="tag">Saved Query</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Window 5: Valentino Code -->
-      <section class="os-window" id="win-code" hidden style="--win-top:64px;--win-left:260px;--win-width:min(820px, calc(100vw - 290px));z-index:9;">
-        <div class="titlebar" data-drag="win-code">
-          <div class="title-left"><span class="title-pill"></span><span>Valentino Code — Live Scratchpad</span></div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-code">―</button>
-            <button class="win-btn" type="button" data-max="win-code">□</button>
-            <button class="win-btn close" type="button" data-close="win-code">×</button>
-          </div>
-        </div>
-        <div class="window-body">
-          <div class="code-split">
-            <textarea class="code-editor" id="code-editor" aria-label="HTML scratchpad"><style>
-  body { background:#120710; color:#ff85a2; font-family:sans-serif; display:grid; place-items:center; height:90vh; margin:0; }
-  h2 { background:linear-gradient(90deg,#ff85a2,#e11d48); -webkit-background-clip:text; color:transparent; }
-</style>
-<h2>Hello from Valentino Code ♥</h2></textarea>
-            <iframe class="code-preview" id="code-preview" title="Live code preview"></iframe>
-          </div>
-        </div>
-      </section>
-
-      <!-- Window 6: Terminal -->
-      <section class="os-window" id="win-terminal" hidden style="--win-top:84px;--win-left:286px;--win-width:min(720px, calc(100vw - 310px));z-index:9;">
-        <div class="titlebar" data-drag="win-terminal">
-          <div class="title-left"><span class="title-pill"></span><span>Valentino Terminal</span></div>
-          <div class="win-controls">
-            <button class="win-btn" type="button" data-min="win-terminal">―</button>
-            <button class="win-btn" type="button" data-max="win-terminal">□</button>
-            <button class="win-btn close" type="button" data-close="win-terminal">×</button>
-          </div>
-        </div>
-        <div class="window-body">
-          <div class="terminal-box">
-            <div class="term-log" id="term-log">
-              <div>Valentino OS [Version 2.0 · Crimson &amp; Rose]</div>
-              <div>Type <strong>help</strong> to see available commands.</div>
+      <main>
+        <section class="window" id="main-window" aria-labelledby="hero-title">
+          <div class="titlebar" id="main-titlebar">
+            <div class="title-left">
+              <span class="title-badge" id="title-badge">v</span>
+              <span id="window-title">Valentino Desktop</span>
             </div>
-            <form class="term-line" id="term-form">
-              <span class="term-prompt">valentino@os:~$</span>
-              <input class="term-input" id="term-input" type="text" autocomplete="off" aria-label="Terminal command">
-            </form>
+            <div class="win-controls">
+              <button class="win-btn" id="win-min" type="button" title="Minimize / Roll up">―</button>
+              <button class="win-btn" id="win-max" type="button" title="Maximize / Restore">□</button>
+              <button class="win-btn close" id="win-restore" type="button" title="Reset view">×</button>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
 
-    <!-- Centered Start Launcher -->
-    <div class="start-menu" id="start-menu" role="dialog" aria-label="Valentino launcher" hidden>
-      <div class="start-header">
-        <strong>Valentino OS Launcher</strong>
-        <span style="font-size:11px;color:var(--muted);">Ctrl + K to Search</span>
+          <div class="window-body">
+            <div class="pill" id="greeting-pill">ValentinoOS · Red &amp; Pink Proxy Desktop</div>
+            <h1 id="hero-title">valen<span>tino.</span></h1>
+            <p class="subtitle" id="subtitle-text">Welcome back, nunezo. Search the web through Ultraviolet, launch pinned apps, or customize ValentinoOS in Settings.</p>
+
+            <form class="search-box" id="search-form" role="search">
+              <span aria-hidden="true" style="color:var(--pink);font-size:18px;">⌕</span>
+              <input id="search-input" type="search" aria-label="Search Valentino" placeholder="Search anything or enter a URL..." autocomplete="off">
+              <button class="search-btn" type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="message" id="search-message" aria-live="polite"></p>
+
+            <!-- BrewOS-style Quick Control Cards -->
+            <div class="brew-card-strip">
+              <div class="brew-card">
+                <div class="brew-card-top">
+                  <strong>Festive Decorations</strong>
+                  <button class="mini-pill-btn" id="quick-festive-btn" type="button">Toggle</button>
+                </div>
+                <span>String lights, snow particles &amp; ornament cursor.</span>
+              </div>
+              <div class="brew-card">
+                <div class="brew-card-top">
+                  <strong>Proxy Transport</strong>
+                  <button class="mini-pill-btn" id="quick-sound-btn" type="button">Play Chime</button>
+                </div>
+                <span id="quick-proxy-status">Ultraviolet + Epoxy/WISP ready</span>
+              </div>
+              <div class="brew-card">
+                <div class="brew-card-top">
+                  <strong>Open Valentino Settings</strong>
+                  <button class="mini-pill-btn" data-open="settings" type="button">Settings</button>
+                </div>
+                <span>Display, Sound, System, Accounts &amp; Personalization.</span>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Search category">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-category="All">All</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-category="Images">Images</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-category="Videos">Videos</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-category="News">News</button>
+              <div class="hint" id="provider-credit">Powered by Bing · proxied with Ultraviolet</div>
+            </div>
+
+            <iframe class="results-frame" id="results-frame" title="Search results" referrerpolicy="no-referrer"></iframe>
+
+            <!-- Secondary App Drawer -->
+            <div class="app-drawer" id="app-drawer" hidden>
+              <div class="drawer-top">
+                <h2 id="drawer-heading">Discover</h2>
+                <button class="drawer-close" id="close-drawer" type="button">Close</button>
+              </div>
+              <div class="drawer-grid" id="drawer-grid"></div>
+              <div id="drawer-extra"></div>
+            </div>
+
+            <!-- Pinned Apps Tiles -->
+            <div class="tiles" aria-label="Pinned apps">
+              <a class="tile" href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">♪</span><span>TikTok</span>
+              </a>
+              <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">▶</span><span>YouTube</span>
+              </a>
+              <a class="tile" href="https://github.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">⌘</span><span>GitHub</span>
+              </a>
+              <a class="tile" href="https://play.geforcenow.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">✦</span><span>GeForce NOW</span>
+              </a>
+              <a class="tile" href="https://tubitv.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">T</span><span>Tubi</span>
+              </a>
+              <a class="tile" href="https://pluto.tv/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">P</span><span>Pluto TV</span>
+              </a>
+              <a class="tile" href="https://discord.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">◈</span><span>Discord</span>
+              </a>
+              <a class="tile" href="https://twitch.tv/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">◉</span><span>Twitch</span>
+              </a>
+              <a class="tile" href="https://open.spotify.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">●</span><span>Spotify</span>
+              </a>
+              <a class="tile" href="https://www.reddit.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">☻</span><span>Reddit</span>
+              </a>
+              <a class="tile" href="https://x.com/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">𝕏</span><span>X</span>
+              </a>
+              <a class="tile" href="https://wikipedia.org/" target="_blank" rel="noreferrer">
+                <span class="tile-icon" aria-hidden="true">W</span><span>Wikipedia</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="start-menu" role="dialog" aria-label="Start menu" hidden>
+      <div class="start-user">
+        <div class="start-avatar" id="start-avatar">N</div>
+        <div>
+          <strong id="start-username" style="display:block;font-size:13px;">nunezo</strong>
+          <span style="font-size:11px;color:var(--muted);">Local account on ValentinoOS</span>
+        </div>
       </div>
-      <div class="start-grid">
-        <button class="start-app" type="button" data-app="browser"><span>Browser</span></button>
-        <button class="start-app" type="button" data-app="games"><span>Games</span></button>
-        <button class="start-app" type="button" data-app="store"><span>App Store</span></button>
-        <button class="start-app" type="button" data-app="files"><span>Files</span></button>
-        <button class="start-app" type="button" data-app="code"><span>Code</span></button>
-        <button class="start-app" type="button" data-app="terminal"><span>Terminal</span></button>
-        <button class="start-app" type="button" data-app="settings"><span>Settings</span></button>
-        <button class="start-app" type="button" id="minimize-all"><span>Desktop</span></button>
+      <p class="start-title">Quick Launch</p>
+      <div class="start-list">
+        <button class="start-item" type="button" data-open="home"><span>Valentino Search</span><span>Ctrl+K</span></button>
+        <button class="start-item" type="button" data-open="discover"><span>Discover Picks</span><span>✧</span></button>
+        <button class="start-item" type="button" data-open="saved"><span>Saved Queries</span><span>♡</span></button>
+        <button class="start-item" type="button" data-open="files"><span>Valentino Files</span><span>🗀</span></button>
+        <button class="start-item" type="button" data-open="games"><span>Proxy Games</span><span>🎮</span></button>
+        <button class="start-item" type="button" data-open="terminal"><span>Valentino Terminal</span><span>&gt;_</span></button>
+        <button class="start-item" type="button" data-open="settings"><span>Settings</span><span>⚙</span></button>
       </div>
     </div>
 
-    <!-- Bottom Windows-Style Taskbar -->
-    <footer class="taskbar" aria-label="Desktop taskbar">
-      <div class="task-left">
-        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--crimson));box-shadow:0 0 10px var(--rose);"></span>
-        <span>Valentino OS</span>
+    <!-- Bottom Taskbar with String Lights (Screenshot 3) -->
+    <footer class="taskbar" aria-label="Taskbar">
+      <div class="festive-lights" id="festive-lights" aria-hidden="true"></div>
+
+      <div class="taskbar-left">
+        <button class="task-btn" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
+          <span class="start-logo" aria-hidden="true">v</span>
+          <span>Start</span>
+        </button>
+        <button class="task-btn active" type="button" data-open="home">Valentino</button>
       </div>
 
-      <div class="task-dock" aria-label="Pinned taskbar apps">
-        <button class="dock-btn" id="start-btn" type="button" title="Valentino Start" aria-expanded="false" aria-controls="start-menu">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
-        </button>
-        <button class="dock-btn running" type="button" data-app="browser" title="Valentino Browser">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-        </button>
-        <button class="dock-btn" type="button" data-app="files" title="Files">
-          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-        </button>
-        <button class="dock-btn" type="button" data-app="games" title="Games">
-          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
-        </button>
-        <button class="dock-btn" type="button" data-app="code" title="Valentino Code">
-          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </button>
-        <button class="dock-btn" type="button" data-app="settings" title="Settings">
-          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.5" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2.5" fill="currentColor"/></svg>
-        </button>
+      <div class="taskbar-center" aria-label="Pinned taskbar icons">
+        <button class="task-icon-pill" type="button" data-open="home" title="Valentino Search">⌕</button>
+        <button class="task-icon-pill" type="button" data-open="files" title="Files">🗀</button>
+        <button class="task-icon-pill" type="button" data-open="discover" title="Discover">✦</button>
+        <button class="task-icon-pill" type="button" data-open="games" title="Games">🎮</button>
+        <button class="task-icon-pill" type="button" data-open="terminal" title="Terminal">&gt;_</button>
+        <button class="task-icon-pill" type="button" data-open="settings" title="Settings">⚙</button>
       </div>
 
-      <div class="tray">
-        <span class="tray-item">
-          <span class="tray-dot" id="net-dot" aria-hidden="true"></span>
-          <span id="network-label">Online</span>
-        </span>
-        <span class="tray-item" id="battery-label">Battery —</span>
-        <span class="tray-item" id="current-date">Today</span>
-        <span class="tray-item" id="current-time">--:--</span>
+      <div class="taskbar-right">
+        <div class="tray">
+          <span class="tray-item hide-sm" title="Sound Volume">
+            <span id="tray-volume-icon">🔊</span>
+          </span>
+          <span class="tray-item hide-sm">
+            <span class="tray-dot" id="net-dot" aria-hidden="true"></span>
+            <span id="network-label">Online</span>
+          </span>
+          <span class="tray-item hide-sm" id="battery-label">Battery —</span>
+          <span class="tray-item" id="current-date">Today</span>
+          <span class="tray-item" id="current-time">--:--</span>
+        </div>
       </div>
     </footer>
 
-    <!-- Settings Dialog -->
+    <!-- Full BrewOS-Style Valentino Settings Window (Matches Screenshots 1,2,4,5,6,7,8,9) -->
     <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-heading">
-      <div class="settings-header">
-        <div>
-          <h2 class="settings-heading" id="settings-heading">Valentino Settings</h2>
-          <p class="settings-subtitle">Configure your proxy, search engine, and red/pink theme.</p>
+      <div class="settings-shell">
+        <div class="settings-topbar">
+          <div class="settings-topbar-left">
+            <span class="title-badge">⚙</span>
+            <span>Settings</span>
+          </div>
+          <div class="win-controls">
+            <button class="win-btn" id="settings-min-btn" type="button" title="Minimize">―</button>
+            <button class="win-btn" type="button" title="Full size">□</button>
+            <button class="win-btn close" id="close-settings" type="button" aria-label="Close settings">×</button>
+          </div>
         </div>
-        <button class="icon-button" id="close-settings" type="button" aria-label="Close settings">×</button>
+
+        <div class="settings-layout">
+          <!-- Left Sidebar matching Screenshot 1-9 -->
+          <nav class="settings-sidebar" role="tablist" aria-label="Settings categories">
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-personalization" data-settings-tab="personalization">
+              <span>🎨</span><span>Personalization</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-accounts" data-settings-tab="accounts">
+              <span>👤</span><span>Accounts</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-system" data-settings-tab="system">
+              <span>🖥</span><span>System</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-display" data-settings-tab="display">
+              <span>☀</span><span>Display</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-sound" data-settings-tab="sound">
+              <span>🔊</span><span>Sound</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="settings-proxy" data-settings-tab="proxy">
+              <span>🌐</span><span>Network and internet</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-privacy" data-settings-tab="privacy">
+              <span>🛡</span><span>Privacy and security</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-apps" data-settings-tab="apps">
+              <span>❖</span><span>Apps</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-time" data-settings-tab="time">
+              <span>🕒</span><span>Time and language</span>
+            </button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-accessibility" data-settings-tab="accessibility">
+              <span>♿</span><span>Accessibility</span>
+            </button>
+          </nav>
+
+          <!-- Right Content Panels -->
+          <div class="settings-content">
+            <!-- 1. Personalization (Screenshot 9) -->
+            <section class="settings-panel" id="settings-personalization" role="tabpanel" hidden>
+              <h2 class="panel-heading">Personalization</h2>
+              <p class="panel-sub">Change how ValentinoOS looks.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Dark theme</strong>
+                    <span>Use dark velvet colors for windows, menus, the taskbar and the wallpaper.</span>
+                  </div>
+                  <input class="brew-toggle" id="dark-theme-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Liquid glass</strong>
+                    <span>Frosted, see-through taskbar, menus, notifications and lock screen. Turn off for solid surfaces.</span>
+                  </div>
+                  <input class="brew-toggle" id="liquid-glass-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Valentino festive decorations</strong>
+                    <span>Turns on all of it: snow, a string of lights on the taskbar, an ornament cursor and the festive logo.</span>
+                  </div>
+                  <input class="brew-toggle" id="festive-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Taskbar glass</strong>
+                    <span>Make the taskbar frosted and see-through. Works on its own, even with Liquid glass off.</span>
+                  </div>
+                  <input class="brew-toggle" id="taskbar-glass-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row" style="flex-direction:column;align-items:flex-start;">
+                  <div class="brew-row-copy">
+                    <strong>Accent color</strong>
+                    <span>Pick a red, pink, or custom Valentino accent color.</span>
+                  </div>
+                  <div class="theme-options" role="group" aria-label="Preset accent colors">
+                    <button class="theme-option" type="button" data-accent="#ff3b6b" aria-pressed="true"><span class="theme-swatch" style="--swatch:#ff3b6b"></span>Hot Rose</button>
+                    <button class="theme-option" type="button" data-accent="#e11d48" aria-pressed="false"><span class="theme-swatch" style="--swatch:#e11d48"></span>Crimson Red</button>
+                    <button class="theme-option" type="button" data-accent="#ff7597" aria-pressed="false"><span class="theme-swatch" style="--swatch:#ff7597"></span>Sakura Pink</button>
+                    <button class="theme-option" type="button" data-accent="#f43f5e" aria-pressed="false"><span class="theme-swatch" style="--swatch:#f43f5e"></span>Ruby Pink</button>
+                    <label class="theme-option" for="custom-accent">
+                      <span class="theme-swatch" style="--swatch:conic-gradient(#ff3b6b,#e11d48,#ff85a2,#f43f5e,#ff3b6b)"></span>Custom
+                      <input class="custom-color" id="custom-accent" type="color" value="#ff3b6b" aria-label="Choose a custom accent color">
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Accounts (Screenshots 7 & 8) -->
+            <section class="settings-panel" id="settings-accounts" role="tabpanel" hidden>
+              <h2 class="panel-heading">Accounts</h2>
+              <p class="panel-sub">Your account and how you sign in.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="profile-banner">
+                    <div class="profile-circle" id="profile-preview">N</div>
+                    <div class="brew-row-copy">
+                      <strong id="account-name-display">nunezo</strong>
+                      <span>Local account on this device</span>
+                    </div>
+                  </div>
+                  <button class="brew-btn" id="preset-name-btn" type="button">Cycle Name</button>
+                </div>
+                <div class="brew-row" style="flex-wrap:wrap;">
+                  <div class="brew-row-copy">
+                    <strong>Profile picture</strong>
+                    <span>Shown on the lock screen, the Start menu and here.</span>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <label class="brew-btn" for="avatar-upload" style="display:inline-flex;align-items:center;">Upload</label>
+                    <input id="avatar-upload" type="file" accept="image/*" hidden>
+                    <button class="brew-btn" id="avatar-preset-btn" type="button">Preset</button>
+                    <button class="brew-btn" id="avatar-remove-btn" type="button">Remove</button>
+                  </div>
+                </div>
+                <h3 style="margin:8px 0 2px;font-size:14px;">Sign-in options</h3>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Require sign-in</strong>
+                    <span>Ask for your password, PIN or pattern when ValentinoOS starts or when you lock it. Turn this off to go straight to the desktop.</span>
+                  </div>
+                  <input class="brew-toggle" id="require-signin-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Change sign-in method</strong>
+                    <span id="signin-method-label">Current: Password</span>
+                  </div>
+                  <button class="brew-btn" id="change-signin-btn" type="button">Change</button>
+                </div>
+                <h3 style="margin:8px 0 2px;font-size:14px;">Setup</h3>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Run setup again</strong>
+                    <span>Change language, theme, accent color, wallpaper and clock settings.</span>
+                  </div>
+                  <button class="brew-btn" id="run-setup-again-btn" type="button">Run setup</button>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Reset ValentinoOS</strong>
+                    <span>Erase your account preferences, files and settings on this device.</span>
+                  </div>
+                  <button class="brew-btn" id="reset-os-btn" type="button">Reset</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. System (Screenshots 5 & 6) -->
+            <section class="settings-panel" id="settings-system" role="tabpanel" hidden>
+              <h2 class="panel-heading">System</h2>
+              <p class="panel-sub">How windows move, snap and behave.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Drag smoothness</strong>
+                    <span>The window follows your pointer a little behind it, so movement feels softer.</span>
+                  </div>
+                  <div class="brew-segment" id="drag-smooth-seg">
+                    <button class="brew-seg-btn" type="button" data-drag="0">Off</button>
+                    <button class="brew-seg-btn" type="button" data-drag="1">Light</button>
+                    <button class="brew-seg-btn active" type="button" data-drag="2">Medium</button>
+                    <button class="brew-seg-btn" type="button" data-drag="3">Heavy</button>
+                  </div>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Jelly windows</strong>
+                    <span>Windows wobble like jelly when you drag or shake them.</span>
+                  </div>
+                  <input class="brew-toggle" id="jelly-windows-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Double-click a title bar</strong>
+                    <span>What happens when you double-click the top of a window.</span>
+                  </div>
+                  <div class="brew-segment" id="double-click-seg">
+                    <button class="brew-seg-btn active" type="button" data-dblclick="maximize">Maximize</button>
+                    <button class="brew-seg-btn" type="button" data-dblclick="minimize">Minimize</button>
+                    <button class="brew-seg-btn" type="button" data-dblclick="rollup">Roll up</button>
+                    <button class="brew-seg-btn" type="button" data-dblclick="nothing">Nothing</button>
+                  </div>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Snap to screen edges</strong>
+                    <span>Drag a window to an edge for half the screen, a corner for a quarter, or the top to maximize.</span>
+                  </div>
+                  <input class="brew-toggle" id="snap-edges-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Taskbar previews</strong>
+                    <span>Hover a taskbar icon to see its open windows.</span>
+                  </div>
+                  <input class="brew-toggle" id="taskbar-previews-toggle" type="checkbox" checked>
+                </div>
+                <h3 style="margin:8px 0 2px;font-size:14px;">Shortcuts</h3>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Switch windows</strong>
+                    <span>Hold Alt and press Tab. Add Shift to go back. Release Alt to switch. If your system keeps Alt+Tab, use Ctrl+Alt+Tab.</span>
+                  </div>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Snap and maximize</strong>
+                    <span>Super or Ctrl+Alt with the arrow keys. Left and right snap, up maximizes, down restores or minimizes.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. Display (Screenshots 2 & 4) -->
+            <section class="settings-panel" id="settings-display" role="tabpanel" hidden>
+              <h2 class="panel-heading">Display</h2>
+              <p class="panel-sub">Brightness, night light, text size and screen saver.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Brightness</strong>
+                    <span>Dim the whole screen.</span>
+                  </div>
+                  <input class="brew-slider" id="brightness-slider" type="range" min="45" max="100" value="100">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Night light</strong>
+                    <span>Warm the colors in the evening to ease your eyes.</span>
+                  </div>
+                  <input class="brew-toggle" id="night-light-toggle" type="checkbox">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Night light strength</strong>
+                    <span>How warm the screen looks.</span>
+                  </div>
+                  <input class="brew-slider" id="night-light-strength" type="range" min="10" max="100" value="45">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Text size in apps</strong>
+                    <span>Scales the text in app windows. Games, Valentino Code and the Browser keep their own size.</span>
+                  </div>
+                  <div class="brew-segment" id="text-scale-seg">
+                    <button class="brew-seg-btn" type="button" data-scale="90">90%</button>
+                    <button class="brew-seg-btn active" type="button" data-scale="100">100%</button>
+                    <button class="brew-seg-btn" type="button" data-scale="110">110%</button>
+                    <button class="brew-seg-btn" type="button" data-scale="125">125%</button>
+                    <button class="brew-seg-btn" type="button" data-scale="150">150%</button>
+                  </div>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Window animations</strong>
+                    <span>How windows open and minimize.</span>
+                  </div>
+                  <div class="brew-segment" id="win-anim-seg">
+                    <button class="brew-seg-btn" type="button" data-anim="off">Off</button>
+                    <button class="brew-seg-btn active" type="button" data-anim="standard">Standard</button>
+                    <button class="brew-seg-btn" type="button" data-anim="genie">Genie</button>
+                  </div>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Screen saver</strong>
+                    <span>Starts after you stop using ValentinoOS. Not during games or video.</span>
+                  </div>
+                  <div class="brew-segment" id="screensaver-seg">
+                    <button class="brew-seg-btn" type="button" data-saver="0">Never</button>
+                    <button class="brew-seg-btn" type="button" data-saver="1">1 min</button>
+                    <button class="brew-seg-btn" type="button" data-saver="5">5 min</button>
+                    <button class="brew-seg-btn active" type="button" data-saver="10">10 min</button>
+                    <button class="brew-seg-btn" type="button" data-saver="30">30 min</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Sound (Screenshot 1) -->
+            <section class="settings-panel" id="settings-sound" role="tabpanel" hidden>
+              <h2 class="panel-heading">Sound</h2>
+              <p class="panel-sub">Volume, notification chimes and interface sounds.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Volume</strong>
+                    <span>Master volume for ValentinoOS sounds.</span>
+                  </div>
+                  <input class="brew-slider" id="volume-slider" type="range" min="0" max="100" value="80">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Notification sound</strong>
+                    <span>Play a chime when a notification arrives.</span>
+                  </div>
+                  <input class="brew-toggle" id="notif-sound-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Interface sounds</strong>
+                    <span>Soft sounds when windows open and close.</span>
+                  </div>
+                  <input class="brew-toggle" id="interface-sound-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Test sound</strong>
+                    <span>Play the notification chime.</span>
+                  </div>
+                  <button class="brew-btn" id="test-sound-btn" type="button">Play</button>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Notification sound</strong>
+                    <span>The sound that plays when a notification arrives.</span>
+                  </div>
+                  <select class="brew-select" id="chime-select">
+                    <option value="Chime">Chime</option>
+                    <option value="Rose Bell">Rose Bell</option>
+                    <option value="Valentino Pulse">Valentino Pulse</option>
+                    <option value="Soft Pop">Soft Pop</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. Network and Internet / Proxy -->
+            <section class="settings-panel" id="settings-proxy" role="tabpanel">
+              <h2 class="panel-heading">Network and internet</h2>
+              <p class="panel-sub">Ultraviolet proxy connection and default search provider.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Ultraviolet connection</strong>
+                    <span>Search traffic uses this Valentino server.</span>
+                  </div>
+                  <input class="brew-select" id="wisp-address" value="Same-origin Valentino server" readonly style="width:210px;">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Default search engine</strong>
+                    <span>Choose which search provider receives your query.</span>
+                  </div>
+                  <select class="brew-select" id="search-provider">
+                    <option value="Bing">Bing</option>
+                    <option value="DuckDuckGo">DuckDuckGo</option>
+                    <option value="Google">Google</option>
+                    <option value="Brave">Brave</option>
+                  </select>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Fallback behavior</strong>
+                    <span>No silent fallback relay is configured; connection errors are shown directly.</span>
+                  </div>
+                  <span class="pill">Direct WISP</span>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Cached resources</strong>
+                    <span>Clear cached service worker or app resources stored in this browser.</span>
+                  </div>
+                  <button class="brew-btn" id="clear-site-cache" type="button">Clear cached resources</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. Privacy and Security -->
+            <section class="settings-panel" id="settings-privacy" role="tabpanel" hidden>
+              <h2 class="panel-heading">Privacy and security</h2>
+              <p class="panel-sub">Control referrers, local storage and history.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Strict no-referrer policy</strong>
+                    <span>Prevent proxied frames from receiving referrer headers.</span>
+                  </div>
+                  <input class="brew-toggle" id="referrer-toggle" type="checkbox" checked>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Clear saved queries &amp; preferences</strong>
+                    <span>Remove local ValentinoOS saved search history.</span>
+                  </div>
+                  <button class="brew-btn" id="clear-saved-history" type="button">Clear saved queries</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. Apps -->
+            <section class="settings-panel" id="settings-apps" role="tabpanel" hidden>
+              <h2 class="panel-heading">Apps</h2>
+              <p class="panel-sub">Manage ValentinoOS desktop utilities and window state.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Reset main window geometry</strong>
+                    <span>Restore Valentino Search to standard centered size.</span>
+                  </div>
+                  <button class="brew-btn" id="reset-window-btn" type="button">Reset window</button>
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Open Valentino Terminal</strong>
+                    <span>Run quick commands like <code>help</code>, <code>search</code>, or <code>festive</code>.</span>
+                  </div>
+                  <button class="brew-btn" data-open="terminal" type="button">Launch Terminal</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. Time and Language -->
+            <section class="settings-panel" id="settings-time" role="tabpanel" hidden>
+              <h2 class="panel-heading">Time and language</h2>
+              <p class="panel-sub">Clock format and tray display.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>24-hour clock</strong>
+                    <span>Show time in 24-hour format in the taskbar tray.</span>
+                  </div>
+                  <input class="brew-toggle" id="clock-24h-toggle" type="checkbox">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Show date in tray</strong>
+                    <span>Display current month and day next to the clock.</span>
+                  </div>
+                  <input class="brew-toggle" id="show-date-toggle" type="checkbox" checked>
+                </div>
+              </div>
+            </section>
+
+            <!-- 10. Accessibility -->
+            <section class="settings-panel" id="settings-accessibility" role="tabpanel" hidden>
+              <h2 class="panel-heading">Accessibility</h2>
+              <p class="panel-sub">Motion, contrast and keyboard navigation.</p>
+              <div class="brew-stack">
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Reduce motion</strong>
+                    <span>Minimize transitions and smooth scroll.</span>
+                  </div>
+                  <input class="brew-toggle" id="reduce-motion-toggle" type="checkbox">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Larger text</strong>
+                    <span>Increase supporting text size across ValentinoOS.</span>
+                  </div>
+                  <input class="brew-toggle" id="large-text-toggle" type="checkbox">
+                </div>
+                <div class="brew-row">
+                  <div class="brew-row-copy">
+                    <strong>Keyboard shortcut</strong>
+                    <span><kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>) focuses the search bar. <kbd>Esc</kbd> closes menus.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
       </div>
-      <div class="settings-tabs" role="tablist" aria-label="Settings categories">
-        <button class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="settings-proxy" data-settings-tab="proxy">Proxy</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-browser" data-settings-tab="browser">Browser</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-customize" data-settings-tab="customize">Customize</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-accessibility" data-settings-tab="accessibility">Accessibility</button>
-      </div>
-      <section class="settings-panel" id="settings-proxy" role="tabpanel">
-        <div class="settings-grid">
-          <article class="setting-card">
-            <h3>Ultraviolet connection</h3>
-            <p>Search traffic routes through this Valentino server.</p>
-            <label for="wisp-address">WISP endpoint</label>
-            <input class="setting-input" id="wisp-address" value="Same-origin Valentino server" readonly>
-          </article>
-          <article class="setting-card">
-            <h3>Fallback behavior</h3>
-            <p>No silent fallback relay is configured; connection errors appear directly.</p>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-browser" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <h3>Default search engine</h3>
-            <p>Choose which search provider receives your query.</p>
-            <label for="search-provider">Search provider</label>
-            <select class="setting-select" id="search-provider">
-              <option value="Bing">Bing</option>
-              <option value="DuckDuckGo">DuckDuckGo</option>
-              <option value="Google">Google</option>
-              <option value="Brave">Brave</option>
-            </select>
-          </article>
-          <article class="setting-card wide">
-            <h3>Cached resources</h3>
-            <p>Clear cached service worker or app resources stored in this browser.</p>
-            <button class="settings-action" id="clear-site-cache" type="button">Clear cached resources</button>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-customize" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <h3>Red &amp; Pink Theme Accent</h3>
-            <p>Switch shades of red and pink or pick your own custom accent.</p>
-            <div class="theme-options" role="group" aria-label="Preset accent colors">
-              <button class="theme-option" type="button" data-accent="#ff3b6b" aria-pressed="true"><span class="theme-swatch" style="--swatch:#ff3b6b"></span>Valentino Rose</button>
-              <button class="theme-option" type="button" data-accent="#e11d48" aria-pressed="false"><span class="theme-swatch" style="--swatch:#e11d48"></span>Crimson Red</button>
-              <button class="theme-option" type="button" data-accent="#ff7597" aria-pressed="false"><span class="theme-swatch" style="--swatch:#ff7597"></span>Bubblegum Pink</button>
-              <button class="theme-option" type="button" data-accent="#be123c" aria-pressed="false"><span class="theme-swatch" style="--swatch:#be123c"></span>Ruby Velvet</button>
-              <label class="theme-option" for="custom-accent"><span class="theme-swatch" style="--swatch:conic-gradient(#ff3b6b,#e11d48,#ff85a2,#be123c,#ff3b6b)"></span>Custom<input class="custom-color" id="custom-accent" type="color" value="#ff3b6b" aria-label="Choose a custom accent color"></label>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-accessibility" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <div class="setting-row">
-              <div class="setting-row-copy"><strong>Reduce motion</strong><span>Minimize window and hover transitions.</span></div>
-              <input class="setting-toggle" id="reduce-motion-toggle" type="checkbox" aria-label="Reduce motion">
-            </div>
-            <div class="setting-row">
-              <div class="setting-row-copy"><strong>Larger text</strong><span>Increase supporting text size across Valentino.</span></div>
-              <input class="setting-toggle" id="large-text-toggle" type="checkbox" aria-label="Use larger text">
-            </div>
-          </article>
-          <article class="setting-card wide">
-            <h3>Keyboard shortcut</h3>
-            <p><kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd> on Mac) opens Valentino Browser and focuses search.</p>
-          </article>
-        </div>
-      </section>
-      <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
     </dialog>
 
+    <!-- Screen Saver Overlay -->
+    <div class="screensaver" id="screensaver" title="Click to wake">
+      <div>
+        <h2>valentino.</h2>
+        <p>ValentinoOS Screen Saver — click anywhere to return</p>
+      </div>
+    </div>
+
     <script>
+      const mainWindow = document.querySelector("#main-window");
+      const mainTitlebar = document.querySelector("#main-titlebar");
+      const windowTitle = document.querySelector("#window-title");
       const searchForm = document.querySelector("#search-form");
       const searchInput = document.querySelector("#search-input");
       const searchMessage = document.querySelector("#search-message");
@@ -1351,16 +1946,16 @@
       const largeTextToggle = document.querySelector("#large-text-toggle");
       const startBtn = document.querySelector("#start-btn");
       const startMenu = document.querySelector("#start-menu");
+      const appDrawer = document.querySelector("#app-drawer");
+      const drawerHeading = document.querySelector("#drawer-heading");
+      const drawerGrid = document.querySelector("#drawer-grid");
+      const drawerExtra = document.querySelector("#drawer-extra");
       const currentDate = document.querySelector("#current-date");
       const currentTime = document.querySelector("#current-time");
       const networkLabel = document.querySelector("#network-label");
       const netDot = document.querySelector("#net-dot");
       const batteryLabel = document.querySelector("#battery-label");
-      const codeEditor = document.querySelector("#code-editor");
-      const codePreview = document.querySelector("#code-preview");
-      const termForm = document.querySelector("#term-form");
-      const termInput = document.querySelector("#term-input");
-      const termLog = document.querySelector("#term-log");
+      const screensaver = document.querySelector("#screensaver");
 
       const searchTargets = {
         Bing: {
@@ -1389,6 +1984,30 @@
         }
       };
 
+      const defaultDrawers = {
+        discover: [
+          { title: "Trending Tech", note: "Search: latest tech releases", query: "latest tech news" },
+          { title: "Music & Clips", note: "Search: top music videos", query: "trending music" },
+          { title: "Game Releases", note: "Search: upcoming games", query: "new video games" },
+          { title: "Valentino Themes", note: "Search: crimson & pink UI design", query: "crimson pink modern desktop UI" }
+        ],
+        saved: [
+          { title: "Quick Search: Design", note: "Click to run search", query: "modern UI design" },
+          { title: "Quick Search: Tutorials", note: "Click to run search", query: "web development guide" },
+          { title: "Quick Search: News", note: "Click to run search", query: "world news today" }
+        ],
+        files: [
+          { title: "System Notes.val", note: "ValentinoOS v2.1 · Red & Pink kernel", query: "ValentinoOS features" },
+          { title: "Proxy Config.wisp", note: "Epoxy + Ultraviolet transport", query: "Ultraviolet proxy documentation" },
+          { title: "Wallpaper Ribbons.svg", note: "Velvet crimson waves theme", query: "abstract crimson wave wallpaper" }
+        ],
+        games: [
+          { title: "GeForce NOW", note: "Cloud PC gaming", query: "GeForce NOW games" },
+          { title: "Tubi Free Movies", note: "Stream movies & TV", query: "Tubi free movies" },
+          { title: "Pluto TV Live", note: "Free live TV channels", query: "Pluto TV channels" }
+        ]
+      };
+
       const prefix = "valentino.";
       const readPref = (k, fb) => {
         try { return localStorage.getItem(prefix + k) ?? fb; } catch { return fb; }
@@ -1404,104 +2023,85 @@
       let serviceWorkerReady = false;
       let uvPromise;
       let connection;
-      let topZ = 12;
 
-      const bringToFront = (win) => {
-        topZ += 1;
-        win.style.zIndex = String(topZ);
-      };
-
-      const openApp = (app) => {
-        startMenu.hidden = true;
-        startBtn.setAttribute("aria-expanded", "false");
-
-        document.querySelectorAll(".desk-icon").forEach((ic) => {
-          ic.classList.toggle("active", ic.dataset.app === app);
-        });
-
-        if (app === "settings") {
-          settingsFeedback.textContent = "";
-          settingsDialog.showModal();
-          return;
+      /* Festive Taskbar Lights & Snow Generator */
+      const buildFestiveDecor = () => {
+        const lightsWrap = document.querySelector("#festive-lights");
+        const colors = ["#ff3b6b", "#ffd166", "#ff85a2", "#e11d48", "#6ee7b7", "#fde68a"];
+        lightsWrap.innerHTML = "";
+        for (let i = 0; i < 28; i++) {
+          const bulb = document.createElement("span");
+          bulb.className = "light-bulb";
+          const c = colors[i % colors.length];
+          bulb.style.setProperty("--bulb", c);
+          bulb.style.animationDelay = `${(i % 7) * 0.25}s`;
+          lightsWrap.append(bulb);
         }
+        const snowLayer = document.querySelector("#snow-layer");
+        snowLayer.innerHTML = "";
+        for (let i = 0; i < 34; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.animationDuration = `${7 + Math.random() * 10}s`;
+          flake.style.animationDelay = `${-Math.random() * 10}s`;
+          flake.style.opacity = String(0.45 + Math.random() * 0.5);
+          snowLayer.append(flake);
+        }
+      };
+      buildFestiveDecor();
 
-        const win = document.querySelector(`#win-${app}`);
-        if (!win) return;
-        win.hidden = false;
-        bringToFront(win);
-
-        document.querySelectorAll(".dock-btn[data-app]").forEach((btn) => {
-          if (btn.dataset.app === app) btn.classList.add("running");
-        });
-
-        if (app === "browser") searchInput.focus();
-        if (app === "terminal") termInput.focus();
+      /* Web Audio Synth Chimes (No External Audio Files Needed) */
+      let audioCtx;
+      const playChime = (type = readPref("chime", "Chime")) => {
+        if (!document.querySelector("#notif-sound-toggle").checked && type !== "test") return;
+        const vol = Number(document.querySelector("#volume-slider").value) / 100;
+        if (vol <= 0) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const notes = type === "Rose Bell" ? [659, 880, 1046]
+            : type === "Valentino Pulse" ? [440, 554, 659]
+            : type === "Soft Pop" ? [523, 659]
+            : [587, 784, 987];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.14 * vol, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.38);
+          });
+        } catch {}
       };
 
-      document.querySelectorAll("[data-app]").forEach((el) => {
-        el.addEventListener("click", () => openApp(el.dataset.app));
-      });
+      const playUiSound = () => {
+        if (!document.querySelector("#interface-sound-toggle").checked) return;
+        const vol = Number(document.querySelector("#volume-slider").value) / 100;
+        if (vol <= 0) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+          gain.gain.setValueAtTime(0.06 * vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } catch {}
+      };
 
-      document.querySelectorAll(".os-window").forEach((win) => {
-        win.addEventListener("mousedown", () => bringToFront(win));
-      });
-
-      document.querySelectorAll("[data-min]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const win = document.querySelector(`#${btn.dataset.min}`);
-          if (win) win.hidden = true;
-        });
-      });
-
-      document.querySelectorAll("[data-max]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const win = document.querySelector(`#${btn.dataset.max}`);
-          if (win) win.classList.toggle("maximized");
-        });
-      });
-
-      document.querySelectorAll("[data-close]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.close;
-          const win = document.querySelector(`#${id}`);
-          if (win) {
-            win.hidden = true;
-            win.classList.remove("maximized");
-          }
-          const appName = id.replace("win-", "");
-          const dockBtn = document.querySelector(`.dock-btn[data-app="${appName}"]`);
-          if (dockBtn) dockBtn.classList.remove("running");
-        });
-      });
-
-      document.querySelector("#minimize-all").addEventListener("click", () => {
-        document.querySelectorAll(".os-window").forEach((w) => { w.hidden = true; });
-        startMenu.hidden = true;
-      });
-
-      /* Draggable Windows on Desktop */
-      document.querySelectorAll("[data-drag]").forEach((bar) => {
-        bar.addEventListener("mousedown", (e) => {
-          if (e.target.closest("button") || window.innerWidth <= 820) return;
-          const win = document.querySelector(`#${bar.dataset.drag}`);
-          if (!win || win.classList.contains("maximized")) return;
-          bringToFront(win);
-          const startX = e.clientX - win.offsetLeft;
-          const startY = e.clientY - win.offsetTop;
-          const onMove = (ev) => {
-            win.style.left = `${Math.max(8, Math.min(window.innerWidth - 180, ev.clientX - startX))}px`;
-            win.style.top = `${Math.max(8, Math.min(window.innerHeight - 110, ev.clientY - startY))}px`;
-          };
-          const onUp = () => {
-            window.removeEventListener("mousemove", onMove);
-            window.removeEventListener("mouseup", onUp);
-          };
-          window.addEventListener("mousemove", onMove);
-          window.addEventListener("mouseup", onUp);
-        });
-      });
-
-      /* Ultraviolet Search */
+      /* Ultraviolet Proxy Core (Preserved + Direct URL support) */
       const updateProviderLabel = () => {
         providerCredit.textContent = `Powered by ${selectedProvider} · proxied with Ultraviolet`;
         resultsFrame.title = `${selectedProvider} ${selectedCategory.toLowerCase()} search results`;
@@ -1526,26 +2126,26 @@
         connection = new window.BareMux.BareMuxConnection("/baremux/worker.js");
       };
 
-      const runSearch = async (raw) => {
-        const query = raw.trim();
+      const runSearch = async (query) => {
         if (!query) {
-          searchMessage.textContent = "Type something to search.";
+          searchMessage.textContent = "Type something to search or enter a URL.";
           searchInput.focus();
           return;
         }
-        openApp("browser");
-        searchInput.value = query;
-        const isUrl = /^https?:\/\//i.test(query) || (/^[\w-]+(\.[\w-]+)+/.test(query) && !query.includes(" "));
+        const isUrl = /^(https?:\/\/|www\.)/i.test(query) || /^[a-z0-9-]+\.[a-z]{2,}(\/.*)?$/i.test(query);
+        const normalizedUrl = isUrl
+          ? (query.startsWith("http") ? query : `https://${query}`)
+          : "";
         const target = isUrl
-          ? (/^https?:\/\//i.test(query) ? query : `https://${query}`)
+          ? normalizedUrl
           : searchTargets[selectedProvider][selectedCategory].replace("%s", encodeURIComponent(query));
 
         if (location.protocol === "file:") {
           window.open(target, "_blank", "noopener,noreferrer");
-          searchMessage.textContent = `Opened ${isUrl ? target : selectedProvider} directly. Run your local server for Ultraviolet.`;
+          searchMessage.textContent = `Opened ${isUrl ? query : selectedProvider} directly. Run your local server for Ultraviolet.`;
           return;
         }
-        searchMessage.textContent = `Connecting through Ultraviolet…`;
+        searchMessage.textContent = `Connecting to ${isUrl ? query : selectedProvider} through Ultraviolet…`;
         try {
           if (!uvPromise) {
             uvPromise = initializeUltraviolet().catch((err) => { uvPromise = undefined; throw err; });
@@ -1563,7 +2163,10 @@
           const uvConfig = window["__uv$config"];
           resultsFrame.src = uvConfig.prefix + uvConfig.encodeUrl(target);
           resultsFrame.classList.add("visible");
-          searchMessage.textContent = `Showing results for “${query}” via ${selectedProvider}.`;
+          searchMessage.textContent = isUrl
+            ? `Proxying ${query} via Ultraviolet.`
+            : `Showing ${selectedCategory.toLowerCase()} results from ${selectedProvider} for “${query}”.`;
+          resultsFrame.scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (err) {
           searchMessage.textContent = `Ultraviolet couldn't start (${err.message}).`;
         }
@@ -1571,11 +2174,7 @@
 
       searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        runSearch(searchInput.value);
-      });
-
-      document.querySelectorAll("[data-quick-search]").forEach((btn) => {
-        btn.addEventListener("click", () => runSearch(btn.dataset.quickSearch));
+        runSearch(searchInput.value.trim());
       });
 
       document.querySelectorAll(".tab").forEach((tab) => {
@@ -1591,59 +2190,232 @@
         });
       });
 
-      /* Code Scratchpad */
-      const syncPreview = () => { codePreview.srcdoc = codeEditor.value; };
-      codeEditor.addEventListener("input", syncPreview);
-      syncPreview();
+      /* Drawers & Interactive Apps (Discover, Saved, Files, Games, Code, Terminal) */
+      const openDrawer = (mode) => {
+        drawerExtra.innerHTML = "";
+        drawerGrid.innerHTML = "";
+        const titles = {
+          discover: "Discover",
+          saved: "Saved Queries",
+          files: "Valentino Files",
+          games: "Proxy Games"
+        };
+        drawerHeading.textContent = titles[mode] || mode;
 
-      /* Terminal Commands */
-      termForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const cmd = termInput.value.trim();
-        if (!cmd) return;
-        const line = document.createElement("div");
-        line.innerHTML = `<span style="color:var(--pink);">valentino@os:~$</span> ${cmd.replace(/[<>&]/g, "")}`;
-        termLog.append(line);
-
-        const out = document.createElement("div");
-        const lower = cmd.toLowerCase();
-        if (lower === "help") {
-          out.textContent = "Commands: help, search <query>, games, store, settings, clear";
-        } else if (lower === "clear") {
-          termLog.innerHTML = "";
-          termInput.value = "";
+        if (mode === "terminal") {
+          drawerHeading.textContent = "Valentino Terminal";
+          drawerExtra.innerHTML = `
+            <div class="terminal-box">
+              <div class="terminal-log" id="term-log">ValentinoOS Terminal v2.1 [Red & Pink Edition]
+Type "help" for commands: search <query>, theme <color>, festive, clear, reset.</div>
+              <div class="terminal-input-row">
+                <span style="color:var(--pink);font-weight:700;">valentino&gt;</span>
+                <input id="term-input" type="text" placeholder="Type a command..." autocomplete="off">
+              </div>
+            </div>`;
+          const termInput = document.querySelector("#term-input");
+          const termLog = document.querySelector("#term-log");
+          termInput.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter") return;
+            const cmd = termInput.value.trim();
+            termInput.value = "";
+            if (!cmd) return;
+            termLog.textContent += `\nvalentino> ${cmd}`;
+            const [head, ...rest] = cmd.split(" ");
+            const arg = rest.join(" ");
+            if (head === "help") {
+              termLog.textContent += `\nCommands: search <query> | theme <#hex or rose/crimson/pink> | festive | clear | open settings`;
+            } else if (head === "search" && arg) {
+              searchInput.value = arg;
+              runSearch(arg);
+              termLog.textContent += `\nRunning proxied search for "${arg}"...`;
+            } else if (head === "theme") {
+              if (arg.startsWith("#") && /^#[\da-f]{6}$/i.test(arg)) {
+                applyAccent(arg);
+                termLog.textContent += `\nAccent updated to ${arg}.`;
+              } else if (arg.toLowerCase() === "rose") { applyAccent("#ff3b6b"); termLog.textContent += `\nAccent set to Hot Rose.`; }
+              else if (arg.toLowerCase() === "crimson") { applyAccent("#e11d48"); termLog.textContent += `\nAccent set to Crimson Red.`; }
+              else if (arg.toLowerCase() === "pink") { applyAccent("#ff7597"); termLog.textContent += `\nAccent set to Sakura Pink.`; }
+              else { termLog.textContent += `\nUsage: theme #ff3b6b | rose | crimson | pink`; }
+            } else if (head === "festive") {
+              const t = document.querySelector("#festive-toggle");
+              t.checked = !t.checked;
+              t.dispatchEvent(new Event("change"));
+              termLog.textContent += `\nFestive mode is now ${t.checked ? "ON" : "OFF"}.`;
+            } else if (head === "clear") {
+              termLog.textContent = "Terminal cleared.";
+            } else if (head === "open" && arg === "settings") {
+              openSettingsPanel("personalization");
+            } else {
+              termLog.textContent += `\nUnknown command "${head}". Type "help".`;
+            }
+            termLog.scrollTop = termLog.scrollHeight;
+          });
+          setTimeout(() => termInput.focus(), 40);
+          appDrawer.hidden = false;
           return;
-        } else if (lower.startsWith("search ")) {
-          const q = cmd.slice(7);
-          out.textContent = `Launching Valentino Browser for "${q}"...`;
-          runSearch(q);
-        } else if (["games", "store", "files", "code", "browser", "settings"].includes(lower)) {
-          out.textContent = `Opening ${lower}...`;
-          openApp(lower);
-        } else {
-          out.textContent = `Unknown command: ${cmd}. Type "help".`;
         }
-        termLog.append(out);
-        termLog.scrollTop = termLog.scrollHeight;
-        termInput.value = "";
+
+        if (mode === "code") {
+          drawerHeading.textContent = "Valentino Code";
+          const savedCode = readPref("code-notes", `/* Valentino Code */
+:root {
+  --crimson: #e11d48;
+  --rose: #ff3b6b;
+  --pink: #ff85a2;
+}
+function greet(user) {
+  return "Welcome to ValentinoOS, " + user + "!";
+}`);
+          drawerExtra.innerHTML = `
+            <div class="terminal-box">
+              <textarea id="code-editor" style="width:100%;height:150px;background:#170913;color:#ffd6e5;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;">${savedCode}</textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <span style="font-size:11px;color:var(--muted);">Auto-saved locally in ValentinoOS</span>
+                <button class="brew-btn" id="run-code-btn" type="button">Run Preview</button>
+              </div>
+              <pre id="code-output" style="margin:10px 0 0;color:#6ee7b7;font-size:12px;"></pre>
+            </div>`;
+          const editor = document.querySelector("#code-editor");
+          editor.addEventListener("input", () => savePref("code-notes", editor.value));
+          document.querySelector("#run-code-btn").addEventListener("click", () => {
+            try {
+              const fnMatch = editor.value.match(/return\s+"([^"]+)"/);
+              document.querySelector("#code-output").textContent = fnMatch
+                ? `Output: ${fnMatch[1].replace('" + user + "', "nunezo")}`
+                : "Preview OK: Valentino Code compiled.";
+            } catch (e) {
+              document.querySelector("#code-output").textContent = `Error: ${e.message}`;
+            }
+          });
+          appDrawer.hidden = false;
+          return;
+        }
+
+        const items = defaultDrawers[mode] || defaultDrawers.discover;
+        items.forEach((entry) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "mini-card";
+          card.innerHTML = `<strong>${entry.title}</strong><span>${entry.note}</span>`;
+          card.addEventListener("click", () => {
+            searchInput.value = entry.query;
+            runSearch(entry.query);
+          });
+          drawerGrid.append(card);
+        });
+        appDrawer.hidden = false;
+      };
+
+      const openSettingsPanel = (tabName = "proxy") => {
+        settingsFeedback.textContent = "";
+        document.querySelectorAll(".settings-tab").forEach((t) => {
+          const active = t.dataset.settingsTab === tabName;
+          t.setAttribute("aria-selected", String(active));
+          const panel = document.querySelector(`#${t.getAttribute("aria-controls")}`);
+          if (panel) panel.hidden = !active;
+        });
+        if (!settingsDialog.open) settingsDialog.showModal();
+      };
+
+      const openTarget = (target) => {
+        startMenu.hidden = true;
+        startBtn.setAttribute("aria-expanded", "false");
+        mainWindow.classList.remove("minimized", "rolled-up");
+        playUiSound();
+
+        document.querySelectorAll(".desk-icon").forEach((icon) => {
+          icon.classList.toggle("active", icon.dataset.open === target);
+        });
+
+        if (target === "home") {
+          windowTitle.textContent = "Valentino Desktop";
+          appDrawer.hidden = true;
+          searchInput.focus();
+        } else if (target === "settings") {
+          openSettingsPanel("personalization");
+        } else {
+          const labels = {
+            discover: "Valentino — Discover",
+            saved: "Valentino — Saved",
+            files: "Valentino — Files",
+            games: "Valentino — Games",
+            terminal: "Valentino — Terminal",
+            code: "Valentino — Code"
+          };
+          windowTitle.textContent = labels[target] || "Valentino Desktop";
+          openDrawer(target);
+        }
+      };
+
+      document.querySelectorAll("[data-open]").forEach((el) => {
+        el.addEventListener("click", () => openTarget(el.dataset.open));
       });
 
-      /* Start Menu & Settings */
+      document.querySelector("#close-drawer").addEventListener("click", () => {
+        appDrawer.hidden = true;
+        windowTitle.textContent = "Valentino Desktop";
+      });
+
+      /* Window Controls + Double-click behavior + Jelly wobble */
+      const triggerJelly = () => {
+        if (!document.body.classList.contains("jelly-windows")) return;
+        mainWindow.classList.remove("jelly");
+        void mainWindow.offsetWidth;
+        mainWindow.classList.add("jelly");
+      };
+
+      document.querySelector("#win-min").addEventListener("click", () => {
+        mainWindow.classList.toggle("minimized");
+        playUiSound();
+      });
+
+      document.querySelector("#win-max").addEventListener("click", () => {
+        mainWindow.classList.toggle("maximized");
+        triggerJelly();
+        playUiSound();
+      });
+
+      document.querySelector("#win-restore").addEventListener("click", () => {
+        mainWindow.classList.remove("minimized", "maximized", "rolled-up");
+        appDrawer.hidden = true;
+        resultsFrame.classList.remove("visible");
+        searchMessage.textContent = "";
+        windowTitle.textContent = "Valentino Desktop";
+        playUiSound();
+      });
+
+      mainTitlebar.addEventListener("dblclick", () => {
+        const mode = document.querySelector("#double-click-seg .active")?.dataset.dblclick || "maximize";
+        if (mode === "maximize") {
+          mainWindow.classList.toggle("maximized");
+          triggerJelly();
+        } else if (mode === "minimize") {
+          mainWindow.classList.toggle("minimized");
+        } else if (mode === "rollup") {
+          mainWindow.classList.toggle("rolled-up");
+        }
+      });
+
+      /* Start Menu */
       startBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const next = startMenu.hidden;
         startMenu.hidden = !next;
         startBtn.setAttribute("aria-expanded", String(next));
+        playUiSound();
       });
 
       document.addEventListener("click", (e) => {
-        if (!startMenu.hidden && !startMenu.contains(e.target) && !startBtn.contains(e.target)) {
+        if (!startMenu.hidden && !startMenu.contains(e.target) && e.target !== startBtn) {
           startMenu.hidden = true;
           startBtn.setAttribute("aria-expanded", "false");
         }
       });
 
+      /* Settings Dialog & Sidebar Tabs */
       document.querySelector("#close-settings").addEventListener("click", () => settingsDialog.close());
+      document.querySelector("#settings-min-btn").addEventListener("click", () => settingsDialog.close());
       settingsDialog.addEventListener("click", (e) => {
         if (e.target === settingsDialog) settingsDialog.close();
       });
@@ -1654,9 +2426,11 @@
           document.querySelectorAll(".settings-panel").forEach((p) => { p.hidden = true; });
           tab.setAttribute("aria-selected", "true");
           document.querySelector(`#${tab.getAttribute("aria-controls")}`).hidden = false;
+          settingsFeedback.textContent = `Opened ${tab.textContent.trim()} settings.`;
         });
       });
 
+      /* Proxy & Search Provider */
       searchProviderSelect.value = selectedProvider;
       updateProviderLabel();
       const wispProto = location.protocol === "https:" ? "wss:" : "ws:";
@@ -1669,17 +2443,18 @@
         settingsFeedback.textContent = `${selectedProvider} saved as your search provider.`;
       });
 
+      /* Accent Color System */
       const applyAccent = (color) => {
         if (!/^#[\da-f]{6}$/i.test(color)) return;
         const ch = [1, 3, 5].map((o) => Number.parseInt(color.slice(o, o + 2), 16));
-        const deep = ch.map((c) => Math.round(c * 0.52));
+        const dark = ch.map((c) => Math.round(c * 0.72));
+        const deep = ch.map((c) => Math.round(c * 0.5));
         const light = ch.map((c) => Math.round(c + (255 - c) * 0.34));
-        const soft = ch.map((c) => Math.round(c + (255 - c) * 0.62));
         document.documentElement.style.setProperty("--rose", color);
         document.documentElement.style.setProperty("--crimson", color);
+        document.documentElement.style.setProperty("--rose-dark", `rgb(${dark.join(", ")})`);
         document.documentElement.style.setProperty("--crimson-deep", `rgb(${deep.join(", ")})`);
         document.documentElement.style.setProperty("--pink", `rgb(${light.join(", ")})`);
-        document.documentElement.style.setProperty("--pink-soft", `rgb(${soft.join(", ")})`);
         customAccentInput.value = color;
         document.querySelectorAll("[data-accent]").forEach((b) => {
           b.setAttribute("aria-pressed", String(b.dataset.accent.toLowerCase() === color.toLowerCase()));
@@ -1690,9 +2465,296 @@
       const savedAccent = readPref("accent", "#ff3b6b");
       applyAccent(/^#[\da-f]{6}$/i.test(savedAccent) ? savedAccent : "#ff3b6b");
       document.querySelectorAll("[data-accent]").forEach((b) => {
-        b.addEventListener("click", () => applyAccent(b.dataset.accent));
+        b.addEventListener("click", () => {
+          applyAccent(b.dataset.accent);
+          settingsFeedback.textContent = `Accent color updated to ${b.textContent.trim()}.`;
+        });
       });
       customAccentInput.addEventListener("input", () => applyAccent(customAccentInput.value));
+
+      /* Personalization Toggles (Screenshot 9) */
+      const bindSimpleToggle = (id, className, storageKey, invert = false, msg = "") => {
+        const el = document.querySelector(id);
+        const saved = readPref(storageKey, String(el.checked));
+        el.checked = saved === "true";
+        const sync = () => {
+          const on = invert ? !el.checked : el.checked;
+          if (className) document.body.classList.toggle(className, on);
+          savePref(storageKey, String(el.checked));
+          if (msg) settingsFeedback.textContent = msg;
+        };
+        sync();
+        el.addEventListener("change", sync);
+      };
+
+      bindSimpleToggle("#dark-theme-toggle", "dark-theme", "dark-theme", false, "Dark theme updated.");
+      bindSimpleToggle("#liquid-glass-toggle", "liquid-glass", "liquid-glass", false, "Liquid glass updated.");
+      bindSimpleToggle("#festive-toggle", "festive", "festive", false, "Festive Valentino decorations updated.");
+      bindSimpleToggle("#taskbar-glass-toggle", "taskbar-glass", "taskbar-glass", false, "Taskbar glass updated.");
+
+      document.querySelector("#quick-festive-btn").addEventListener("click", () => {
+        const t = document.querySelector("#festive-toggle");
+        t.checked = !t.checked;
+        t.dispatchEvent(new Event("change"));
+      });
+
+      /* Accounts (Screenshots 7 & 8) */
+      const namesList = ["nunezo", "valentino", "rose_admin", "crimson"];
+      let currentUserName = readPref("username", "nunezo");
+      const syncAccountUi = () => {
+        document.querySelector("#account-name-display").textContent = currentUserName;
+        document.querySelector("#start-username").textContent = currentUserName;
+        const avatar = readPref("avatar", "");
+        const initial = currentUserName.slice(0, 1).toUpperCase();
+        const preview = document.querySelector("#profile-preview");
+        const startAv = document.querySelector("#start-avatar");
+        if (avatar) {
+          preview.innerHTML = `<img src="${avatar}" alt="avatar">`;
+          startAv.innerHTML = `<img src="${avatar}" alt="avatar">`;
+        } else {
+          preview.textContent = initial;
+          startAv.textContent = initial;
+        }
+        document.querySelector("#greeting-pill").textContent = `ValentinoOS · Welcome, ${currentUserName}`;
+      };
+      syncAccountUi();
+
+      document.querySelector("#preset-name-btn").addEventListener("click", () => {
+        const idx = (namesList.indexOf(currentUserName) + 1) % namesList.length;
+        currentUserName = namesList[idx];
+        savePref("username", currentUserName);
+        syncAccountUi();
+        settingsFeedback.textContent = `Account name updated to ${currentUserName}.`;
+      });
+
+      document.querySelector("#avatar-upload").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          savePref("avatar", String(reader.result));
+          syncAccountUi();
+          settingsFeedback.textContent = "Profile picture uploaded.";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.querySelector("#avatar-preset-btn").addEventListener("click", () => {
+        const svgAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e11d48'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' fill='%23fff' font-size='34' font-family='Georgia' font-style='italic'%3Ev%3C/text%3E%3C/svg%3E";
+        savePref("avatar", svgAvatar);
+        syncAccountUi();
+        settingsFeedback.textContent = "Valentino preset avatar applied.";
+      });
+
+      document.querySelector("#avatar-remove-btn").addEventListener("click", () => {
+        savePref("avatar", "");
+        syncAccountUi();
+        settingsFeedback.textContent = "Profile picture removed.";
+      });
+
+      bindSimpleToggle("#require-signin-toggle", "", "require-signin", false, "Sign-in requirement updated.");
+
+      let signInMethod = readPref("signin-method", "Password");
+      const syncSignInMethod = () => {
+        document.querySelector("#signin-method-label").textContent = `Current: ${signInMethod}`;
+      };
+      syncSignInMethod();
+      document.querySelector("#change-signin-btn").addEventListener("click", () => {
+        const methods = ["Password", "PIN", "Pattern"];
+        signInMethod = methods[(methods.indexOf(signInMethod) + 1) % methods.length];
+        savePref("signin-method", signInMethod);
+        syncSignInMethod();
+        settingsFeedback.textContent = `Sign-in method changed to ${signInMethod}.`;
+      });
+
+      document.querySelector("#run-setup-again-btn").addEventListener("click", () => {
+        openSettingsPanel("personalization");
+        settingsFeedback.textContent = "Setup opened: customize theme, accent color, and decorations.";
+      });
+
+      document.querySelector("#reset-os-btn").addEventListener("click", () => {
+        try { localStorage.clear(); } catch {}
+        settingsFeedback.textContent = "ValentinoOS preferences reset. Reloading...";
+        setTimeout(() => location.reload(), 700);
+      });
+
+      /* System Segments (Screenshots 5 & 6) */
+      document.querySelectorAll("#drag-smooth-seg .brew-seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#drag-smooth-seg .brew-seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.documentElement.style.setProperty("--drag-smooth", btn.dataset.drag);
+          savePref("drag-smooth", btn.dataset.drag);
+          settingsFeedback.textContent = `Drag smoothness set to ${btn.textContent}.`;
+        });
+      });
+
+      const savedDrag = readPref("drag-smooth", "2");
+      document.querySelector(`#drag-smooth-seg [data-drag="${savedDrag}"]`)?.click();
+
+      bindSimpleToggle("#jelly-windows-toggle", "jelly-windows", "jelly-windows", false, "Jelly windows updated.");
+
+      document.querySelectorAll("#double-click-seg .brew-seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#double-click-seg .brew-seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          savePref("dblclick", btn.dataset.dblclick);
+        });
+      });
+      const savedDbl = readPref("dblclick", "maximize");
+      document.querySelector(`#double-click-seg [data-dblclick="${savedDbl}"]`)?.classList.add("active");
+
+      bindSimpleToggle("#snap-edges-toggle", "", "snap-edges", false, "Snap to edges updated.");
+      bindSimpleToggle("#taskbar-previews-toggle", "", "taskbar-previews", false, "Taskbar previews updated.");
+
+      /* Display Controls (Screenshots 2 & 4) */
+      const brightnessSlider = document.querySelector("#brightness-slider");
+      const nightLightToggle = document.querySelector("#night-light-toggle");
+      const nightLightStrength = document.querySelector("#night-light-strength");
+
+      const syncDisplay = () => {
+        const b = Number(brightnessSlider.value) / 100;
+        document.documentElement.style.setProperty("--brightness", String(b));
+        const nightOn = nightLightToggle.checked;
+        document.querySelector("#wallpaper").classList.toggle("night-light", nightOn);
+        if (nightOn) {
+          const s = Number(nightLightStrength.value) / 100;
+          document.querySelector("#wallpaper").style.filter = `sepia(${(s * 0.65).toFixed(2)}) saturate(${(1 + s * 0.5).toFixed(2)}) hue-rotate(-18deg) brightness(${(1 - s * 0.18).toFixed(2)})`;
+        } else {
+          document.querySelector("#wallpaper").style.filter = "";
+        }
+      };
+
+      brightnessSlider.value = readPref("brightness", "100");
+      nightLightToggle.checked = readPref("night-light", "false") === "true";
+      nightLightStrength.value = readPref("night-strength", "45");
+      syncDisplay();
+
+      brightnessSlider.addEventListener("input", () => { savePref("brightness", brightnessSlider.value); syncDisplay(); });
+      nightLightToggle.addEventListener("change", () => { savePref("night-light", String(nightLightToggle.checked)); syncDisplay(); });
+      nightLightStrength.addEventListener("input", () => { savePref("night-strength", nightLightStrength.value); syncDisplay(); });
+
+      document.querySelectorAll("#text-scale-seg .brew-seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#text-scale-seg .brew-seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.documentElement.style.fontSize = `${btn.dataset.scale}%`;
+          savePref("text-scale", btn.dataset.scale);
+          settingsFeedback.textContent = `Text scale set to ${btn.dataset.scale}%.`;
+        });
+      });
+      const savedScale = readPref("text-scale", "100");
+      document.querySelector(`#text-scale-seg [data-scale="${savedScale}"]`)?.click();
+
+      document.querySelectorAll("#win-anim-seg .brew-seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#win-anim-seg .brew-seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.body.classList.toggle("window-anim-genie", btn.dataset.anim === "genie");
+          document.body.classList.toggle("window-anim-off", btn.dataset.anim === "off");
+          savePref("win-anim", btn.dataset.anim);
+        });
+      });
+
+      /* Screen Saver Timer */
+      let saverMinutes = Number(readPref("saver-min", "10"));
+      let saverTimer;
+      const resetSaverTimer = () => {
+        clearTimeout(saverTimer);
+        if (!saverMinutes) return;
+        saverTimer = setTimeout(() => screensaver.classList.add("visible"), saverMinutes * 60000);
+      };
+      screensaver.addEventListener("click", () => {
+        screensaver.classList.remove("visible");
+        resetSaverTimer();
+      });
+      ["mousemove", "keydown", "click"].forEach((ev) => window.addEventListener(ev, resetSaverTimer, { passive: true }));
+      resetSaverTimer();
+
+      document.querySelectorAll("#screensaver-seg .brew-seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#screensaver-seg .brew-seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          saverMinutes = Number(btn.dataset.saver);
+          savePref("saver-min", String(saverMinutes));
+          resetSaverTimer();
+          settingsFeedback.textContent = saverMinutes ? `Screen saver set to ${saverMinutes} min.` : "Screen saver disabled.";
+        });
+      });
+
+      /* Sound Controls (Screenshot 1) */
+      const volumeSlider = document.querySelector("#volume-slider");
+      volumeSlider.value = readPref("volume", "80");
+      const syncVolumeIcon = () => {
+        const v = Number(volumeSlider.value);
+        document.querySelector("#tray-volume-icon").textContent = v === 0 ? "🔇" : v < 45 ? "🔉" : "🔊";
+      };
+      syncVolumeIcon();
+      volumeSlider.addEventListener("input", () => {
+        savePref("volume", volumeSlider.value);
+        syncVolumeIcon();
+      });
+
+      bindSimpleToggle("#notif-sound-toggle", "", "notif-sound", false);
+      bindSimpleToggle("#interface-sound-toggle", "", "interface-sound", false);
+
+      const chimeSelect = document.querySelector("#chime-select");
+      chimeSelect.value = readPref("chime", "Chime");
+      chimeSelect.addEventListener("change", () => {
+        savePref("chime", chimeSelect.value);
+        settingsFeedback.textContent = `Notification sound set to ${chimeSelect.value}.`;
+      });
+
+      document.querySelector("#test-sound-btn").addEventListener("click", () => {
+        document.querySelector("#notif-sound-toggle").checked = true;
+        playChime(chimeSelect.value);
+        settingsFeedback.textContent = `Played "${chimeSelect.value}" test chime.`;
+      });
+
+      document.querySelector("#quick-sound-btn").addEventListener("click", () => {
+        document.querySelector("#notif-sound-toggle").checked = true;
+        playChime(chimeSelect.value);
+      });
+
+      /* Privacy & Apps & Time & Accessibility */
+      bindSimpleToggle("#referrer-toggle", "", "referrer", false);
+      document.querySelector("#referrer-toggle").addEventListener("change", (e) => {
+        resultsFrame.referrerPolicy = e.target.checked ? "no-referrer" : "origin";
+      });
+
+      document.querySelector("#clear-site-cache").addEventListener("click", async () => {
+        if (!("caches" in window)) {
+          settingsFeedback.textContent = "Cache API is unavailable in this browser.";
+          return;
+        }
+        const names = await caches.keys();
+        const results = await Promise.all(names.map((n) => caches.delete(n)));
+        settingsFeedback.textContent = `Cleared ${results.filter(Boolean).length} cached group(s).`;
+      });
+
+      document.querySelector("#clear-saved-history").addEventListener("click", () => {
+        try {
+          Object.keys(localStorage).filter((k) => k.startsWith(prefix)).forEach((k) => localStorage.removeItem(k));
+        } catch {}
+        settingsFeedback.textContent = "Cleared ValentinoOS saved local data.";
+      });
+
+      document.querySelector("#reset-window-btn").addEventListener("click", () => {
+        mainWindow.classList.remove("minimized", "maximized", "rolled-up");
+        triggerJelly();
+        settingsFeedback.textContent = "Main window geometry reset.";
+      });
+
+      const clock24Toggle = document.querySelector("#clock-24h-toggle");
+      const showDateToggle = document.querySelector("#show-date-toggle");
+      clock24Toggle.checked = readPref("clock-24h", "false") === "true";
+      showDateToggle.checked = readPref("show-date", "true") === "true";
+      clock24Toggle.addEventListener("change", () => { savePref("clock-24h", String(clock24Toggle.checked)); updateClock(); });
+      showDateToggle.addEventListener("change", () => {
+        savePref("show-date", String(showDateToggle.checked));
+        currentDate.style.display = showDateToggle.checked ? "" : "none";
+      });
+      currentDate.style.display = showDateToggle.checked ? "" : "none";
 
       reduceMotionToggle.checked = readPref("reduce-motion", String(window.matchMedia("(prefers-reduced-motion: reduce)").matches)) === "true";
       document.body.classList.toggle("reduce-motion", reduceMotionToggle.checked);
@@ -1708,20 +2770,14 @@
         savePref("large-text", String(largeTextToggle.checked));
       });
 
-      document.querySelector("#clear-site-cache").addEventListener("click", async () => {
-        if (!("caches" in window)) {
-          settingsFeedback.textContent = "Cache API is unavailable in this browser.";
-          return;
-        }
-        const names = await caches.keys();
-        const results = await Promise.all(names.map((n) => caches.delete(n)));
-        settingsFeedback.textContent = `Cleared ${results.filter(Boolean).length} cached group(s).`;
-      });
-
+      /* Clock & Network & Battery */
       const updateClock = () => {
         const now = new Date();
         currentDate.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(now);
-        currentTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
+        const is24 = clock24Toggle.checked;
+        currentTime.textContent = is24
+          ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }).format(now)
+          : new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hour12: true }).format(now);
       };
 
       const updateNet = () => {
@@ -1732,14 +2788,14 @@
 
       updateClock();
       updateNet();
-      setInterval(updateClock, 30000);
+      setInterval(updateClock, 15000);
       window.addEventListener("online", updateNet);
       window.addEventListener("offline", updateNet);
 
       window.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          openApp("browser");
+          searchInput.focus();
         } else if (e.key === "Escape" && !startMenu.hidden) {
           startMenu.hidden = true;
           startBtn.setAttribute("aria-expanded", "false");
