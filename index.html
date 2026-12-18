@@ -3,23 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#13060d">
+    <meta name="theme-color" content="#07100b">
     <title>Valentino — Desktop</title>
     <style>
       :root {
         color-scheme: dark;
-        --ink: #fff6f9;
-        --muted: #b596a6;
-        --crimson: #e11d48;
-        --crimson-deep: #881337;
-        --rose: #ff3b6b;
-        --pink: #ff85a2;
-        --pink-soft: #ffc4d3;
-        --bg: #10060d;
-        --panel: rgba(25, 9, 18, 0.88);
-        --panel-solid: #190a13;
-        --line: rgba(255, 133, 162, 0.18);
-        --line-strong: rgba(255, 133, 162, 0.36);
+        --ink: #fff8ec;
+        --muted: #b8c5b7;
+        --crimson: #a52736;
+        --crimson-deep: #561824;
+        --rose: #d34b50;
+        --pink: #3b8c5a;
+        --pink-soft: #e4d8a5;
+        --gold: #e3bd61;
+        --bg: #07100b;
+        --panel: rgba(12, 25, 17, 0.9);
+        --panel-solid: #0c1911;
+        --line: rgba(113, 174, 123, 0.2);
+        --line-strong: rgba(218, 188, 106, 0.38);
         --sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
         --serif: Georgia, "Times New Roman", serif;
       }
@@ -30,9 +31,9 @@
         margin: 0;
         min-height: 100svh;
         background:
-          radial-gradient(ellipse 90% 30% at 50% 48%, color-mix(in srgb, var(--crimson) 24%, transparent), transparent 72%),
-          radial-gradient(ellipse 75% 48% at 18% 82%, color-mix(in srgb, var(--pink) 14%, transparent), transparent 68%),
-          radial-gradient(ellipse 70% 48% at 88% 75%, rgba(136, 19, 55, 0.34), transparent 68%),
+          radial-gradient(ellipse 90% 30% at 50% 48%, color-mix(in srgb, var(--crimson) 22%, transparent), transparent 72%),
+          radial-gradient(ellipse 75% 48% at 18% 82%, color-mix(in srgb, var(--pink) 20%, transparent), transparent 68%),
+          radial-gradient(ellipse 70% 48% at 88% 75%, rgba(46, 99, 62, 0.27), transparent 68%),
           var(--bg);
         color: var(--ink);
         font-family: var(--sans);
@@ -43,7 +44,7 @@
       button, input, select { font: inherit; }
       button { color: inherit; }
 
-      /* Sky: Stars, Multiple Shooting Stars & Drifting Sparks */
+      /* Winter night sky */
       .sky {
         position: fixed;
         inset: 0;
@@ -57,15 +58,15 @@
         inset: 0;
         background-image:
           radial-gradient(1.5px 1.5px at 9% 14%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 21% 31%, var(--pink-soft) 70%, transparent 100%),
+          radial-gradient(2px 2px at 21% 31%, var(--gold) 70%, transparent 100%),
           radial-gradient(1px 1px at 34% 11%, #fff 70%, transparent 100%),
           radial-gradient(2px 2px at 48% 26%, var(--pink) 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 62% 15%, #fff 70%, transparent 100%),
-          radial-gradient(2.5px 2.5px at 77% 29%, var(--pink-soft) 70%, transparent 100%),
+          radial-gradient(2.5px 2.5px at 77% 29%, var(--gold) 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 91% 19%, #fff 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 15% 64%, var(--pink) 70%, transparent 100%),
           radial-gradient(2px 2px at 39% 72%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 68% 66%, var(--pink-soft) 70%, transparent 100%),
+          radial-gradient(2px 2px at 68% 66%, var(--gold) 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 85% 58%, var(--rose) 70%, transparent 100%);
         opacity: 0.85;
       }
@@ -92,24 +93,24 @@
         100% { opacity: 0; transform: translate(-340px, 215px) rotate(-32deg) scaleX(1.1); }
       }
 
-      .spark {
+      .snowflake {
         position: absolute;
-        bottom: -12px;
+        top: -12px;
         left: var(--sx, 50%);
         width: var(--sz, 5px);
         height: var(--sz, 5px);
         border-radius: 50%;
-        background: radial-gradient(circle, #fff 10%, var(--pink) 55%, var(--crimson) 100%);
-        box-shadow: 0 0 12px var(--rose);
-        opacity: 0;
-        animation: floatUp var(--sd, 11s) var(--sdelay, 0s) ease-in-out infinite;
+        background: #fff8ec;
+        box-shadow: 0 0 8px rgba(255, 248, 236, 0.45);
+        opacity: 0.75;
+        animation: snowfall var(--sd, 11s) var(--sdelay, 0s) linear infinite;
       }
 
-      @keyframes floatUp {
-        0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
-        15% { opacity: 0.85; }
-        75% { opacity: 0.65; }
-        100% { transform: translate(var(--drift, 28px), -95vh) scale(1.15); opacity: 0; }
+      @keyframes snowfall {
+        0% { transform: translate(0, -5vh); opacity: 0; }
+        10% { opacity: 0.75; }
+        90% { opacity: 0.65; }
+        100% { transform: translate(var(--drift, 28px), 105vh); opacity: 0; }
       }
 
       /* Desktop Layout */
@@ -469,60 +470,6 @@
         font-weight: 700;
       }
 
-      /* Secondary Panel Drawer (Discover / Saved) */
-      .drawer {
-        width: min(860px, 100%);
-        margin: 14px auto 0;
-        padding: 18px 20px;
-        border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        background: var(--panel);
-        backdrop-filter: blur(22px);
-      }
-
-      .drawer[hidden] { display: none; }
-
-      .drawer-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-
-      .drawer-top h2 { margin: 0; font-size: 15px; color: var(--pink-soft); }
-
-      .drawer-close {
-        padding: 5px 11px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        color: #fff;
-        font-size: 11px;
-        cursor: pointer;
-      }
-
-      .drawer-close:hover { border-color: var(--pink); color: var(--pink-soft); }
-
-      .drawer-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .mini-card {
-        padding: 13px;
-        border: 1px solid var(--line);
-        border-radius: 11px;
-        background: rgba(28, 13, 24, 0.82);
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.15s ease, transform 0.15s ease;
-      }
-
-      .mini-card:hover { border-color: var(--pink); transform: translateY(-1px); }
-      .mini-card strong { display: block; font-size: 12.5px; color: #fff; }
-      .mini-card span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
-
       /* Richer Multi-Section Bottom Dock */
       .bottom-dock {
         position: fixed;
@@ -630,74 +577,16 @@
       }
       .start-item:hover { background: rgba(225, 29, 72, 0.22); color: var(--pink-soft); }
 
-      /* Settings Dialog */
-      .settings-dialog {
-        width: min(800px, calc(100vw - 24px));
-        max-height: min(84svh, 720px);
-        padding: 0;
-        overflow: auto;
-        border: 1px solid var(--line-strong);
-        border-radius: 18px;
-        background: #150a13;
-        color: var(--ink);
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
-      }
-
-      .settings-dialog::backdrop { background: rgba(5, 2, 6, 0.75); backdrop-filter: blur(6px); }
-      .settings-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-      .settings-heading { margin: 0; font-size: 18px; font-weight: 700; color: var(--pink-soft); }
-      .settings-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
-      .icon-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: #22101f; color: #fff; cursor: pointer; font-size: 18px; }
-      .icon-button:hover { border-color: var(--pink); color: var(--pink); }
-      .settings-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 20px; border-bottom: 1px solid var(--line); }
-      .settings-tab { padding: 7px 13px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
-      .settings-tab[aria-selected="true"] { background: rgba(225, 29, 72, 0.25); color: var(--pink-soft); }
-      .settings-panel { padding: 20px 22px; }
-      .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .setting-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #1d0e1a; }
-      .setting-card.wide { grid-column: 1 / -1; }
-      .setting-card h3 { margin: 0 0 6px; font-size: 13px; font-weight: 650; }
-      .setting-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-      .setting-card label { display: block; margin: 12px 0 6px; font-size: 11px; font-weight: 600; color: #e6ced9; }
-      .setting-select, .setting-input { width: 100%; min-height: 38px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: #10060e; color: #fff; }
-      .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-      .setting-row + .setting-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-      .setting-row-copy strong { display: block; font-size: 12px; }
-      .setting-row-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-      .setting-toggle { width: 38px; height: 20px; appearance: none; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: #2f182a; cursor: pointer; position: relative; transition: background 0.16s ease; }
-      .setting-toggle::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #e2ccd6; transition: transform 0.16s ease; }
-      .setting-toggle:checked { background: var(--crimson); border-color: var(--pink); }
-      .setting-toggle:checked::before { transform: translateX(18px); background: #fff; }
-      .theme-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .theme-option { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: #120710; color: #ead5de; font-size: 11px; cursor: pointer; }
-      .theme-option[aria-pressed="true"] { border-color: var(--pink); background: rgba(225, 29, 72, 0.28); color: #fff; }
-      .theme-swatch { width: 13px; height: 13px; border-radius: 50%; background: var(--swatch); }
-      .custom-color { width: 38px; height: 30px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 8px; background: #120710; cursor: pointer; }
-      .settings-action { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: #281324; color: #fff; font-size: 11px; cursor: pointer; }
-      .settings-action:hover { border-color: var(--pink); color: var(--pink-soft); }
-      .settings-feedback { min-height: 16px; margin: 0 22px 16px; color: var(--pink); font-size: 11px; }
-
-      body.large-text { font-size: 110%; }
-      body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-
       @media (max-width: 820px) {
         .desktop { grid-template-columns: 1fr; padding: 14px 14px 96px; }
         .icon-rail { flex-direction: row; overflow-x: auto; }
         .desk-icon { width: 76px; flex: none; }
-        .tiles, .drawer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .settings-grid { grid-template-columns: 1fr; }
-        .setting-card.wide { grid-column: auto; }
-        .dock-group.secondary-pills { display: none; }
       }
 
       @media (max-width: 560px) {
         .dock-tray .hide-sm { display: none; }
         .search-btn span:first-child { display: none; }
-        .tiles, .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       /* Desktop launcher */
@@ -713,7 +602,7 @@
         left: 24px;
         z-index: 2;
         display: grid;
-        grid-template-columns: repeat(2, 92px);
+        grid-template-columns: 68px;
         gap: 14px 18px;
         width: max-content;
       }
@@ -724,40 +613,37 @@
       }
 
       .desk-icon {
-        width: 92px;
-        min-height: 112px;
+        width: 68px;
+        min-height: 82px;
         justify-content: flex-start;
         gap: 8px;
-        padding: 8px 5px;
+        padding: 4px 3px;
         border-radius: 12px;
       }
 
       .desk-icon:hover,
       .desk-icon.active {
-        background: rgba(255, 133, 162, 0.11);
-        border-color: rgba(255, 196, 211, 0.2);
+        background: rgba(59, 140, 90, 0.13);
+        border-color: rgba(227, 189, 97, 0.25);
       }
 
       .desk-badge {
-        width: 68px;
-        height: 68px;
-        border: 1px solid rgba(255, 220, 230, 0.25);
-        border-radius: 19px;
-        background: linear-gradient(145deg, rgba(255, 133, 162, 0.9), rgba(225, 29, 72, 0.8));
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 22px color-mix(in srgb, var(--rose) 25%, transparent);
-        color: #fff7fa;
-        font-size: 30px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(227, 189, 97, 0.32);
+        border-radius: 14px;
+        background: linear-gradient(145deg, #1d5b39, #123421);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        color: var(--gold);
+        font-size: 18px;
       }
 
-      .desk-icon:nth-child(2) .desk-badge,
-      .desk-icon:nth-child(4) .desk-badge {
-        background: linear-gradient(145deg, rgba(136, 19, 55, 0.92), rgba(225, 29, 72, 0.76));
-      }
+      .desk-badge svg { width: 19px; height: 19px; }
 
       .desk-label {
         padding: 3px 8px;
         border-radius: 7px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 500;
         text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
       }
@@ -772,9 +658,9 @@
         min-height: 66px;
         padding: 9px 22px 10px;
         border: 0;
-        border-top: 1px solid rgba(255, 196, 211, 0.28);
+        border-top: 1px solid rgba(227, 189, 97, 0.28);
         border-radius: 0;
-        background: linear-gradient(180deg, rgba(37, 13, 27, 0.82), rgba(15, 6, 12, 0.97));
+        background: linear-gradient(180deg, rgba(13, 37, 23, 0.9), rgba(5, 14, 9, 0.98));
         box-shadow: 0 -12px 42px rgba(8, 2, 6, 0.26);
       }
 
@@ -782,7 +668,10 @@
         position: absolute;
         inset: -4px 0 auto;
         height: 7px;
-        background: radial-gradient(circle, var(--pink) 0 3px, transparent 4px) 0 0 / 48px 7px repeat-x;
+        background:
+          radial-gradient(circle, #d94b52 0 3px, transparent 4px) 0 0 / 48px 7px repeat-x,
+          radial-gradient(circle, var(--gold) 0 3px, transparent 4px) 12px 0 / 48px 7px repeat-x,
+          radial-gradient(circle, #4a9b5b 0 3px, transparent 4px) 24px 0 / 48px 7px repeat-x;
         content: "";
         opacity: 0.72;
         pointer-events: none;
@@ -792,36 +681,27 @@
         gap: 8px;
       }
 
-      .dock-group:first-child { justify-self: end; }
-      .dock-group.secondary-pills { justify-self: start; }
+      .dock-group:first-child { grid-column: 2; justify-self: center; }
 
       .dock-pill {
         display: grid;
         place-items: center;
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
         padding: 0;
         border: 1px solid transparent;
         border-radius: 13px;
         font-size: 0;
       }
 
-      .dock-pill::before {
-        font-size: 20px;
-        line-height: 1;
-      }
-
-      .dock-pill.brand-start::before { content: "♥"; }
-      .dock-pill[data-open="home"]::before { content: "⌕"; }
-      .dock-pill[data-open="settings"]::before { content: "⚙"; }
-      .dock-pill[data-open="discover"]::before { content: "✧"; }
-      .dock-pill[data-open="saved"]::before { content: "♡"; }
+      .dock-pill svg { width: 17px; height: 17px; }
 
       .dock-tray {
+        grid-column: 3;
         justify-self: end;
         min-height: 42px;
-        border-color: rgba(255, 196, 211, 0.18);
-        background: rgba(10, 5, 9, 0.48);
+        border-color: rgba(227, 189, 97, 0.2);
+        background: rgba(6, 18, 11, 0.66);
       }
 
       @media (max-width: 820px) {
@@ -831,11 +711,10 @@
           gap: 6px;
           width: min(100%, 440px);
         }
-        .desk-icon { width: auto; min-height: 96px; }
-        .desk-badge { width: 58px; height: 58px; border-radius: 16px; }
-        .bottom-dock { grid-template-columns: auto 1fr; padding-inline: 10px; }
+        .desk-icon { width: 68px; min-height: 76px; }
+        .desk-badge { width: 40px; height: 40px; border-radius: 13px; }
+        .bottom-dock { grid-template-columns: 1fr auto 1fr; padding-inline: 10px; }
         .dock-group { gap: 4px; }
-        .dock-group.secondary-pills { display: flex; }
         .dock-pill { width: 38px; height: 40px; }
       }
 
@@ -845,10 +724,14 @@
         .dock-pill { width: 34px; height: 38px; border-radius: 10px; }
         .dock-tray { gap: 7px; padding-inline: 8px; font-size: 10px; }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .meteor, .snowflake { animation: none; }
+      }
     </style>
   </head>
   <body>
-    <!-- Red & Pink Night Sky: Stars, Shooting Stars & Drifting Sparks -->
+    <!-- Winter night sky -->
     <div class="sky" aria-hidden="true">
       <div class="stars"></div>
       <span class="meteor" style="--y:10%;--x:85%;--dur:6.5s;--delay:0s;"></span>
@@ -857,31 +740,24 @@
       <span class="meteor" style="--y:35%;--x:92%;--dur:9s;--delay:6.2s;"></span>
       <span class="meteor" style="--y:16%;--x:40%;--dur:7.8s;--delay:3.5s;"></span>
 
-      <span class="spark" style="--sx:14%;--sz:5px;--sd:10s;--sdelay:0s;--drift:24px;"></span>
-      <span class="spark" style="--sx:28%;--sz:4px;--sd:12s;--sdelay:2s;--drift:-22px;"></span>
-      <span class="spark" style="--sx:44%;--sz:6px;--sd:9.5s;--sdelay:4s;--drift:30px;"></span>
-      <span class="spark" style="--sx:63%;--sz:4px;--sd:13s;--sdelay:1.5s;--drift:-18px;"></span>
-      <span class="spark" style="--sx:78%;--sz:5px;--sd:11s;--sdelay:5.2s;--drift:20px;"></span>
-      <span class="spark" style="--sx:90%;--sz:4px;--sd:10.5s;--sdelay:3.1s;--drift:-26px;"></span>
+      <span class="snowflake" style="--sx:14%;--sz:5px;--sd:13s;--sdelay:0s;--drift:24px;"></span>
+      <span class="snowflake" style="--sx:28%;--sz:4px;--sd:16s;--sdelay:2s;--drift:-22px;"></span>
+      <span class="snowflake" style="--sx:44%;--sz:6px;--sd:14s;--sdelay:4s;--drift:30px;"></span>
+      <span class="snowflake" style="--sx:63%;--sz:4px;--sd:17s;--sdelay:1.5s;--drift:-18px;"></span>
+      <span class="snowflake" style="--sx:78%;--sz:5px;--sd:15s;--sdelay:5.2s;--drift:20px;"></span>
+      <span class="snowflake" style="--sx:90%;--sz:4px;--sd:14s;--sdelay:3.1s;--drift:-26px;"></span>
     </div>
 
     <div class="desktop" id="desktop">
       <aside class="icon-rail" aria-label="Desktop icons">
         <button class="desk-icon active" type="button" data-open="home" aria-label="Open Browser">
-          <span class="desk-badge" aria-hidden="true">⌕</span>
+          <span class="desk-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
+            </svg>
+          </span>
           <span class="desk-label">Browser</span>
-        </button>
-        <button class="desk-icon" type="button" data-open="discover">
-          <span class="desk-badge" aria-hidden="true">✧</span>
-          <span class="desk-label">Discover</span>
-        </button>
-        <button class="desk-icon" type="button" data-open="saved">
-          <span class="desk-badge" aria-hidden="true">♡</span>
-          <span class="desk-label">Saved</span>
-        </button>
-        <button class="desk-icon" type="button" data-open="settings">
-          <span class="desk-badge" aria-hidden="true">🎛</span>
-          <span class="desk-label">Settings</span>
         </button>
       </aside>
 
@@ -940,13 +816,6 @@
           </div>
         </section>
 
-        <section class="drawer" id="app-drawer" hidden>
-          <div class="drawer-top">
-            <h2 id="drawer-heading">Discover</h2>
-            <button class="drawer-close" id="close-drawer" type="button">Close</button>
-          </div>
-          <div class="drawer-grid" id="drawer-grid"></div>
-        </section>
       </main>
     </div>
 
@@ -954,10 +823,7 @@
     <div class="start-menu" id="start-menu" role="dialog" aria-label="Valentino start menu" hidden>
       <p class="start-title">Valentino Menu</p>
       <div class="start-list">
-        <button class="start-item" type="button" data-open="home"><span>Search &amp; Browser</span><span>Ctrl+K</span></button>
-        <button class="start-item" type="button" data-open="discover"><span>Discover Topics</span><span>✧</span></button>
-        <button class="start-item" type="button" data-open="saved"><span>Saved Queries</span><span>♡</span></button>
-        <button class="start-item" type="button" data-open="settings"><span>Settings</span><span>🎛</span></button>
+        <button class="start-item" type="button" data-open="home"><span>Browser</span><span>↗</span></button>
       </div>
     </div>
 
@@ -965,15 +831,19 @@
     <footer class="bottom-dock" aria-label="Valentino bottom dock">
       <div class="dock-group">
         <button class="dock-pill brand-start" id="start-btn" type="button" aria-label="Open Valentino menu" aria-expanded="false" aria-controls="start-menu">
-          <span>♥</span><span>Valentino</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-5 7h3l-5 6h14l-5-6h3L12 3Z"></path>
+            <path d="M12 16v5m-3 0h6"></path>
+          </svg>
+          <span>Valentino</span>
         </button>
-        <button class="dock-pill" type="button" data-open="home" aria-label="Open Browser">⌕ Search</button>
-        <button class="dock-pill" type="button" data-open="settings" aria-label="Open Settings">⚙ Settings</button>
-      </div>
-
-      <div class="dock-group secondary-pills">
-        <button class="dock-pill" type="button" data-open="discover" aria-label="Open Discover">✧ Discover</button>
-        <button class="dock-pill" type="button" data-open="saved" aria-label="Open Saved">♡ Saved</button>
+        <button class="dock-pill" type="button" data-open="home" aria-label="Open Browser">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
+          </svg>
+          <span>Browser</span>
+        </button>
       </div>
 
       <div class="dock-tray">
@@ -987,91 +857,6 @@
       </div>
     </footer>
 
-    <!-- Settings Dialog -->
-    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-heading">
-      <div class="settings-header">
-        <div>
-          <h2 class="settings-heading" id="settings-heading">Settings</h2>
-          <p class="settings-subtitle">Customize Valentino's accent color, search engine, and display.</p>
-        </div>
-        <button class="icon-button" id="close-settings" type="button" aria-label="Close settings">×</button>
-      </div>
-      <div class="settings-tabs" role="tablist" aria-label="Settings categories">
-        <button class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="settings-proxy" data-settings-tab="proxy">Proxy</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-browser" data-settings-tab="browser">Browser</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-customize" data-settings-tab="customize">Customize</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-accessibility" data-settings-tab="accessibility">Accessibility</button>
-      </div>
-      <section class="settings-panel" id="settings-proxy" role="tabpanel">
-        <div class="settings-grid">
-          <article class="setting-card">
-            <h3>Ultraviolet connection</h3>
-            <p>Search traffic uses this Valentino server.</p>
-            <label for="wisp-address">WISP endpoint</label>
-            <input class="setting-input" id="wisp-address" value="Same-origin Valentino server" readonly>
-          </article>
-          <article class="setting-card">
-            <h3>Fallback behavior</h3>
-            <p>No silent fallback relay is configured; connection errors are shown directly.</p>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-browser" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <h3>Default search engine</h3>
-            <p>Choose which search provider receives your query.</p>
-            <label for="search-provider">Search provider</label>
-            <select class="setting-select" id="search-provider">
-              <option value="Bing">Bing</option>
-              <option value="DuckDuckGo">DuckDuckGo</option>
-              <option value="Google">Google</option>
-              <option value="Brave">Brave</option>
-            </select>
-          </article>
-          <article class="setting-card wide">
-            <h3>Cached resources</h3>
-            <p>Clear cached service worker or app resources stored in this browser.</p>
-            <button class="settings-action" id="clear-site-cache" type="button">Clear cached resources</button>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-customize" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <h3>Accent color</h3>
-            <p>Pick a red, pink, or custom accent color.</p>
-            <div class="theme-options" role="group" aria-label="Preset accent colors">
-              <button class="theme-option" type="button" data-accent="#ff3b6b" aria-pressed="true"><span class="theme-swatch" style="--swatch:#ff3b6b"></span>Hot Rose</button>
-              <button class="theme-option" type="button" data-accent="#e11d48" aria-pressed="false"><span class="theme-swatch" style="--swatch:#e11d48"></span>Crimson Red</button>
-              <button class="theme-option" type="button" data-accent="#ff7597" aria-pressed="false"><span class="theme-swatch" style="--swatch:#ff7597"></span>Sakura Pink</button>
-              <button class="theme-option" type="button" data-accent="#f43f5e" aria-pressed="false"><span class="theme-swatch" style="--swatch:#f43f5e"></span>Ruby Pink</button>
-              <label class="theme-option" for="custom-accent"><span class="theme-swatch" style="--swatch:conic-gradient(#ff3b6b,#e11d48,#ff85a2,#f43f5e,#ff3b6b)"></span>Custom<input class="custom-color" id="custom-accent" type="color" value="#ff3b6b" aria-label="Choose a custom accent color"></label>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="settings-panel" id="settings-accessibility" role="tabpanel" hidden>
-        <div class="settings-grid">
-          <article class="setting-card wide">
-            <div class="setting-row">
-              <div class="setting-row-copy"><strong>Reduce motion</strong><span>Minimize transitions and smooth scroll.</span></div>
-              <input class="setting-toggle" id="reduce-motion-toggle" type="checkbox" aria-label="Reduce motion">
-            </div>
-            <div class="setting-row">
-              <div class="setting-row-copy"><strong>Larger text</strong><span>Increase supporting text size.</span></div>
-              <input class="setting-toggle" id="large-text-toggle" type="checkbox" aria-label="Use larger text">
-            </div>
-          </article>
-          <article class="setting-card wide">
-            <h3>Keyboard shortcut</h3>
-            <p><kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd> on Mac) focuses the search bar.</p>
-          </article>
-        </div>
-      </section>
-      <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
-    </dialog>
-
     <script>
       const desktopEl = document.querySelector("#desktop");
       const searchForm = document.querySelector("#search-form");
@@ -1084,18 +869,8 @@
       const toggleFullscreenMode = document.querySelector("#toggle-fullscreen-mode");
       const closeBrowserTab = document.querySelector("#close-browser-tab");
       const providerCredit = document.querySelector("#provider-credit");
-      const searchProviderSelect = document.querySelector("#search-provider");
-      const wispAddress = document.querySelector("#wisp-address");
-      const settingsDialog = document.querySelector("#settings-dialog");
-      const settingsFeedback = document.querySelector("#settings-feedback");
-      const customAccentInput = document.querySelector("#custom-accent");
-      const reduceMotionToggle = document.querySelector("#reduce-motion-toggle");
-      const largeTextToggle = document.querySelector("#large-text-toggle");
       const startBtn = document.querySelector("#start-btn");
       const startMenu = document.querySelector("#start-menu");
-      const appDrawer = document.querySelector("#app-drawer");
-      const drawerHeading = document.querySelector("#drawer-heading");
-      const drawerGrid = document.querySelector("#drawer-grid");
       const currentDate = document.querySelector("#current-date");
       const currentTime = document.querySelector("#current-time");
       const networkLabel = document.querySelector("#network-label");
@@ -1129,29 +904,7 @@
         }
       };
 
-      const drawerItems = {
-        discover: [
-          { title: "Trending Tech", note: "Search: latest tech releases", query: "latest tech news" },
-          { title: "Music & Clips", note: "Search: top music videos", query: "trending music" },
-          { title: "Game Releases", note: "Search: upcoming games", query: "new video games" }
-        ],
-        saved: [
-          { title: "Quick Search: Design", note: "Click to run search", query: "modern UI design" },
-          { title: "Quick Search: Tutorials", note: "Click to run search", query: "web development guide" },
-          { title: "Quick Search: News", note: "Click to run search", query: "world news today" }
-        ]
-      };
-
-      const prefix = "valentino.";
-      const readPref = (k, fb) => {
-        try { return localStorage.getItem(prefix + k) ?? fb; } catch { return fb; }
-      };
-      const savePref = (k, v) => {
-        try { localStorage.setItem(prefix + k, v); } catch {}
-      };
-
-      const savedProvider = readPref("search-provider", "Bing");
-      let selectedProvider = Object.hasOwn(searchTargets, savedProvider) ? savedProvider : "Bing";
+      const selectedProvider = "Bing";
       let selectedCategory = "All";
       let transportReady = false;
       let serviceWorkerReady = false;
@@ -1272,45 +1025,16 @@
         });
       });
 
-      const openDrawer = (mode) => {
-        drawerHeading.textContent = mode === "discover" ? "Discover" : "Saved";
-        drawerGrid.innerHTML = "";
-        drawerItems[mode].forEach((entry) => {
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = "mini-card";
-          card.innerHTML = `<strong>${entry.title}</strong><span>${entry.note}</span>`;
-          card.addEventListener("click", () => {
-            searchInput.value = entry.query;
-            runSearch(entry.query);
-          });
-          drawerGrid.append(card);
-        });
-        appDrawer.hidden = false;
-      };
-
       const openTarget = (target) => {
         startMenu.hidden = true;
         startBtn.setAttribute("aria-expanded", "false");
         document.querySelectorAll(".desk-icon").forEach((icon) => {
           icon.classList.toggle("active", icon.dataset.open === target);
         });
-        if (target === "home") {
-          appDrawer.hidden = true;
-        } else if (target === "discover" || target === "saved") {
-          openDrawer(target);
-        } else if (target === "settings") {
-          settingsFeedback.textContent = "";
-          settingsDialog.showModal();
-        }
       };
 
       document.querySelectorAll("[data-open]").forEach((el) => {
         el.addEventListener("click", () => openTarget(el.dataset.open));
-      });
-
-      document.querySelector("#close-drawer").addEventListener("click", () => {
-        appDrawer.hidden = true;
       });
 
       startBtn.addEventListener("click", (e) => {
@@ -1327,80 +1051,7 @@
         }
       });
 
-      document.querySelector("#close-settings").addEventListener("click", () => settingsDialog.close());
-      settingsDialog.addEventListener("click", (e) => {
-        if (e.target === settingsDialog) settingsDialog.close();
-      });
-
-      document.querySelectorAll(".settings-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".settings-tab").forEach((t) => t.setAttribute("aria-selected", "false"));
-          document.querySelectorAll(".settings-panel").forEach((p) => { p.hidden = true; });
-          tab.setAttribute("aria-selected", "true");
-          document.querySelector(`#${tab.getAttribute("aria-controls")}`).hidden = false;
-        });
-      });
-
-      searchProviderSelect.value = selectedProvider;
       updateProviderLabel();
-      const wispProto = location.protocol === "https:" ? "wss:" : "ws:";
-      wispAddress.value = location.protocol === "file:" ? "Start Valentino's local server to enable Ultraviolet" : `${wispProto}//${location.host}/wisp/`;
-
-      searchProviderSelect.addEventListener("change", () => {
-        selectedProvider = searchProviderSelect.value;
-        updateProviderLabel();
-        savePref("search-provider", selectedProvider);
-        settingsFeedback.textContent = `${selectedProvider} saved as your search provider.`;
-      });
-
-      const applyAccent = (color) => {
-        if (!/^#[\da-f]{6}$/i.test(color)) return;
-        const ch = [1, 3, 5].map((o) => Number.parseInt(color.slice(o, o + 2), 16));
-        const deep = ch.map((c) => Math.round(c * 0.5));
-        const light = ch.map((c) => Math.round(c + (255 - c) * 0.34));
-        const soft = ch.map((c) => Math.round(c + (255 - c) * 0.62));
-        document.documentElement.style.setProperty("--rose", color);
-        document.documentElement.style.setProperty("--crimson", color);
-        document.documentElement.style.setProperty("--crimson-deep", `rgb(${deep.join(", ")})`);
-        document.documentElement.style.setProperty("--pink", `rgb(${light.join(", ")})`);
-        document.documentElement.style.setProperty("--pink-soft", `rgb(${soft.join(", ")})`);
-        customAccentInput.value = color;
-        document.querySelectorAll("[data-accent]").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.accent.toLowerCase() === color.toLowerCase()));
-        });
-        savePref("accent", color);
-      };
-
-      const savedAccent = readPref("accent", "#ff3b6b");
-      applyAccent(/^#[\da-f]{6}$/i.test(savedAccent) ? savedAccent : "#ff3b6b");
-      document.querySelectorAll("[data-accent]").forEach((b) => {
-        b.addEventListener("click", () => applyAccent(b.dataset.accent));
-      });
-      customAccentInput.addEventListener("input", () => applyAccent(customAccentInput.value));
-
-      reduceMotionToggle.checked = readPref("reduce-motion", String(window.matchMedia("(prefers-reduced-motion: reduce)").matches)) === "true";
-      document.body.classList.toggle("reduce-motion", reduceMotionToggle.checked);
-      reduceMotionToggle.addEventListener("change", () => {
-        document.body.classList.toggle("reduce-motion", reduceMotionToggle.checked);
-        savePref("reduce-motion", String(reduceMotionToggle.checked));
-      });
-
-      largeTextToggle.checked = readPref("large-text", "false") === "true";
-      document.body.classList.toggle("large-text", largeTextToggle.checked);
-      largeTextToggle.addEventListener("change", () => {
-        document.body.classList.toggle("large-text", largeTextToggle.checked);
-        savePref("large-text", String(largeTextToggle.checked));
-      });
-
-      document.querySelector("#clear-site-cache").addEventListener("click", async () => {
-        if (!("caches" in window)) {
-          settingsFeedback.textContent = "Cache API is unavailable in this browser.";
-          return;
-        }
-        const names = await caches.keys();
-        const results = await Promise.all(names.map((n) => caches.delete(n)));
-        settingsFeedback.textContent = `Cleared ${results.filter(Boolean).length} cached group(s).`;
-      });
 
       const updateClock = () => {
         const now = new Date();
@@ -1421,10 +1072,7 @@
       window.addEventListener("offline", updateNet);
 
       window.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          searchInput.focus();
-        } else if (e.key === "Escape" && !startMenu.hidden) {
+        if (e.key === "Escape" && !startMenu.hidden) {
           startMenu.hidden = true;
           startBtn.setAttribute("aria-expanded", "false");
         }
