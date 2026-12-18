@@ -242,6 +242,7 @@
         inset: 0 0 66px;
         left: 0;
         width: auto;
+        max-width: none;
         height: auto;
         min-height: 0;
         border-radius: 0;
@@ -671,7 +672,7 @@
 
       .stage {
         position: relative;
-        z-index: 1;
+        z-index: 3;
       }
 
       .desk-icon {
@@ -887,7 +888,7 @@
                 <button class="search-btn" type="submit">Go</button>
               </form>
             </div>
-            <div class="browser-status" id="search-message" role="status" aria-live="polite">New tab</div>
+            <div class="browser-status" id="search-message" role="status" aria-live="polite"></div>
           </header>
           <div class="browser-content" id="browser-stage">
             <div class="browser-empty" id="browser-empty">
@@ -1096,7 +1097,7 @@
         if (!activeTab) {
           searchInput.value = "";
           browserEmpty.hidden = false;
-          searchMessage.textContent = "New tab";
+          searchMessage.textContent = "";
           return;
         }
 
@@ -1104,7 +1105,7 @@
         browserEmpty.hidden = Boolean(activeTab.frame);
         searchMessage.textContent = activeTab.frame
           ? `Viewing ${activeTab.title}`
-          : activeTab.status || (activeTab.target ? `Loading ${activeTab.title}…` : "New tab");
+          : activeTab.status || (activeTab.target ? `Loading ${activeTab.title}…` : "");
       };
 
       const activateBrowserTab = (tabId) => {
@@ -1116,10 +1117,10 @@
       const createBrowserTab = () => {
         const tab = {
           id: nextBrowserTabId++,
-          title: "New tab",
+          title: "Valentino",
           address: "",
           target: "",
-          status: "New tab",
+          status: "",
           error: "",
           requestId: 0,
           frame: null
