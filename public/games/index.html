@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1710">
+    <title>Games | Valentino</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1710;
+        --panel: #102217;
+        --line: rgba(227, 189, 97, 0.22);
+        --gold: #e3bd61;
+        --green: #64b879;
+        --ink: #fff8ec;
+        --muted: #a9b9aa;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 280px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 50% 0, rgba(42, 105, 61, 0.22), transparent 55%),
+          var(--bg);
+      }
+
+      .page { width: min(1120px, 100%); margin: 0 auto; padding: 28px clamp(16px, 4vw, 42px) 40px; }
+      .heading { display: flex; align-items: center; gap: 14px; }
+      .heading-mark {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #1d5b39, #123421);
+        color: var(--gold);
+      }
+      .heading-mark svg { width: 24px; height: 24px; }
+      h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(25px, 4vw, 34px); }
+      .intro { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+      .controls { display: flex; gap: 10px; margin: 22px 0 12px; }
+      .search, .filter {
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(6, 18, 11, 0.82);
+        color: var(--ink);
+      }
+      .search { flex: 1; min-width: 0; padding: 0 14px; outline: none; }
+      .search:focus, .filter:focus { border-color: var(--gold); }
+      .search::placeholder { color: #849587; }
+      .filter { padding: 0 32px 0 12px; }
+
+      .summary { min-height: 20px; margin: 0 2px 14px; color: var(--muted); font-size: 12px; }
+      .summary.error { color: #f0a2a2; }
+
+      .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+      .game-card {
+        position: relative;
+        display: flex;
+        min-height: 126px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background:
+          radial-gradient(circle at 100% 0, rgba(100, 184, 121, 0.14), transparent 55%),
+          linear-gradient(145deg, rgba(20, 46, 29, 0.95), rgba(11, 23, 16, 0.98));
+        color: var(--ink);
+        text-decoration: none;
+        transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+      }
+      .game-card:hover { transform: translateY(-2px); border-color: rgba(227, 189, 97, 0.55); }
+      .game-symbol {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(227, 189, 97, 0.25);
+        border-radius: 12px;
+        background: rgba(6, 18, 11, 0.5);
+        color: var(--gold);
+      }
+      .game-symbol svg { width: 20px; height: 20px; }
+      .game-name { display: block; font-size: 13px; font-weight: 650; line-height: 1.3; }
+      .game-source { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+      .game-open { position: absolute; top: 14px; right: 14px; color: var(--green); font-size: 13px; }
+      .empty { grid-column: 1 / -1; padding: 42px 12px; color: var(--muted); text-align: center; }
+      .more-wrap { display: flex; justify-content: center; padding: 22px 0 4px; }
+      .more {
+        min-height: 40px;
+        padding: 0 20px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .more:hover { border-color: var(--gold); }
+      .more[hidden] { display: none; }
+      .attribution { margin: 24px 0 0; color: #849587; font-size: 10px; line-height: 1.5; text-align: center; }
+      .attribution a { color: var(--gold); }
+
+      @media (max-width: 480px) {
+        .controls { flex-direction: column; }
+        .filter { width: 100%; }
+        .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        .game-card { min-height: 116px; padding: 12px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="heading">
+        <span class="heading-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
+            <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
+          </svg>
+        </span>
+        <div>
+          <h1>Games</h1>
+          <p class="intro">Pick a game. It opens directly, without going through Valentino's proxy.</p>
+        </div>
+      </header>
+
+      <div class="controls">
+        <input class="search" id="game-search" type="search" placeholder="Find a game..." autocomplete="off" aria-label="Find a game">
+        <select class="filter" id="game-filter" aria-label="Filter games">
+          <option value="all">All games</option>
+          <option value="built">Built-in</option>
+          <option value="featured">Featured</option>
+          <option value="ugs">UGS library</option>
+        </select>
+      </div>
+
+      <p class="summary" id="game-summary" role="status" aria-live="polite">Loading game catalog…</p>
+      <section class="games-grid" id="games-grid" aria-label="Game catalog"></section>
+      <div class="more-wrap"><button class="more" id="load-more" type="button" hidden>Show more games</button></div>
+      <p class="attribution">
+        Six games are bundled with Valentino. The featured links open at their publishers.
+        The UGS catalog and game files are provided by
+        <a href="https://github.com/bubbls/ugs-singlefile" target="_blank" rel="noopener noreferrer">bubbls/ugs-singlefile</a>.
+      </p>
+    </main>
+
+    <script>
+      const UGS_CDN = "https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main";
+      const PAGE_SIZE = 72;
+      const UGS_SKIP = new Set(["esm", "npm", "skypack", "unpkg"]);
+      const builtGames = [
+        { name: "2048", url: "/games/built/2048.html" },
+        { name: "Falling Blocks", url: "/games/built/falling-blocks.html" },
+        { name: "Snake", url: "/games/built/snake.html" },
+        { name: "Dino Run", url: "/games/built/dino-run.html" },
+        { name: "Floppy Bird", url: "/games/built/floppy-bird.html" },
+        { name: "Paddle Ball", url: "/games/built/paddle-ball.html" }
+      ].map((game) => ({ ...game, source: "Built-in", kind: "built" }));
+      const featuredGames = [
+        ["Slope", "https://slope-game.github.io/"],
+        ["Slope 2", "https://slope2.io/"],
+        ["Cookie Clicker", "https://orteil.dashnet.org/cookieclicker/"],
+        ["2048", "https://play2048.co/"],
+        ["Agar.io", "https://agar.io/"],
+        ["Slither.io", "https://slither.io/"],
+        ["Diep.io", "https://diep.io/"],
+        ["1v1.LOL", "https://1v1.lol/"],
+        ["Smash Karts", "https://smashkarts.io/"],
+        ["Shell Shockers", "https://shellshock.io/"],
+        ["Krunker", "https://krunker.io/"],
+        ["Paper.io 2", "https://paper-io.com/"],
+        ["Snow Rider 3D", "https://snowrider3d.us.com/"],
+        ["Tetris", "https://tetris.com/play-tetris"],
+        ["Chess", "https://www.chess.com/play/online"],
+        ["Wordle", "https://www.nytimes.com/games/wordle/index.html"],
+        ["Google Snake", "https://www.google.com/fbx?fbx=snake_arcade"],
+        ["Pac-Man", "https://www.google.com/logos/2010/pacman10-i.html"],
+        ["Little Alchemy 2", "https://littlealchemy2.com/"],
+        ["Tank Trouble", "https://tanktrouble.com/"],
+        ["Zombs Royale", "https://zombsroyale.io/"],
+        ["Ev.io", "https://ev.io/"],
+        ["Surviv.io mirror", "https://surviv.io/"],
+        ["Retro Bowl", "https://retrobowl.me/"],
+        ["Drive Mad", "https://drivemad.org/"],
+        ["Moto X3M", "https://motox3m.co/"],
+        ["Basket Random", "https://basketrandom.io/"],
+        ["Soccer Random", "https://soccerrandom.io/"],
+        ["Volley Random", "https://volleyrandom.io/"],
+        ["Boxing Random", "https://boxingrandom.io/"],
+        ["Cluster Rush", "https://clusterrush.io/"],
+        ["Drift Boss", "https://driftboss.io/"],
+        ["Run 3", "https://run3.io/"],
+        ["Tunnel Rush", "https://tunnelrush.io/"],
+        ["Vex 3", "https://vex3.io/"],
+        ["Vex 4", "https://vex4.io/"],
+        ["Vex 5", "https://vex5.io/"],
+        ["Stickman Hook", "https://stickmanhook.io/"],
+        ["Crossy Road", "https://poki.com/en/g/crossy-road"],
+        ["Subway Surfers", "https://poki.com/en/g/subway-surfers"],
+        ["Temple Run 2", "https://poki.com/en/g/temple-run-2"],
+        ["Fireboy & Watergirl", "https://poki.com/en/g/fireboy-and-watergirl-1-forest-temple"],
+        ["Helix Jump", "https://poki.com/en/g/helix-jump"],
+        ["Basketball Stars", "https://poki.com/en/g/basketball-stars"],
+        ["Cut the Rope", "https://poki.com/en/g/cut-the-rope"],
+        ["Rooftop Snipers", "https://www.crazygames.com/game/rooftop-snipers"],
+        ["Getaway Shootout", "https://www.crazygames.com/game/getaway-shootout"],
+        ["Time Shooter 2", "https://www.crazygames.com/game/time-shooter-2"],
+        ["Eggy Car", "https://www.crazygames.com/game/eggy-car"],
+        ["PolyTrack", "https://www.crazygames.com/game/polytrack"],
+        ["Duck Life", "https://www.crazygames.com/game/duck-life"],
+        ["Bad Ice Cream", "https://www.crazygames.com/game/bad-ice-cream"],
+        ["Happy Wheels", "https://www.totaljerkface.com/happy_wheels.tjf"],
+        ["Minecraft Classic", "https://classic.minecraft.net/"],
+        ["Roblox", "https://www.roblox.com/discover"]
+      ].map(([name, url]) => ({ name, url, source: "Publisher", kind: "featured" }));
+
+      const searchInput = document.querySelector("#game-search");
+      const filterSelect = document.querySelector("#game-filter");
+      const summary = document.querySelector("#game-summary");
+      const grid = document.querySelector("#games-grid");
+      const moreButton = document.querySelector("#load-more");
+      let games = [...builtGames, ...featuredGames];
+      let visibleCount = PAGE_SIZE;
+
+      const gameName = (file) => file
+        .replace(/^cl(?=[A-Za-z0-9])/, "")
+        .replace(/\.[^.]+$/, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/([a-z]{3})([0-9])/g, "$1 $2")
+        .replace(/([0-9])([A-Za-z]{3})/g, "$1 $2")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^./, (letter) => letter.toUpperCase());
+
+      const visibleGames = () => {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const kind = filterSelect.value;
+        return games.filter((game) => {
+          const matchesKind = kind === "all" || game.kind === kind;
+          const matchesQuery = !query || game.name.toLocaleLowerCase().includes(query);
+          return matchesKind && matchesQuery;
+        });
+      };
+
+      const makeCard = (game) => {
+        const link = document.createElement("a");
+        link.className = "game-card";
+        link.href = game.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `Open ${game.name} in a new tab`);
+
+        const symbol = document.createElement("span");
+        symbol.className = "game-symbol";
+        symbol.setAttribute("aria-hidden", "true");
+        symbol.textContent = "✦";
+
+        const details = document.createElement("span");
+        const name = document.createElement("span");
+        name.className = "game-name";
+        name.textContent = game.name;
+        const source = document.createElement("span");
+        source.className = "game-source";
+        source.textContent = game.source;
+        details.append(name, source);
+
+        const open = document.createElement("span");
+        open.className = "game-open";
+        open.setAttribute("aria-hidden", "true");
+        open.textContent = "↗";
+        link.append(symbol, details, open);
+        return link;
+      };
+
+      const renderGames = () => {
+        const filtered = visibleGames();
+        const page = filtered.slice(0, visibleCount);
+        const cards = page.map(makeCard);
+        grid.replaceChildren(...cards);
+        moreButton.hidden = page.length >= filtered.length;
+        if (filtered.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No games match that search.";
+          grid.append(empty);
+        }
+        const state = summary.classList.contains("error") ? " · UGS catalog unavailable" : "";
+        summary.textContent = `${filtered.length.toLocaleString()} games${state}`;
+      };
+
+      const loadUgsCatalog = async () => {
+        summary.textContent = "Loading UGS game list…";
+        try {
+          const response = await fetch(`${UGS_CDN}/games.js`);
+          if (!response.ok) throw new Error(`UGS returned HTTP ${response.status}`);
+          const source = await response.text();
+          const start = source.indexOf("let files = [");
+          const end = source.indexOf("\n];", start);
+          if (start < 0 || end < 0) throw new Error("UGS game list format was not recognized");
+          const files = JSON.parse(source.slice(start + 12, end).replace(/,\s*$/, "") + "]");
+          if (!Array.isArray(files) || files.some((file) => typeof file !== "string")) {
+            throw new Error("UGS game list contained invalid entries");
+          }
+          const additions = [...new Set(files)]
+            .filter((file) => !UGS_SKIP.has(file))
+            .map((file) => {
+              const filename = /\.[^.]/.test(file) ? file : `${file}.html`;
+              return {
+                name: gameName(file),
+                url: `${UGS_CDN}/UGS-Files/${encodeURIComponent(filename)}`,
+                source: "UGS library",
+                kind: "ugs"
+              };
+            });
+          games = [...builtGames, ...featuredGames, ...additions];
+          summary.classList.remove("error");
+        } catch (error) {
+          console.warn("Could not load the UGS game catalog.", error);
+          summary.classList.add("error");
+          summary.textContent = `Couldn't load the UGS game list (${error.message}). Showing the built-in and featured games.`;
+        }
+        renderGames();
+      };
+
+      searchInput.addEventListener("input", () => {
+        visibleCount = PAGE_SIZE;
+        renderGames();
+      });
+      filterSelect.addEventListener("change", () => {
+        visibleCount = PAGE_SIZE;
+        renderGames();
+      });
+      moreButton.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        renderGames();
+      });
+
+      renderGames();
+      loadUgsCatalog();
+    </script>
+  </body>
+</html>

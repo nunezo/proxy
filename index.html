@@ -249,6 +249,62 @@
         transform: none;
       }
 
+      .games-window {
+        position: fixed;
+        top: clamp(24px, 7vh, 68px);
+        left: 50%;
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        width: min(1120px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
+        height: min(760px, calc(100dvh - 124px));
+        min-height: 320px;
+        min-width: 0;
+        overflow: hidden;
+        transform: translateX(-50%);
+        border: 1px solid rgba(227, 189, 97, 0.35);
+        border-radius: 17px;
+        background: #0b1710;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(47, 105, 66, 0.16);
+      }
+
+      .games-window[hidden] { display: none; }
+      .games-window.maximized {
+        inset: 0 0 66px;
+        left: 0;
+        width: auto;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        border-radius: 0;
+        transform: none;
+      }
+
+      .games-titlebar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 0 9px 0 15px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #14291b, #0d1d13);
+      }
+
+      .games-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .games-title svg { width: 17px; height: 17px; color: var(--gold); }
+      .games-window-controls { display: flex; align-items: center; gap: 2px; }
+      .games-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #0b1710; }
+
       .browser-titlebar {
         display: flex;
         flex: none;
@@ -482,8 +538,9 @@
       }
 
       @media (max-width: 560px) {
-        .browser-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; transform: none; }
+        .browser-window, .games-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; transform: none; }
         .browser-window.maximized { inset: 0 0 58px; left: 0; }
+        .games-window.maximized { inset: 0 0 58px; left: 0; }
         .browser-titlebar { gap: 3px; padding-inline: 5px; }
         .browser-tab-item { min-width: 84px; max-width: 160px; }
         .browser-new-tab, .window-control { width: 25px; }
@@ -858,6 +915,15 @@
           </span>
           <span class="desk-label">Browser</span>
         </button>
+        <button class="desk-icon" type="button" data-open="games" aria-label="Open Games">
+          <span class="desk-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
+              <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
+            </svg>
+          </span>
+          <span class="desk-label">Games</span>
+        </button>
       </aside>
 
       <main class="stage">
@@ -903,6 +969,30 @@
             </div>
           </div>
         </section>
+
+        <section class="games-window" id="games-window" aria-label="Games window" hidden>
+          <header class="games-titlebar">
+            <div class="games-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
+                <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
+              </svg>
+              <span>Valentino Games</span>
+            </div>
+            <div class="games-window-controls">
+              <button class="window-control" id="minimize-games" type="button" aria-label="Minimize Games" title="Minimize">—</button>
+              <button class="window-control" id="maximize-games" type="button" aria-label="Maximize Games" aria-pressed="false" title="Maximize">□</button>
+              <button class="window-control close" id="close-games" type="button" aria-label="Close Games" title="Close">×</button>
+            </div>
+          </header>
+          <iframe
+            class="games-frame"
+            id="games-frame"
+            title="Valentino game catalog"
+            sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </section>
       </main>
     </div>
 
@@ -931,6 +1021,15 @@
           </span>
           <span>Browser</span>
         </button>
+        <button class="start-app" id="launch-games" type="button" data-open="games" aria-label="Open Games">
+          <span class="start-app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
+              <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
+            </svg>
+          </span>
+          <span>Games</span>
+        </button>
       </div>
       <div class="start-menu-footer">
         <span>Valentino</span>
@@ -955,6 +1054,13 @@
           </svg>
           <span>Browser</span>
         </button>
+        <button class="dock-pill" type="button" data-open="games" aria-label="Open Games">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
+            <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
+          </svg>
+          <span>Games</span>
+        </button>
       </div>
 
       <div class="taskbar-brand" aria-label="Valentino website">Valentino</div>
@@ -976,6 +1082,8 @@
       const desktopTime = document.querySelector("#desktop-time");
       const desktopDate = document.querySelector("#desktop-date");
       const browserWindow = document.querySelector("#browser-window");
+      const gamesWindow = document.querySelector("#games-window");
+      const gamesFrame = document.querySelector("#games-frame");
       const browserTabsEl = document.querySelector("#browser-tabs");
       const browserStage = document.querySelector("#browser-stage");
       const browserEmpty = document.querySelector("#browser-empty");
@@ -986,6 +1094,9 @@
       const minimizeBrowserButton = document.querySelector("#minimize-browser");
       const maximizeBrowserButton = document.querySelector("#maximize-browser");
       const closeBrowserButton = document.querySelector("#close-browser");
+      const minimizeGamesButton = document.querySelector("#minimize-games");
+      const maximizeGamesButton = document.querySelector("#maximize-games");
+      const closeGamesButton = document.querySelector("#close-games");
       const startBtn = document.querySelector("#start-btn");
       const startMenu = document.querySelector("#start-menu");
       const launchBrowserButton = document.querySelector("#launch-browser");
@@ -995,6 +1106,7 @@
       const netDot = document.querySelector("#net-dot");
       const batteryLabel = document.querySelector("#battery-label");
       const browserTaskbarButtons = document.querySelectorAll('.dock-pill[data-open="home"]');
+      const gamesTaskbarButtons = document.querySelectorAll('.dock-pill[data-open="games"]');
 
       const selectedProvider = "Bing";
       const searchTarget = "https://www.bing.com/search?q=%s";
@@ -1002,6 +1114,8 @@
       let activeBrowserTabId = null;
       let nextBrowserTabId = 1;
       let browserIsOpen = false;
+      let gamesIsOpen = false;
+      let appWindowZIndex = 12;
       let transportReady = false;
       let serviceWorkerReady = false;
       let uvPromise;
@@ -1017,6 +1131,11 @@
 
       const updateBrowserTaskbarState = () => {
         browserTaskbarButtons.forEach((button) => button.classList.toggle("app-running", browserIsOpen));
+        gamesTaskbarButtons.forEach((button) => button.classList.toggle("app-running", gamesIsOpen));
+      };
+
+      const bringWindowToFront = (appWindow) => {
+        appWindow.style.zIndex = String(++appWindowZIndex);
       };
 
       const loadScript = (src) => new Promise((resolve, reject) => {
@@ -1149,6 +1268,7 @@
       const openBrowser = () => {
         setLauncherOpen(false);
         browserWindow.hidden = false;
+        bringWindowToFront(browserWindow);
         browserIsOpen = true;
         updateBrowserTaskbarState();
         if (browserTabs.length === 0) createBrowserTab();
@@ -1160,6 +1280,27 @@
 
       const minimizeBrowser = () => {
         browserWindow.hidden = true;
+      };
+
+      const openGames = () => {
+        setLauncherOpen(false);
+        gamesWindow.hidden = false;
+        bringWindowToFront(gamesWindow);
+        gamesIsOpen = true;
+        updateBrowserTaskbarState();
+        if (!gamesFrame.hasAttribute("src")) gamesFrame.src = "/games/";
+      };
+
+      const closeGames = () => {
+        gamesWindow.hidden = true;
+        gamesWindow.classList.remove("maximized");
+        maximizeGamesButton.setAttribute("aria-pressed", "false");
+        maximizeGamesButton.setAttribute("aria-label", "Maximize Games");
+        maximizeGamesButton.title = "Maximize";
+        gamesFrame.removeAttribute("src");
+        gamesIsOpen = false;
+        document.querySelector('.desk-icon[data-open="games"]').classList.remove("active");
+        updateBrowserTaskbarState();
       };
 
       const closeBrowser = () => {
@@ -1183,6 +1324,7 @@
           icon.classList.toggle("active", icon.dataset.open === target);
         });
         if (target === "home") openBrowser();
+        else if (target === "games") openGames();
       };
 
       const runSearch = async (raw) => {
@@ -1275,6 +1417,16 @@
       newBrowserTabButton.addEventListener("click", createBrowserTab);
       minimizeBrowserButton.addEventListener("click", minimizeBrowser);
       closeBrowserButton.addEventListener("click", closeBrowser);
+      minimizeGamesButton.addEventListener("click", () => {
+        gamesWindow.hidden = true;
+      });
+      closeGamesButton.addEventListener("click", closeGames);
+      maximizeGamesButton.addEventListener("click", () => {
+        const maximized = gamesWindow.classList.toggle("maximized");
+        maximizeGamesButton.setAttribute("aria-pressed", String(maximized));
+        maximizeGamesButton.setAttribute("aria-label", maximized ? "Restore Games" : "Maximize Games");
+        maximizeGamesButton.title = maximized ? "Restore" : "Maximize";
+      });
       maximizeBrowserButton.addEventListener("click", () => {
         const maximized = browserWindow.classList.toggle("maximized");
         maximizeBrowserButton.setAttribute("aria-pressed", String(maximized));
