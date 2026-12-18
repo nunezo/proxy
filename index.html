@@ -220,14 +220,17 @@
       .browser-window {
         position: fixed;
         top: clamp(16px, 5vh, 52px);
-        left: clamp(16px, 7vw, 104px);
+        left: 50%;
         z-index: 12;
         display: flex;
         flex-direction: column;
         width: min(1100px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
         height: min(720px, calc(100dvh - 124px));
         min-height: 320px;
+        min-width: 0;
         overflow: hidden;
+        transform: translateX(-50%);
         border: 1px solid rgba(227, 189, 97, 0.35);
         border-radius: 17px;
         background: #0b1710;
@@ -237,17 +240,21 @@
       .browser-window[hidden] { display: none; }
       .browser-window.maximized {
         inset: 0 0 66px;
+        left: 0;
         width: auto;
         height: auto;
         min-height: 0;
         border-radius: 0;
+        transform: none;
       }
 
       .browser-titlebar {
         display: flex;
+        flex: none;
         align-items: stretch;
         gap: 8px;
         min-height: 44px;
+        min-width: 0;
         padding: 7px 8px 0 10px;
         border-bottom: 1px solid var(--line);
         background: linear-gradient(180deg, #14291b, #0d1d13);
@@ -340,9 +347,12 @@
 
       .browser-toolbar {
         display: flex;
+        flex: none;
         align-items: center;
         gap: 8px;
         min-height: 54px;
+        min-width: 0;
+        width: 100%;
         padding: 8px 12px;
         border-bottom: 1px solid var(--line);
         background: #102217;
@@ -350,9 +360,10 @@
 
       .search-box {
         display: flex;
-        flex: 1;
+        flex: 1 1 0%;
         align-items: center;
         gap: 10px;
+        width: 100%;
         min-width: 0;
         min-height: 38px;
         padding: 3px 4px 3px 13px;
@@ -360,6 +371,14 @@
         border-radius: 999px;
         background: #07120b;
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .search-box > svg {
+        display: block;
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        color: var(--gold);
       }
 
       .search-box:focus-within {
@@ -380,6 +399,7 @@
       .search-box input::placeholder { color: #91a294; }
 
       .search-btn {
+        flex: none;
         min-height: 30px;
         padding: 0 15px;
         border: 1px solid rgba(227, 189, 97, 0.36);
@@ -392,6 +412,7 @@
       }
 
       .browser-status {
+        flex: none;
         min-height: 24px;
         padding: 5px 13px;
         color: var(--muted);
@@ -401,7 +422,9 @@
       .browser-content {
         position: relative;
         flex: 1;
+        width: 100%;
         min-height: 0;
+        min-width: 0;
         overflow: hidden;
         background: #fff;
       }
@@ -458,8 +481,8 @@
       }
 
       @media (max-width: 560px) {
-        .browser-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; }
-        .browser-window.maximized { inset: 0 0 58px; }
+        .browser-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; transform: none; }
+        .browser-window.maximized { inset: 0 0 58px; left: 0; }
         .browser-titlebar { gap: 3px; padding-inline: 5px; }
         .browser-tab-item { min-width: 84px; max-width: 160px; }
         .browser-new-tab, .window-control { width: 25px; }
