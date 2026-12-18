@@ -544,38 +544,81 @@
       .tray-dot { width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; }
       .tray-dot.offline { background: var(--rose); }
 
-      /* Start Popover */
+      /* App launcher */
       .start-menu {
         position: fixed;
         left: 16px;
-        bottom: 82px;
+        bottom: 78px;
         z-index: 30;
-        width: min(350px, calc(100vw - 32px));
-        padding: 16px;
+        width: min(340px, calc(100vw - 32px));
+        padding: 18px;
         border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        background: var(--panel-solid);
+        border-radius: 20px;
+        background: linear-gradient(160deg, rgba(18, 43, 27, 0.98), rgba(8, 20, 13, 0.98));
+        backdrop-filter: blur(24px);
         box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8);
       }
 
       .start-menu[hidden] { display: none; }
-      .start-title { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--pink-soft); }
-      .start-list { display: grid; gap: 4px; }
-      .start-item {
+      .start-menu-header { display: flex; align-items: center; gap: 11px; }
+      .start-menu-mark {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(227, 189, 97, 0.32);
+        border-radius: 13px;
+        background: linear-gradient(145deg, #1d5b39, #123421);
+        color: var(--gold);
+      }
+      .start-menu-mark svg { width: 22px; height: 22px; }
+      .start-title { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
+      .start-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+      .start-menu-section {
+        margin: 20px 0 8px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+      }
+      .start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .start-app {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 10px 12px;
+        gap: 8px;
+        min-height: 88px;
+        padding: 10px 6px;
         border: 0;
         border-radius: 9px;
         background: transparent;
         color: var(--ink);
-        font-size: 13px;
+        font-size: 11px;
+        font-weight: 600;
         cursor: pointer;
-        text-align: left;
       }
-      .start-item:hover { background: rgba(225, 29, 72, 0.22); color: var(--pink-soft); }
+      .start-app:hover { background: rgba(59, 140, 90, 0.2); }
+      .start-app-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(227, 189, 97, 0.25);
+        border-radius: 13px;
+        background: rgba(20, 65, 40, 0.78);
+        color: var(--gold);
+      }
+      .start-app-icon svg { width: 20px; height: 20px; }
+      .start-menu-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+      }
 
       @media (max-width: 820px) {
         .desktop { grid-template-columns: 1fr; padding: 14px 14px 96px; }
@@ -681,8 +724,6 @@
         gap: 8px;
       }
 
-      .dock-group:first-child { grid-column: 2; justify-self: center; }
-
       .dock-pill {
         display: grid;
         place-items: center;
@@ -704,6 +745,44 @@
         background: rgba(6, 18, 11, 0.66);
       }
 
+      .taskbar-brand {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        color: var(--gold);
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        pointer-events: none;
+        text-shadow: 0 0 16px rgba(227, 189, 97, 0.24);
+      }
+
+      .dock-group:first-child {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+      }
+
+      .tray-clock {
+        display: grid;
+        gap: 2px;
+        min-width: 46px;
+        text-align: right;
+        line-height: 1.15;
+      }
+
+      .tray-clock time:first-child {
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .tray-clock time:last-child {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
       @media (max-width: 820px) {
         .desktop { padding: 18px 14px 88px; }
         .icon-rail {
@@ -716,6 +795,7 @@
         .bottom-dock { grid-template-columns: 1fr auto 1fr; padding-inline: 10px; }
         .dock-group { gap: 4px; }
         .dock-pill { width: 38px; height: 40px; }
+        .taskbar-brand { font-size: 14px; }
       }
 
       @media (max-width: 560px) {
@@ -820,10 +900,34 @@
     </div>
 
     <!-- Start Launcher -->
-    <div class="start-menu" id="start-menu" role="dialog" aria-label="Valentino start menu" hidden>
-      <p class="start-title">Valentino Menu</p>
-      <div class="start-list">
-        <button class="start-item" type="button" data-open="home"><span>Browser</span><span>↗</span></button>
+    <div class="start-menu" id="start-menu" role="dialog" aria-labelledby="start-menu-title" hidden>
+      <div class="start-menu-header">
+        <span class="start-menu-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-5 7h3l-5 6h14l-5-6h3L12 3Z"></path>
+            <path d="M12 16v5m-3 0h6"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="start-title" id="start-menu-title">Valentino</p>
+          <p class="start-subtitle">Christmas desktop</p>
+        </div>
+      </div>
+      <p class="start-menu-section">Pinned apps</p>
+      <div class="start-grid">
+        <button class="start-app" type="button" data-open="home" aria-label="Open Browser">
+          <span class="start-app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
+            </svg>
+          </span>
+          <span>Browser</span>
+        </button>
+      </div>
+      <div class="start-menu-footer">
+        <span>Valentino</span>
+        <span>Apps</span>
       </div>
     </div>
 
@@ -846,14 +950,18 @@
         </button>
       </div>
 
+      <div class="taskbar-brand" aria-label="Valentino website">Valentino</div>
+
       <div class="dock-tray">
         <span class="tray-item hide-sm">
           <span class="tray-dot" id="net-dot" aria-hidden="true"></span>
           <span id="network-label">Online</span>
         </span>
         <span class="tray-item hide-sm" id="battery-label">Battery —</span>
-        <span class="tray-item" id="current-date">Today</span>
-        <span class="tray-item" id="current-time">--:--</span>
+        <span class="tray-clock">
+          <time id="current-time">--:--</time>
+          <time id="current-date">Today</time>
+        </span>
       </div>
     </footer>
 
@@ -1057,6 +1165,8 @@
         const now = new Date();
         currentDate.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(now);
         currentTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
+        currentDate.dateTime = now.toISOString();
+        currentTime.dateTime = now.toISOString();
       };
 
       const updateNet = () => {
