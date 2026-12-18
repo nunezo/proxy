@@ -125,15 +125,6 @@
         align-items: start;
       }
 
-      .desktop.browser-expanded {
-        grid-template-columns: 1fr;
-        padding: 14px 18px 96px;
-      }
-
-      .desktop.browser-expanded .icon-rail {
-        display: none;
-      }
-
       .icon-rail {
         display: flex;
         flex-direction: column;
@@ -188,90 +179,192 @@
         text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
       }
 
-      /* Main Workspace Stage */
-      .stage {
-        width: 100%;
-      }
+      .stage { width: 100%; }
 
-      .hero-card {
-        width: min(860px, 100%);
-        margin: 12px auto 0;
-        padding: 34px clamp(20px, 4vw, 44px) 30px;
-        border: 1px solid var(--line-strong);
-        border-radius: 18px;
-        background: var(--panel);
-        backdrop-filter: blur(24px) saturate(140%);
-        box-shadow:
-          0 24px 70px rgba(0, 0, 0, 0.6),
-          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      .desktop-welcome {
+        position: fixed;
+        top: calc(50% - 24px);
+        left: 50%;
+        z-index: 1;
+        width: min(90vw, 520px);
+        transform: translate(-50%, -50%);
         text-align: center;
+        pointer-events: none;
       }
 
-      .desktop.browser-expanded .hero-card {
-        width: 100%;
-        margin-top: 0;
-        padding: 18px 22px 16px;
+      .welcome-site-name {
+        margin: 0 0 12px;
+        color: var(--gold);
+        font-family: var(--serif);
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: 1px;
+        text-shadow: 0 0 28px rgba(227, 189, 97, 0.22);
       }
 
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 5px 13px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 133, 162, 0.32);
-        background: rgba(225, 29, 72, 0.16);
-        color: var(--pink-soft);
-        font-size: 11px;
-        font-weight: 650;
-      }
-
-      h1 {
-        margin: 12px 0 6px;
-        font-size: clamp(44px, 6.2vw, 68px);
-        font-weight: 750;
-        letter-spacing: -2.4px;
+      .welcome-time {
+        display: block;
+        color: var(--ink);
+        font-size: clamp(38px, 6vw, 64px);
+        font-variant-numeric: tabular-nums;
+        font-weight: 300;
+        letter-spacing: -2px;
         line-height: 1;
       }
 
-      .desktop.browser-expanded h1 {
-        font-size: clamp(28px, 3.2vw, 38px);
-        margin: 6px 0 4px;
-      }
-
-      h1 span {
-        background: linear-gradient(120deg, var(--pink-soft) 5%, var(--pink) 45%, var(--rose) 80%, var(--crimson) 100%);
-        background-clip: text;
-        color: transparent;
-      }
-
-      .subtitle {
-        max-width: 440px;
-        margin: 0 auto 20px;
+      .welcome-date {
+        margin: 12px 0 0;
         color: var(--muted);
-        font-size: 13.5px;
+        font-size: 14px;
       }
 
-      .desktop.browser-expanded .subtitle,
-      .desktop.browser-expanded .tiles {
-        display: none;
+      .browser-window {
+        position: fixed;
+        top: clamp(16px, 5vh, 52px);
+        left: clamp(16px, 7vw, 104px);
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        width: min(1100px, calc(100vw - 32px));
+        height: min(720px, calc(100dvh - 124px));
+        min-height: 320px;
+        overflow: hidden;
+        border: 1px solid rgba(227, 189, 97, 0.35);
+        border-radius: 17px;
+        background: #0b1710;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(47, 105, 66, 0.16);
+      }
+
+      .browser-window[hidden] { display: none; }
+      .browser-window.maximized {
+        inset: 0 0 66px;
+        width: auto;
+        height: auto;
+        min-height: 0;
+        border-radius: 0;
+      }
+
+      .browser-titlebar {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+        min-height: 44px;
+        padding: 7px 8px 0 10px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #14291b, #0d1d13);
+      }
+
+      .browser-tabs {
+        display: flex;
+        flex: 1;
+        align-items: stretch;
+        gap: 5px;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .browser-tab-item {
+        display: flex;
+        flex: 0 1 210px;
+        align-items: center;
+        min-width: 105px;
+        max-width: 230px;
+        border: 1px solid transparent;
+        border-bottom: 0;
+        border-radius: 10px 10px 0 0;
+        color: var(--muted);
+      }
+
+      .browser-tab-item.active {
+        border-color: var(--line);
+        background: #0b1710;
+        color: var(--ink);
+      }
+
+      .browser-tab-select {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        height: 35px;
+        padding: 0 4px 0 10px;
+        overflow: hidden;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .browser-tab-select svg { flex: none; width: 14px; height: 14px; color: var(--gold); }
+      .browser-tab-label { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+      .browser-tab-close {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        margin-right: 4px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      .browser-tab-close:hover { background: rgba(166, 42, 52, 0.3); color: var(--ink); }
+
+      .browser-new-tab,
+      .window-control {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 17px;
+      }
+
+      .browser-new-tab { align-self: center; color: var(--gold); }
+      .browser-new-tab:hover, .window-control:hover { background: rgba(255, 255, 255, 0.1); }
+      .browser-window-controls { display: flex; flex: none; align-items: center; gap: 2px; margin-left: 2px; }
+      .window-control { width: 29px; height: 29px; font-size: 14px; }
+      .window-control.close:hover { background: #a52736; }
+
+      .browser-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 54px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        background: #102217;
       }
 
       .search-box {
         display: flex;
+        flex: 1;
         align-items: center;
         gap: 10px;
-        min-height: 56px;
-        padding: 6px 6px 6px 16px;
-        border-radius: 13px;
-        border: 1px solid var(--line-strong);
-        background: rgba(11, 6, 10, 0.86);
+        min-width: 0;
+        min-height: 38px;
+        padding: 3px 4px 3px 13px;
+        border: 1px solid rgba(113, 174, 123, 0.28);
+        border-radius: 999px;
+        background: #07120b;
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
       .search-box:focus-within {
-        border-color: var(--pink);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose) 24%, transparent);
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(227, 189, 97, 0.12);
       }
 
       .search-box input {
@@ -280,194 +373,99 @@
         border: 0;
         outline: 0;
         background: transparent;
-        color: #fff;
-        font-size: 14px;
+        color: var(--ink);
+        font-size: 13px;
       }
 
-      .search-box input::placeholder { color: #8c7280; }
+      .search-box input::placeholder { color: #91a294; }
 
       .search-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        min-height: 42px;
-        padding: 0 18px;
-        border: 1px solid rgba(255, 196, 211, 0.34);
-        border-radius: 9px;
-        background: linear-gradient(135deg, var(--pink) 0%, var(--rose) 50%, var(--crimson) 100%);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 650;
+        min-height: 30px;
+        padding: 0 15px;
+        border: 1px solid rgba(227, 189, 97, 0.36);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #257044, #a52736);
+        color: #fff8ec;
+        font-size: 11px;
+        font-weight: 700;
         cursor: pointer;
-        transition: filter 0.15s ease, transform 0.14s ease;
       }
 
-      .search-btn:hover { filter: brightness(1.08); }
-      .search-btn:active { transform: scale(0.98); }
-
-      .message {
-        min-height: 18px;
-        margin: 9px 0 0;
-        color: var(--pink);
-        font-size: 12px;
-      }
-
-      .tabs-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        margin-top: 6px;
-      }
-
-      .tab {
-        padding: 6px 13px;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        background: transparent;
+      .browser-status {
+        min-height: 24px;
+        padding: 5px 13px;
         color: var(--muted);
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.15s ease;
+        font-size: 10px;
       }
 
-      .tab:hover { background: rgba(255, 133, 162, 0.11); color: var(--pink-soft); }
-      .tab.active {
-        border-color: rgba(255, 133, 162, 0.36);
-        background: rgba(225, 29, 72, 0.22);
-        color: var(--pink-soft);
-      }
-
-      .view-toggle-btn {
-        padding: 6px 12px;
-        border: 1px solid var(--line-strong);
-        border-radius: 8px;
-        background: rgba(225, 29, 72, 0.14);
-        color: var(--pink-soft);
-        font-size: 11px;
-        font-weight: 650;
-        cursor: pointer;
-      }
-
-      .view-toggle-btn:hover { background: rgba(225, 29, 72, 0.28); }
-
-      .hint {
-        width: 100%;
-        margin-top: 7px;
-        color: #8c7280;
-        font-size: 11px;
-      }
-
-      /* Fullscreen / Edge-to-Edge Browser Tab Viewport */
-      .browser-stage {
-        display: none;
-        margin-top: 12px;
-        border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        background: #0d060c;
+      .browser-content {
+        position: relative;
+        flex: 1;
+        min-height: 0;
         overflow: hidden;
-        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+        background: #fff;
       }
-
-      .browser-stage.visible { display: block; }
-
-      .browser-tab-strip {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        height: 40px;
-        padding: 0 12px;
-        border-bottom: 1px solid var(--line);
-        background: rgba(22, 10, 20, 0.94);
-        font-size: 12px;
-      }
-
-      .active-tab-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 4px 12px;
-        border-radius: 8px;
-        background: rgba(225, 29, 72, 0.24);
-        border: 1px solid rgba(255, 133, 162, 0.35);
-        color: var(--pink-soft);
-        font-weight: 600;
-        max-width: 65%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .tab-actions { display: flex; align-items: center; gap: 6px; }
-
-      .tab-action-btn {
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        background: rgba(255, 255, 255, 0.04);
-        color: #f3dce6;
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .tab-action-btn:hover { border-color: var(--pink); color: var(--pink-soft); }
 
       .results-frame {
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
-        height: calc(100svh - 245px);
-        min-height: 480px;
+        height: 100%;
         border: 0;
-        background: #0b050a;
+        background: #fff;
       }
 
-      /* Quick Tiles */
-      .tiles {
+      .results-frame[hidden] { display: none; }
+
+      .browser-empty {
+        position: absolute;
+        inset: 0;
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 22px;
+        align-content: center;
+        justify-items: center;
+        gap: 9px;
+        background:
+          radial-gradient(ellipse at 50% 45%, rgba(35, 91, 55, 0.18), transparent 56%),
+          #0b1710;
+        color: var(--muted);
+        text-align: center;
       }
 
-      .tile {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        min-height: 74px;
-        padding: 10px 6px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: rgba(26, 12, 23, 0.78);
-        color: #f5e3ec;
-        text-decoration: none;
-        font-size: 11px;
-        font-weight: 600;
-        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      .browser-empty[hidden] { display: none; }
+      .browser-empty-icon { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--line-strong); border-radius: 17px; color: var(--gold); }
+      .browser-empty-icon svg { width: 25px; height: 25px; }
+      .browser-empty strong { color: var(--ink); font-size: 16px; }
+      .browser-empty p { margin: 0; font-size: 12px; }
+
+      .dock-pill.app-running::after {
+        position: absolute;
+        bottom: 1px;
+        width: 12px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--gold);
+        content: "";
       }
 
-      .tile:hover {
-        transform: translateY(-2px);
-        border-color: var(--pink);
-        background: rgba(225, 29, 72, 0.24);
-        color: #fff;
+      .dock-pill { position: relative; }
+
+      .dock-pill.brand-start {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 50%;
       }
 
-      .tile-icon {
-        display: grid;
-        place-items: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-        background: rgba(255, 133, 162, 0.16);
-        color: var(--pink-soft);
-        font-size: 14px;
-        font-weight: 700;
+      @media (max-width: 560px) {
+        .browser-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; }
+        .browser-window.maximized { inset: 0 0 58px; }
+        .browser-titlebar { gap: 3px; padding-inline: 5px; }
+        .browser-tab-item { min-width: 84px; max-width: 160px; }
+        .browser-new-tab, .window-control { width: 25px; }
+        .browser-toolbar { padding-inline: 7px; }
+        .desktop-welcome { top: calc(50% - 18px); }
+        .welcome-date { font-size: 12px; }
       }
 
       /* Richer Multi-Section Bottom Dock */
@@ -628,8 +626,6 @@
 
       @media (max-width: 560px) {
         .dock-tray .hide-sm { display: none; }
-        .search-btn span:first-child { display: none; }
-        .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       /* Desktop launcher */
@@ -690,8 +686,6 @@
         font-weight: 500;
         text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
       }
-
-      .hero-card { display: none; }
 
       .bottom-dock {
         inset: auto 0 0;
@@ -802,6 +796,7 @@
         .bottom-dock { min-height: 58px; padding: 6px 8px; }
         .dock-group { gap: 2px; }
         .dock-pill { width: 34px; height: 38px; border-radius: 10px; }
+        .dock-pill.brand-start { width: 38px; height: 38px; }
         .dock-tray { gap: 7px; padding-inline: 8px; font-size: 10px; }
       }
 
@@ -842,60 +837,48 @@
       </aside>
 
       <main class="stage">
-        <section class="hero-card" aria-labelledby="hero-title" hidden>
-          <div class="pill">Valentino · Fullscreen Desktop Proxy</div>
-          <h1 id="hero-title">valen<span>tino.</span></h1>
-          <p class="subtitle">Search or enter a URL—results open in a full-width browser tab.</p>
-
-          <form class="search-box" id="search-form" role="search">
-            <span aria-hidden="true" style="color:var(--pink);font-size:18px;">⌕</span>
-            <input id="search-input" type="search" aria-label="Search Valentino" placeholder="Search anything or type a website URL..." autocomplete="off">
-            <button class="search-btn" type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
-          </form>
-          <p class="message" id="search-message" aria-live="polite"></p>
-
-          <div class="tabs-bar" role="tablist" aria-label="Search category">
-            <button class="tab active" type="button" role="tab" aria-selected="true" data-category="All">All</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Images">Images</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="Videos">Videos</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-category="News">News</button>
-            <button class="view-toggle-btn" id="expand-toggle" type="button">Expand Tab</button>
-            <div class="hint" id="provider-credit">Powered by Bing · proxied with Ultraviolet</div>
-          </div>
-
-          <div class="browser-stage" id="browser-stage">
-            <div class="browser-tab-strip">
-              <div class="active-tab-pill" id="active-tab-label">Valentino Tab</div>
-              <div class="tab-actions">
-                <button class="tab-action-btn" id="toggle-fullscreen-mode" type="button">Fullscreen View</button>
-                <button class="tab-action-btn" id="close-browser-tab" type="button">Close Tab</button>
-              </div>
-            </div>
-            <iframe class="results-frame" id="results-frame" title="Search results" referrerpolicy="no-referrer"></iframe>
-          </div>
-
-          <div class="tiles" aria-label="Quick apps">
-            <a class="tile" href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">♪</span><span>TikTok</span>
-            </a>
-            <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">▶</span><span>YouTube</span>
-            </a>
-            <a class="tile" href="https://github.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">⌘</span><span>GitHub</span>
-            </a>
-            <a class="tile" href="https://play.geforcenow.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">✦</span><span>GeForce NOW</span>
-            </a>
-            <a class="tile" href="https://tubitv.com/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">T</span><span>Tubi</span>
-            </a>
-            <a class="tile" href="https://pluto.tv/" target="_blank" rel="noreferrer">
-              <span class="tile-icon" aria-hidden="true">P</span><span>Pluto TV</span>
-            </a>
-          </div>
+        <section class="desktop-welcome" aria-label="Valentino desktop clock">
+          <p class="welcome-site-name">Valentino</p>
+          <time class="welcome-time" id="desktop-time">--:--</time>
+          <p class="welcome-date" id="desktop-date">Today</p>
         </section>
 
+        <section class="browser-window" id="browser-window" aria-label="Browser window" hidden>
+          <header class="browser-window-header">
+            <div class="browser-titlebar">
+              <div class="browser-tabs" id="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
+              <button class="browser-new-tab" id="new-browser-tab" type="button" aria-label="New tab" title="New tab">+</button>
+              <div class="browser-window-controls">
+                <button class="window-control" id="minimize-browser" type="button" aria-label="Minimize browser" title="Minimize">—</button>
+                <button class="window-control" id="maximize-browser" type="button" aria-label="Maximize browser" aria-pressed="false" title="Maximize">□</button>
+                <button class="window-control close" id="close-browser" type="button" aria-label="Close browser" title="Close">×</button>
+              </div>
+            </div>
+            <div class="browser-toolbar">
+              <form class="search-box" id="search-form" role="search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                  <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input id="search-input" type="search" aria-label="Search or enter a web address" placeholder="Search or enter a web address" autocomplete="off">
+                <button class="search-btn" type="submit">Go</button>
+              </form>
+            </div>
+            <div class="browser-status" id="search-message" role="status" aria-live="polite">New tab</div>
+          </header>
+          <div class="browser-content" id="browser-stage">
+            <div class="browser-empty" id="browser-empty">
+              <span class="browser-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
+                </svg>
+              </span>
+              <strong>Ready when you are</strong>
+              <p>Search or enter a web address above.</p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -915,7 +898,7 @@
       </div>
       <p class="start-menu-section">Pinned apps</p>
       <div class="start-grid">
-        <button class="start-app" type="button" data-open="home" aria-label="Open Browser">
+        <button class="start-app" id="launch-browser" type="button" data-open="home" aria-label="Open Browser">
           <span class="start-app-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="16" rx="3"></rect>
@@ -966,90 +949,50 @@
     </footer>
 
     <script>
-      const desktopEl = document.querySelector("#desktop");
+      const desktopTime = document.querySelector("#desktop-time");
+      const desktopDate = document.querySelector("#desktop-date");
+      const browserWindow = document.querySelector("#browser-window");
+      const browserTabsEl = document.querySelector("#browser-tabs");
+      const browserStage = document.querySelector("#browser-stage");
+      const browserEmpty = document.querySelector("#browser-empty");
       const searchForm = document.querySelector("#search-form");
       const searchInput = document.querySelector("#search-input");
       const searchMessage = document.querySelector("#search-message");
-      const browserStage = document.querySelector("#browser-stage");
-      const activeTabLabel = document.querySelector("#active-tab-label");
-      const resultsFrame = document.querySelector("#results-frame");
-      const expandToggle = document.querySelector("#expand-toggle");
-      const toggleFullscreenMode = document.querySelector("#toggle-fullscreen-mode");
-      const closeBrowserTab = document.querySelector("#close-browser-tab");
-      const providerCredit = document.querySelector("#provider-credit");
+      const newBrowserTabButton = document.querySelector("#new-browser-tab");
+      const minimizeBrowserButton = document.querySelector("#minimize-browser");
+      const maximizeBrowserButton = document.querySelector("#maximize-browser");
+      const closeBrowserButton = document.querySelector("#close-browser");
       const startBtn = document.querySelector("#start-btn");
       const startMenu = document.querySelector("#start-menu");
+      const launchBrowserButton = document.querySelector("#launch-browser");
       const currentDate = document.querySelector("#current-date");
       const currentTime = document.querySelector("#current-time");
       const networkLabel = document.querySelector("#network-label");
       const netDot = document.querySelector("#net-dot");
       const batteryLabel = document.querySelector("#battery-label");
-
-      const searchTargets = {
-        Bing: {
-          All: "https://www.bing.com/search?q=%s",
-          Images: "https://www.bing.com/images/search?q=%s",
-          Videos: "https://www.bing.com/videos/search?q=%s",
-          News: "https://www.bing.com/news/search?q=%s"
-        },
-        DuckDuckGo: {
-          All: "https://duckduckgo.com/?q=%s",
-          Images: "https://duckduckgo.com/?q=%s&iax=images&ia=images",
-          Videos: "https://duckduckgo.com/?q=%s&iax=videos&ia=videos",
-          News: "https://duckduckgo.com/?q=%s&ia=news&iar=news"
-        },
-        Google: {
-          All: "https://www.google.com/search?q=%s",
-          Images: "https://www.google.com/search?tbm=isch&q=%s",
-          Videos: "https://www.google.com/search?tbm=vid&q=%s",
-          News: "https://www.google.com/search?tbm=nws&q=%s"
-        },
-        Brave: {
-          All: "https://search.brave.com/search?q=%s",
-          Images: "https://search.brave.com/images?q=%s",
-          Videos: "https://search.brave.com/videos?q=%s",
-          News: "https://search.brave.com/news?q=%s"
-        }
-      };
+      const browserTaskbarButtons = document.querySelectorAll('.dock-pill[data-open="home"]');
 
       const selectedProvider = "Bing";
-      let selectedCategory = "All";
+      const searchTarget = "https://www.bing.com/search?q=%s";
+      const browserTabs = [];
+      let activeBrowserTabId = null;
+      let nextBrowserTabId = 1;
+      let browserIsOpen = false;
       let transportReady = false;
       let serviceWorkerReady = false;
       let uvPromise;
       let connection;
 
-      const setExpandedTab = (expanded) => {
-        desktopEl.classList.toggle("browser-expanded", expanded);
-        expandToggle.textContent = expanded ? "Desktop View" : "Expand Tab";
+      const getActiveBrowserTab = () => browserTabs.find((tab) => tab.id === activeBrowserTabId);
+
+      const setLauncherOpen = (open) => {
+        startMenu.hidden = !open;
+        startBtn.setAttribute("aria-expanded", String(open));
+        if (open) launchBrowserButton.focus();
       };
 
-      expandToggle.addEventListener("click", () => {
-        setExpandedTab(!desktopEl.classList.contains("browser-expanded"));
-      });
-
-      toggleFullscreenMode.addEventListener("click", async () => {
-        try {
-          if (!document.fullscreenElement) {
-            await browserStage.requestFullscreen();
-          } else {
-            await document.exitFullscreen();
-          }
-        } catch {
-          setExpandedTab(true);
-        }
-      });
-
-      closeBrowserTab.addEventListener("click", () => {
-        browserStage.classList.remove("visible");
-        resultsFrame.removeAttribute("src");
-        setExpandedTab(false);
-        searchMessage.textContent = "";
-      });
-
-      const updateProviderLabel = () => {
-        providerCredit.textContent = `Powered by ${selectedProvider} · proxied with Ultraviolet`;
-        resultsFrame.title = `${selectedProvider} ${selectedCategory.toLowerCase()} search results`;
+      const updateBrowserTaskbarState = () => {
+        browserTaskbarButtons.forEach((button) => button.classList.toggle("app-running", browserIsOpen));
       };
 
       const loadScript = (src) => new Promise((resolve, reject) => {
@@ -1071,28 +1014,194 @@
         connection = new window.BareMux.BareMuxConnection("/baremux/worker.js");
       };
 
+      const renderBrowserTabs = () => {
+        browserTabsEl.replaceChildren();
+        browserTabs.forEach((tab) => {
+          const item = document.createElement("div");
+          item.className = "browser-tab-item";
+          item.classList.toggle("active", tab.id === activeBrowserTabId);
+          item.setAttribute("role", "presentation");
+
+          const selectButton = document.createElement("button");
+          selectButton.className = "browser-tab-select";
+          selectButton.type = "button";
+          selectButton.setAttribute("role", "tab");
+          selectButton.setAttribute("aria-selected", String(tab.id === activeBrowserTabId));
+          selectButton.setAttribute("aria-controls", "browser-stage");
+          selectButton.title = tab.title;
+          selectButton.addEventListener("click", () => activateBrowserTab(tab.id));
+
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "1.8");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          const frameIcon = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          frameIcon.setAttribute("x", "3");
+          frameIcon.setAttribute("y", "4");
+          frameIcon.setAttribute("width", "18");
+          frameIcon.setAttribute("height", "16");
+          frameIcon.setAttribute("rx", "3");
+          const frameLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          frameLine.setAttribute("d", "M3 9h18");
+          icon.append(frameIcon, frameLine);
+
+          const label = document.createElement("span");
+          label.className = "browser-tab-label";
+          label.textContent = tab.title;
+          selectButton.append(icon, label);
+
+          const closeButton = document.createElement("button");
+          closeButton.className = "browser-tab-close";
+          closeButton.type = "button";
+          closeButton.textContent = "×";
+          closeButton.setAttribute("aria-label", `Close ${tab.title} tab`);
+          closeButton.addEventListener("click", () => closeBrowserTab(tab.id));
+
+          item.append(selectButton, closeButton);
+          browserTabsEl.append(item);
+        });
+      };
+
+      const showActiveBrowserTab = () => {
+        const activeTab = getActiveBrowserTab();
+        browserTabs.forEach((tab) => {
+          if (tab.frame) tab.frame.hidden = tab.id !== activeBrowserTabId;
+        });
+        if (!activeTab) {
+          searchInput.value = "";
+          browserEmpty.hidden = false;
+          searchMessage.textContent = "New tab";
+          return;
+        }
+
+        searchInput.value = activeTab.address;
+        browserEmpty.hidden = Boolean(activeTab.frame);
+        searchMessage.textContent = activeTab.frame
+          ? `Viewing ${activeTab.title}`
+          : activeTab.status || (activeTab.target ? `Loading ${activeTab.title}…` : "New tab");
+      };
+
+      const activateBrowserTab = (tabId) => {
+        activeBrowserTabId = tabId;
+        renderBrowserTabs();
+        showActiveBrowserTab();
+      };
+
+      const createBrowserTab = () => {
+        const tab = {
+          id: nextBrowserTabId++,
+          title: "New tab",
+          address: "",
+          target: "",
+          status: "New tab",
+          error: "",
+          requestId: 0,
+          frame: null
+        };
+        browserTabs.push(tab);
+        activateBrowserTab(tab.id);
+        searchInput.focus();
+      };
+
+      const closeBrowserTab = (tabId) => {
+        const index = browserTabs.findIndex((tab) => tab.id === tabId);
+        if (index < 0) return;
+        const [closedTab] = browserTabs.splice(index, 1);
+        closedTab.frame?.remove();
+        if (browserTabs.length === 0) {
+          createBrowserTab();
+          return;
+        }
+        if (activeBrowserTabId === tabId) {
+          activeBrowserTabId = browserTabs[Math.min(index, browserTabs.length - 1)].id;
+        }
+        renderBrowserTabs();
+        showActiveBrowserTab();
+      };
+
+      const openBrowser = () => {
+        setLauncherOpen(false);
+        browserWindow.hidden = false;
+        browserIsOpen = true;
+        updateBrowserTaskbarState();
+        if (browserTabs.length === 0) createBrowserTab();
+        else {
+          showActiveBrowserTab();
+          searchInput.focus();
+        }
+      };
+
+      const minimizeBrowser = () => {
+        browserWindow.hidden = true;
+      };
+
+      const closeBrowser = () => {
+        browserWindow.hidden = true;
+        browserWindow.classList.remove("maximized");
+        maximizeBrowserButton.setAttribute("aria-pressed", "false");
+        maximizeBrowserButton.setAttribute("aria-label", "Maximize browser");
+        maximizeBrowserButton.title = "Maximize";
+        browserTabs.forEach((tab) => tab.frame?.remove());
+        browserTabs.length = 0;
+        activeBrowserTabId = null;
+        renderBrowserTabs();
+        browserIsOpen = false;
+        document.querySelector('.desk-icon[data-open="home"]').classList.remove("active");
+        updateBrowserTaskbarState();
+      };
+
+      const openTarget = (target) => {
+        setLauncherOpen(false);
+        document.querySelectorAll(".desk-icon").forEach((icon) => {
+          icon.classList.toggle("active", icon.dataset.open === target);
+        });
+        if (target === "home") openBrowser();
+      };
+
       const runSearch = async (raw) => {
         const query = raw.trim();
         if (!query) {
-          searchMessage.textContent = "Type something to search.";
+          searchMessage.textContent = "Enter a search or web address.";
           searchInput.focus();
           return;
         }
+        let tab = getActiveBrowserTab();
+        if (!tab) {
+          createBrowserTab();
+          tab = getActiveBrowserTab();
+        }
+        if (!tab) return;
+
         const isUrl = /^https?:\/\//i.test(query) || (/^[\w-]+(\.[\w-]+)+/.test(query) && !query.includes(" "));
         const target = isUrl
           ? (/^https?:\/\//i.test(query) ? query : `https://${query}`)
-          : searchTargets[selectedProvider][selectedCategory].replace("%s", encodeURIComponent(query));
+          : searchTarget.replace("%s", encodeURIComponent(query));
 
-        activeTabLabel.textContent = `${query} · ${selectedProvider}`;
-        browserStage.classList.add("visible");
-        setExpandedTab(true);
+        tab.address = query;
+        tab.target = target;
+        tab.title = isUrl
+          ? query.replace(/^https?:\/\//i, "").split(/[/?#]/, 1)[0].replace(/^www\./i, "")
+          : query;
+        tab.title = tab.title.slice(0, 30);
+        tab.status = `Connecting to ${selectedProvider}…`;
+        tab.error = "";
+        tab.requestId += 1;
+        const requestId = tab.requestId;
+        tab.frame?.remove();
+        tab.frame = null;
+        renderBrowserTabs();
+        showActiveBrowserTab();
+        searchMessage.textContent = tab.status;
 
         if (location.protocol === "file:") {
           window.open(target, "_blank", "noopener,noreferrer");
-          searchMessage.textContent = `Opened ${isUrl ? target : selectedProvider} directly. Run your local server for Ultraviolet.`;
+          tab.status = `Opened ${isUrl ? target : selectedProvider} in a new tab.`;
+          if (tab.id === activeBrowserTabId) searchMessage.textContent = tab.status;
           return;
         }
-        searchMessage.textContent = `Connecting to ${selectedProvider} through Ultraviolet…`;
         try {
           if (!uvPromise) {
             uvPromise = initializeUltraviolet().catch((err) => { uvPromise = undefined; throw err; });
@@ -1107,11 +1216,26 @@
             await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
             transportReady = true;
           }
+          if (!browserTabs.includes(tab) || tab.requestId !== requestId) return;
           const uvConfig = window["__uv$config"];
-          resultsFrame.src = uvConfig.prefix + uvConfig.encodeUrl(target);
-          searchMessage.textContent = `Showing ${selectedCategory.toLowerCase()} results for “${query}”.`;
+          const frame = document.createElement("iframe");
+          frame.className = "results-frame";
+          frame.title = `Browser tab: ${tab.title}`;
+          frame.referrerPolicy = "no-referrer";
+          frame.hidden = tab.id !== activeBrowserTabId;
+          frame.src = uvConfig.prefix + uvConfig.encodeUrl(target);
+          tab.frame = frame;
+          tab.status = `Viewing ${tab.title}`;
+          browserStage.append(frame);
+          if (tab.id === activeBrowserTabId) showActiveBrowserTab();
         } catch (err) {
-          searchMessage.textContent = `Ultraviolet couldn't start (${err.message}).`;
+          if (!browserTabs.includes(tab) || tab.requestId !== requestId) return;
+          tab.error = `Valentino couldn't open that page (${err.message}).`;
+          tab.status = tab.error;
+          if (tab.id === activeBrowserTabId) {
+            browserEmpty.hidden = false;
+            searchMessage.textContent = tab.error;
+          }
         }
       };
 
@@ -1120,53 +1244,38 @@
         runSearch(searchInput.value);
       });
 
-      document.querySelectorAll(".tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach((t) => {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("active");
-          tab.setAttribute("aria-selected", "true");
-          selectedCategory = tab.dataset.category;
-          updateProviderLabel();
-        });
-      });
-
-      const openTarget = (target) => {
-        startMenu.hidden = true;
-        startBtn.setAttribute("aria-expanded", "false");
-        document.querySelectorAll(".desk-icon").forEach((icon) => {
-          icon.classList.toggle("active", icon.dataset.open === target);
-        });
-      };
-
       document.querySelectorAll("[data-open]").forEach((el) => {
         el.addEventListener("click", () => openTarget(el.dataset.open));
       });
 
+      newBrowserTabButton.addEventListener("click", createBrowserTab);
+      minimizeBrowserButton.addEventListener("click", minimizeBrowser);
+      closeBrowserButton.addEventListener("click", closeBrowser);
+      maximizeBrowserButton.addEventListener("click", () => {
+        const maximized = browserWindow.classList.toggle("maximized");
+        maximizeBrowserButton.setAttribute("aria-pressed", String(maximized));
+        maximizeBrowserButton.setAttribute("aria-label", maximized ? "Restore browser" : "Maximize browser");
+        maximizeBrowserButton.title = maximized ? "Restore" : "Maximize";
+      });
       startBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const next = startMenu.hidden;
-        startMenu.hidden = !next;
-        startBtn.setAttribute("aria-expanded", String(next));
+        setLauncherOpen(startMenu.hidden);
       });
 
       document.addEventListener("click", (e) => {
-        if (!startMenu.hidden && !startMenu.contains(e.target) && e.target !== startBtn) {
-          startMenu.hidden = true;
-          startBtn.setAttribute("aria-expanded", "false");
-        }
+        if (!startMenu.hidden && !startMenu.contains(e.target) && !startBtn.contains(e.target)) setLauncherOpen(false);
       });
-
-      updateProviderLabel();
 
       const updateClock = () => {
         const now = new Date();
         currentDate.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(now);
         currentTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
+        desktopDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(now);
+        desktopTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
         currentDate.dateTime = now.toISOString();
         currentTime.dateTime = now.toISOString();
+        desktopDate.dateTime = now.toISOString();
+        desktopTime.dateTime = now.toISOString();
       };
 
       const updateNet = () => {
@@ -1182,9 +1291,12 @@
       window.addEventListener("offline", updateNet);
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !startMenu.hidden) {
-          startMenu.hidden = true;
-          startBtn.setAttribute("aria-expanded", "false");
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          setLauncherOpen(startMenu.hidden);
+        } else if (e.key === "Escape" && !startMenu.hidden) {
+          setLauncherOpen(false);
+          startBtn.focus();
         }
       });
 
