@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b050a">
+    <meta name="theme-color" content="#13060d">
     <title>Valentino — Desktop</title>
     <style>
       :root {
@@ -15,9 +15,9 @@
         --rose: #ff3b6b;
         --pink: #ff85a2;
         --pink-soft: #ffc4d3;
-        --bg: #0a0509;
-        --panel: rgba(20, 10, 18, 0.84);
-        --panel-solid: #150a13;
+        --bg: #10060d;
+        --panel: rgba(25, 9, 18, 0.88);
+        --panel-solid: #190a13;
         --line: rgba(255, 133, 162, 0.18);
         --line-strong: rgba(255, 133, 162, 0.36);
         --sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -30,9 +30,9 @@
         margin: 0;
         min-height: 100svh;
         background:
-          radial-gradient(ellipse 75% 55% at 65% 22%, color-mix(in srgb, var(--crimson) 26%, transparent), transparent 68%),
-          radial-gradient(ellipse 55% 50% at 20% 75%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 65%),
-          radial-gradient(ellipse 50% 45% at 88% 82%, rgba(136, 19, 55, 0.34), transparent 65%),
+          radial-gradient(ellipse 90% 30% at 50% 48%, color-mix(in srgb, var(--crimson) 24%, transparent), transparent 72%),
+          radial-gradient(ellipse 75% 48% at 18% 82%, color-mix(in srgb, var(--pink) 14%, transparent), transparent 68%),
+          radial-gradient(ellipse 70% 48% at 88% 75%, rgba(136, 19, 55, 0.34), transparent 68%),
           var(--bg);
         color: var(--ink);
         font-family: var(--sans);
@@ -699,6 +699,152 @@
         .search-btn span:first-child { display: none; }
         .tiles, .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
+
+      /* Desktop launcher */
+      .desktop {
+        display: block;
+        min-height: 100svh;
+        padding: 22px 24px 92px;
+      }
+
+      .icon-rail {
+        position: absolute;
+        top: 22px;
+        left: 24px;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, 92px);
+        gap: 14px 18px;
+        width: max-content;
+      }
+
+      .stage {
+        position: relative;
+        z-index: 1;
+      }
+
+      .desk-icon {
+        width: 92px;
+        min-height: 112px;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 8px 5px;
+        border-radius: 12px;
+      }
+
+      .desk-icon:hover,
+      .desk-icon.active {
+        background: rgba(255, 133, 162, 0.11);
+        border-color: rgba(255, 196, 211, 0.2);
+      }
+
+      .desk-badge {
+        width: 68px;
+        height: 68px;
+        border: 1px solid rgba(255, 220, 230, 0.25);
+        border-radius: 19px;
+        background: linear-gradient(145deg, rgba(255, 133, 162, 0.9), rgba(225, 29, 72, 0.8));
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 22px color-mix(in srgb, var(--rose) 25%, transparent);
+        color: #fff7fa;
+        font-size: 30px;
+      }
+
+      .desk-icon:nth-child(2) .desk-badge,
+      .desk-icon:nth-child(4) .desk-badge {
+        background: linear-gradient(145deg, rgba(136, 19, 55, 0.92), rgba(225, 29, 72, 0.76));
+      }
+
+      .desk-label {
+        padding: 3px 8px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+      }
+
+      .hero-card { display: none; }
+
+      .bottom-dock {
+        inset: auto 0 0;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        min-height: 66px;
+        padding: 9px 22px 10px;
+        border: 0;
+        border-top: 1px solid rgba(255, 196, 211, 0.28);
+        border-radius: 0;
+        background: linear-gradient(180deg, rgba(37, 13, 27, 0.82), rgba(15, 6, 12, 0.97));
+        box-shadow: 0 -12px 42px rgba(8, 2, 6, 0.26);
+      }
+
+      .bottom-dock::before {
+        position: absolute;
+        inset: -4px 0 auto;
+        height: 7px;
+        background: radial-gradient(circle, var(--pink) 0 3px, transparent 4px) 0 0 / 48px 7px repeat-x;
+        content: "";
+        opacity: 0.72;
+        pointer-events: none;
+      }
+
+      .dock-group {
+        gap: 8px;
+      }
+
+      .dock-group:first-child { justify-self: end; }
+      .dock-group.secondary-pills { justify-self: start; }
+
+      .dock-pill {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        font-size: 0;
+      }
+
+      .dock-pill::before {
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .dock-pill.brand-start::before { content: "♥"; }
+      .dock-pill[data-open="home"]::before { content: "⌕"; }
+      .dock-pill[data-open="settings"]::before { content: "⚙"; }
+      .dock-pill[data-open="discover"]::before { content: "✧"; }
+      .dock-pill[data-open="saved"]::before { content: "♡"; }
+
+      .dock-tray {
+        justify-self: end;
+        min-height: 42px;
+        border-color: rgba(255, 196, 211, 0.18);
+        background: rgba(10, 5, 9, 0.48);
+      }
+
+      @media (max-width: 820px) {
+        .desktop { padding: 18px 14px 88px; }
+        .icon-rail {
+          grid-template-columns: repeat(4, minmax(66px, 1fr));
+          gap: 6px;
+          width: min(100%, 440px);
+        }
+        .desk-icon { width: auto; min-height: 96px; }
+        .desk-badge { width: 58px; height: 58px; border-radius: 16px; }
+        .bottom-dock { grid-template-columns: auto 1fr; padding-inline: 10px; }
+        .dock-group { gap: 4px; }
+        .dock-group.secondary-pills { display: flex; }
+        .dock-pill { width: 38px; height: 40px; }
+      }
+
+      @media (max-width: 560px) {
+        .bottom-dock { min-height: 58px; padding: 6px 8px; }
+        .dock-group { gap: 2px; }
+        .dock-pill { width: 34px; height: 38px; border-radius: 10px; }
+        .dock-tray { gap: 7px; padding-inline: 8px; font-size: 10px; }
+      }
     </style>
   </head>
   <body>
@@ -721,9 +867,9 @@
 
     <div class="desktop" id="desktop">
       <aside class="icon-rail" aria-label="Desktop icons">
-        <button class="desk-icon active" type="button" data-open="home">
+        <button class="desk-icon active" type="button" data-open="home" aria-label="Open Browser">
           <span class="desk-badge" aria-hidden="true">⌕</span>
-          <span class="desk-label">Valentino</span>
+          <span class="desk-label">Browser</span>
         </button>
         <button class="desk-icon" type="button" data-open="discover">
           <span class="desk-badge" aria-hidden="true">✧</span>
@@ -740,7 +886,7 @@
       </aside>
 
       <main class="stage">
-        <section class="hero-card" aria-labelledby="hero-title">
+        <section class="hero-card" aria-labelledby="hero-title" hidden>
           <div class="pill">Valentino · Fullscreen Desktop Proxy</div>
           <h1 id="hero-title">valen<span>tino.</span></h1>
           <p class="subtitle">Search or enter a URL—results open in a full-width browser tab.</p>
@@ -818,16 +964,16 @@
     <!-- Upgraded Bottom Taskbar & System Dock -->
     <footer class="bottom-dock" aria-label="Valentino bottom dock">
       <div class="dock-group">
-        <button class="dock-pill brand-start" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
+        <button class="dock-pill brand-start" id="start-btn" type="button" aria-label="Open Valentino menu" aria-expanded="false" aria-controls="start-menu">
           <span>♥</span><span>Valentino</span>
         </button>
-        <button class="dock-pill" type="button" data-open="home">⌕ Search</button>
-        <button class="dock-pill" type="button" data-open="settings">🎛 Settings</button>
+        <button class="dock-pill" type="button" data-open="home" aria-label="Open Browser">⌕ Search</button>
+        <button class="dock-pill" type="button" data-open="settings" aria-label="Open Settings">⚙ Settings</button>
       </div>
 
       <div class="dock-group secondary-pills">
-        <button class="dock-pill" type="button" data-open="discover">✧ Discover</button>
-        <button class="dock-pill" type="button" data-open="saved">♡ Saved</button>
+        <button class="dock-pill" type="button" data-open="discover" aria-label="Open Discover">✧ Discover</button>
+        <button class="dock-pill" type="button" data-open="saved" aria-label="Open Saved">♡ Saved</button>
       </div>
 
       <div class="dock-tray">
@@ -1151,7 +1297,6 @@
         });
         if (target === "home") {
           appDrawer.hidden = true;
-          searchInput.focus();
         } else if (target === "discover" || target === "saved") {
           openDrawer(target);
         } else if (target === "settings") {
