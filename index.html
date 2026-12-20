@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07100b">
+    <meta name="theme-color" content="#05071d">
     <title>Valentino — Desktop</title>
+    <link id="site-icon" rel="icon">
     <style>
       :root {
         color-scheme: dark;
-        --ink: #fff8ec;
-        --muted: #b8c5b7;
+        --ink: #f3f5ff;
+        --muted: #aeb8d3;
         --crimson: #a52736;
         --crimson-deep: #561824;
         --rose: #d34b50;
         --pink: #3b8c5a;
         --pink-soft: #e4d8a5;
         --gold: #e3bd61;
-        --bg: #07100b;
+        --bg: #07091f;
         --panel: rgba(12, 25, 17, 0.9);
         --panel-solid: #0c1911;
         --line: rgba(113, 174, 123, 0.2);
@@ -31,9 +32,9 @@
         margin: 0;
         min-height: 100svh;
         background:
-          radial-gradient(ellipse 90% 30% at 50% 48%, color-mix(in srgb, var(--crimson) 22%, transparent), transparent 72%),
-          radial-gradient(ellipse 75% 48% at 18% 82%, color-mix(in srgb, var(--pink) 20%, transparent), transparent 68%),
-          radial-gradient(ellipse 70% 48% at 88% 75%, rgba(46, 99, 62, 0.27), transparent 68%),
+          radial-gradient(ellipse 70% 42% at 52% 48%, rgba(31, 45, 119, 0.42), transparent 72%),
+          radial-gradient(ellipse 90% 28% at 12% 76%, rgba(24, 32, 94, 0.45), transparent 70%),
+          radial-gradient(ellipse 75% 38% at 88% 82%, rgba(38, 47, 122, 0.34), transparent 70%),
           var(--bg);
         color: var(--ink);
         font-family: var(--sans);
@@ -58,18 +59,21 @@
         inset: 0;
         background-image:
           radial-gradient(1.5px 1.5px at 9% 14%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 21% 31%, var(--gold) 70%, transparent 100%),
+          radial-gradient(2px 2px at 21% 31%, #9fb1ff 70%, transparent 100%),
           radial-gradient(1px 1px at 34% 11%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 48% 26%, var(--pink) 70%, transparent 100%),
+          radial-gradient(2px 2px at 48% 26%, #6e7dcc 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 62% 15%, #fff 70%, transparent 100%),
-          radial-gradient(2.5px 2.5px at 77% 29%, var(--gold) 70%, transparent 100%),
+          radial-gradient(2.5px 2.5px at 77% 29%, #9fb1ff 70%, transparent 100%),
           radial-gradient(1.5px 1.5px at 91% 19%, #fff 70%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 15% 64%, var(--pink) 70%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 15% 64%, #6e7dcc 70%, transparent 100%),
           radial-gradient(2px 2px at 39% 72%, #fff 70%, transparent 100%),
-          radial-gradient(2px 2px at 68% 66%, var(--gold) 70%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 85% 58%, var(--rose) 70%, transparent 100%);
-        opacity: 0.85;
+          radial-gradient(2px 2px at 68% 66%, #9fb1ff 70%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 85% 58%, #fff 70%, transparent 100%);
+        opacity: 0.5;
       }
+
+      .meteor { display: none; }
+      .snowflake { display: none; }
 
       .meteor {
         position: absolute;
@@ -183,38 +187,61 @@
 
       .desktop-welcome {
         position: fixed;
-        top: calc(50% - 24px);
+        top: 50%;
         left: 50%;
         z-index: 1;
-        width: min(90vw, 520px);
+        width: min(82vw, 1040px);
         transform: translate(-50%, -50%);
         text-align: center;
         pointer-events: none;
       }
 
-      .welcome-site-name {
-        margin: 0 0 12px;
-        color: var(--gold);
-        font-family: var(--serif);
-        font-size: clamp(30px, 4vw, 46px);
-        letter-spacing: 1px;
-        text-shadow: 0 0 28px rgba(227, 189, 97, 0.22);
+      .welcome-site-name { display: none; }
+
+      .welcome-time { display: none; }
+
+      .welcome-date { display: none; }
+
+      .galaxy-brand {
+        position: fixed;
+        top: 9px;
+        left: 7px;
+        z-index: 2;
+        color: rgba(238, 241, 255, 0.92);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
       }
 
-      .welcome-time {
-        display: block;
-        color: var(--ink);
-        font-size: clamp(38px, 6vw, 64px);
+      .galaxy-status {
+        position: fixed;
+        top: 11px;
+        right: 14px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(238, 241, 255, 0.92);
+        font-size: 12px;
         font-variant-numeric: tabular-nums;
-        font-weight: 300;
-        letter-spacing: -2px;
-        line-height: 1;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
       }
 
-      .welcome-date {
-        margin: 12px 0 0;
-        color: var(--muted);
-        font-size: 14px;
+      .galaxy-status svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .dragon-mark {
+        width: min(80vw, 900px);
+        height: min(62vh, 620px);
+        filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.48));
+      }
+
+      .dragon-mark path,
+      .dragon-mark polygon {
+        fill: #9d9d9d;
       }
 
       .browser-window {
@@ -231,10 +258,10 @@
         min-width: 0;
         overflow: hidden;
         transform: translateX(-50%);
-        border: 1px solid rgba(227, 189, 97, 0.35);
+        border: 1px solid rgba(139, 153, 206, 0.38);
         border-radius: 17px;
-        background: #0b1710;
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(47, 105, 66, 0.16);
+        background: #090b29;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(63, 82, 170, 0.22);
       }
 
       .browser-window[hidden] { display: none; }
@@ -263,10 +290,10 @@
         min-width: 0;
         overflow: hidden;
         transform: translateX(-50%);
-        border: 1px solid rgba(227, 189, 97, 0.35);
+        border: 1px solid rgba(139, 153, 206, 0.38);
         border-radius: 17px;
-        background: #0b1710;
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(47, 105, 66, 0.16);
+        background: #090b29;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 34px rgba(63, 82, 170, 0.22);
       }
 
       .games-window[hidden] { display: none; }
@@ -281,6 +308,127 @@
         transform: none;
       }
 
+      .settings-window {
+        position: fixed;
+        inset: 50% auto auto 50%;
+        z-index: 16;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: min(900px, calc(100vw - 32px));
+        height: min(650px, calc(100dvh - 100px));
+        min-height: 360px;
+        overflow: hidden;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(139, 153, 206, 0.38);
+        border-radius: 17px;
+        background: #090b29;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.68), 0 0 38px rgba(63, 82, 170, 0.2);
+      }
+
+      body.settings-open::after {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        background: rgba(2, 4, 17, 0.56);
+        content: "";
+      }
+
+      .settings-window[hidden] { display: none; }
+      .settings-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 0 12px 0 18px;
+        border-bottom: 1px solid rgba(139, 153, 206, 0.2);
+        background: linear-gradient(180deg, #171c4d, #0d1235);
+      }
+      .settings-heading { margin: 0; font-size: 13px; font-weight: 650; }
+      .settings-body { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 0; }
+      .settings-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 10px;
+        border-right: 1px solid rgba(139, 153, 206, 0.18);
+        background: rgba(5, 8, 29, 0.48);
+      }
+      .settings-nav button {
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        text-align: left;
+        font-size: 12px;
+      }
+      .settings-nav button:hover,
+      .settings-nav button[aria-current="page"] {
+        border-color: rgba(139, 153, 206, 0.2);
+        background: rgba(63, 82, 170, 0.2);
+        color: var(--ink);
+      }
+      .settings-content { min-width: 0; overflow: auto; padding: 24px clamp(16px, 4vw, 36px); }
+      .settings-page[hidden] { display: none; }
+      .settings-page h2 { margin: 0 0 5px; font-size: 20px; letter-spacing: -0.3px; }
+      .settings-description { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+      .settings-card {
+        margin: 0 0 12px;
+        padding: 15px 16px;
+        border: 1px solid rgba(139, 153, 206, 0.18);
+        border-radius: 12px;
+        background: rgba(17, 23, 62, 0.62);
+      }
+      .settings-card h3 { margin: 0 0 5px; font-size: 13px; }
+      .settings-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+      .settings-control-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .settings-control-row + .settings-control-row { margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(139, 153, 206, 0.15); }
+      .settings-control-row label,
+      .settings-control-label { color: var(--ink); font-size: 12px; font-weight: 600; }
+      .settings-control-row select,
+      .settings-control-row input[type="file"] {
+        max-width: min(260px, 48%);
+        padding: 8px 10px;
+        border: 1px solid rgba(139, 153, 206, 0.28);
+        border-radius: 8px;
+        background: #080b27;
+        color: var(--ink);
+        font-size: 11px;
+      }
+      .settings-control-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #7185e5; }
+      .settings-button,
+      .settings-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        padding: 0 12px;
+        border: 1px solid rgba(139, 153, 206, 0.3);
+        border-radius: 8px;
+        background: rgba(63, 82, 170, 0.2);
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .settings-button:hover,
+      .settings-link:hover { background: rgba(77, 99, 194, 0.34); }
+      .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .settings-notice { min-height: 16px; margin: 0 0 12px; color: #b8c5ef; font-size: 11px; }
+      .settings-file-list { display: grid; gap: 8px; margin-top: 12px; }
+      .settings-file-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid rgba(139, 153, 206, 0.16); border-radius: 9px; background: rgba(5, 8, 29, 0.42); }
+      .settings-file-name { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 11px; }
+      .settings-file-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .settings-file-actions { display: flex; flex: none; gap: 6px; }
+      .settings-file-actions button { min-height: 28px; padding-inline: 8px; font-size: 10px; }
+      .settings-file-preview { max-height: 240px; margin-top: 12px; overflow: auto; border: 1px solid rgba(139, 153, 206, 0.18); border-radius: 9px; background: rgba(5, 8, 29, 0.55); }
+      .settings-file-preview pre { margin: 0; padding: 12px; color: var(--ink); font: 11px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .settings-file-preview img { display: block; max-width: 100%; max-height: 240px; margin: auto; object-fit: contain; }
+      .settings-empty { padding: 12px; color: var(--muted); font-size: 11px; }
+
       .games-titlebar {
         display: flex;
         flex: none;
@@ -289,7 +437,7 @@
         min-height: 44px;
         padding: 0 9px 0 15px;
         border-bottom: 1px solid var(--line);
-        background: linear-gradient(180deg, #14291b, #0d1d13);
+        background: linear-gradient(180deg, #171c4d, #0d1235);
       }
 
       .games-title {
@@ -301,9 +449,9 @@
         font-weight: 650;
       }
 
-      .games-title svg { width: 17px; height: 17px; color: var(--gold); }
+      .games-title svg { width: 17px; height: 17px; color: #aebeff; }
       .games-window-controls { display: flex; align-items: center; gap: 2px; }
-      .games-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #0b1710; }
+      .games-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #07091f; }
 
       .browser-titlebar {
         display: flex;
@@ -314,7 +462,7 @@
         min-width: 0;
         padding: 7px 8px 0 10px;
         border-bottom: 1px solid var(--line);
-        background: linear-gradient(180deg, #14291b, #0d1d13);
+        background: linear-gradient(180deg, #171c4d, #0d1235);
       }
 
       .browser-tabs {
@@ -341,7 +489,7 @@
 
       .browser-tab-item.active {
         border-color: var(--line);
-        background: #0b1710;
+        background: #090b29;
         color: var(--ink);
       }
 
@@ -412,7 +560,7 @@
         width: 100%;
         padding: 8px 12px;
         border-bottom: 1px solid var(--line);
-        background: #102217;
+        background: #10153a;
       }
 
       .search-box {
@@ -424,9 +572,9 @@
         min-width: 0;
         min-height: 38px;
         padding: 3px 4px 3px 13px;
-        border: 1px solid rgba(113, 174, 123, 0.28);
+        border: 1px solid rgba(139, 153, 206, 0.34);
         border-radius: 999px;
-        background: #07120b;
+        background: #070922;
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
@@ -459,9 +607,9 @@
         flex: none;
         min-height: 30px;
         padding: 0 15px;
-        border: 1px solid rgba(227, 189, 97, 0.36);
+        border: 1px solid rgba(139, 153, 206, 0.42);
         border-radius: 999px;
-        background: linear-gradient(135deg, #257044, #a52736);
+        background: linear-gradient(135deg, #2f46a0, #171c4d);
         color: #fff8ec;
         font-size: 11px;
         font-weight: 700;
@@ -506,8 +654,8 @@
         justify-items: center;
         gap: 9px;
         background:
-          radial-gradient(ellipse at 50% 45%, rgba(35, 91, 55, 0.18), transparent 56%),
-          #0b1710;
+          radial-gradient(ellipse at 50% 45%, rgba(63, 82, 170, 0.28), transparent 56%),
+          #090b29;
         color: var(--muted);
         text-align: center;
       }
@@ -535,10 +683,18 @@
         height: 42px;
         padding: 0;
         border-radius: 50%;
+        background: transparent;
+        border: 2px solid #f2f3f7;
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35);
       }
 
       @media (max-width: 560px) {
         .browser-window, .games-window { left: 8px; top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 76px); min-height: 260px; transform: none; }
+        .settings-window { inset: 8px; width: auto; height: calc(100dvh - 76px); min-height: 0; transform: none; }
+        .settings-body { grid-template-columns: 116px minmax(0, 1fr); }
+        .settings-nav { padding-inline: 6px; }
+        .settings-nav button { padding-inline: 8px; font-size: 10px; }
+        .settings-content { padding: 18px 12px; }
         .browser-window.maximized { inset: 0 0 58px; left: 0; }
         .games-window.maximized { inset: 0 0 58px; left: 0; }
         .browser-titlebar { gap: 3px; padding-inline: 5px; }
@@ -583,26 +739,48 @@
         border: 1px solid transparent;
         border-radius: 11px;
         background: rgba(255, 255, 255, 0.03);
-        color: #f3e0ea;
+        color: #e2e8ff;
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+        transition:
+          background 0.24s ease,
+          border-color 0.24s ease,
+          color 0.24s ease,
+          box-shadow 0.24s ease,
+          transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       .dock-pill:hover {
-        transform: translateY(-1px);
-        background: rgba(225, 29, 72, 0.22);
-        border-color: var(--line-strong);
+        z-index: 1;
+        transform: translateY(-5px) scale(1.12);
+        background: rgba(80, 102, 202, 0.24);
+        border-color: rgba(154, 171, 255, 0.55);
+        box-shadow: 0 7px 20px rgba(58, 81, 182, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         color: #fff;
       }
 
+      .dock-pill:active { transform: translateY(-1px) scale(0.96); }
+      .dock-pill:focus-visible,
+      .start-app:focus-visible,
+      #start-btn:focus-visible {
+        outline: 2px solid #aebeff;
+        outline-offset: 3px;
+      }
+
       .dock-pill.brand-start {
-        background: linear-gradient(135deg, var(--pink) 0%, var(--rose) 52%, var(--crimson) 100%);
-        border-color: rgba(255, 196, 211, 0.35);
-        color: #fff;
+        background: transparent;
+        border: 2px solid #f2f3f7;
+        border-color: #f2f3f7;
+        color: #7a8197;
         font-weight: 700;
-        box-shadow: 0 6px 18px color-mix(in srgb, var(--crimson) 38%, transparent);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+      }
+
+      .dock-pill.brand-start:hover {
+        background: transparent;
+        border-color: #aebeff;
+        box-shadow: 0 0 0 5px rgba(111, 135, 238, 0.16), 0 7px 22px rgba(58, 81, 182, 0.35);
       }
 
       .dock-tray {
@@ -631,24 +809,38 @@
         z-index: 30;
         width: min(340px, calc(100vw - 32px));
         padding: 18px;
-        border: 1px solid var(--line-strong);
+        border: 1px solid rgba(139, 153, 206, 0.28);
         border-radius: 20px;
-        background: linear-gradient(160deg, rgba(18, 43, 27, 0.98), rgba(8, 20, 13, 0.98));
+        background: linear-gradient(160deg, rgba(18, 31, 78, 0.98), rgba(7, 11, 38, 0.98));
         backdrop-filter: blur(24px);
         box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8);
+        transform-origin: bottom center;
       }
 
       .start-menu[hidden] { display: none; }
+      .start-menu.is-opening .start-menu-header,
+      .start-menu.is-opening .start-menu-section,
+      .start-menu.is-opening .start-grid,
+      .start-menu.is-opening .start-menu-footer {
+        animation: launcher-item-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .start-menu.is-opening .start-menu-section { animation-delay: 35ms; }
+      .start-menu.is-opening .start-grid { animation-delay: 70ms; }
+      .start-menu.is-opening .start-menu-footer { animation-delay: 100ms; }
+      @keyframes launcher-item-enter {
+        from { opacity: 0; transform: translateY(8px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
       .start-menu-header { display: flex; align-items: center; gap: 11px; }
       .start-menu-mark {
         display: grid;
         place-items: center;
         width: 42px;
         height: 42px;
-        border: 1px solid rgba(227, 189, 97, 0.32);
+        border: 1px solid rgba(139, 153, 206, 0.38);
         border-radius: 13px;
-        background: linear-gradient(145deg, #1d5b39, #123421);
-        color: var(--gold);
+        background: linear-gradient(145deg, #273a7a, #10183f);
+        color: #b8c5ef;
       }
       .start-menu-mark svg { width: 22px; height: 22px; }
       .start-title { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
@@ -676,17 +868,27 @@
         font-size: 11px;
         font-weight: 600;
         cursor: pointer;
+        transition: background 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
-      .start-app:hover { background: rgba(59, 140, 90, 0.2); }
+      .start-app:hover {
+        transform: translateY(-2px);
+        background: rgba(63, 82, 170, 0.24);
+      }
       .start-app-icon {
         display: grid;
         place-items: center;
         width: 42px;
         height: 42px;
-        border: 1px solid rgba(227, 189, 97, 0.25);
+        border: 1px solid rgba(139, 153, 206, 0.28);
         border-radius: 13px;
-        background: rgba(20, 65, 40, 0.78);
-        color: var(--gold);
+        background: rgba(18, 29, 74, 0.78);
+        color: #aab8eb;
+        transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, box-shadow 0.2s ease;
+      }
+      .start-app:hover .start-app-icon {
+        transform: scale(1.08);
+        background: rgba(45, 64, 144, 0.9);
+        box-shadow: 0 5px 16px rgba(58, 81, 182, 0.3);
       }
       .start-app-icon svg { width: 20px; height: 20px; }
       .start-menu-footer {
@@ -697,6 +899,37 @@
         border-top: 1px solid var(--line);
         color: var(--muted);
         font-size: 10px;
+      }
+
+      body[data-accent="violet"] {
+        background:
+          radial-gradient(ellipse 70% 42% at 52% 48%, rgba(87, 47, 150, 0.4), transparent 72%),
+          radial-gradient(ellipse 90% 28% at 12% 76%, rgba(54, 30, 104, 0.43), transparent 70%),
+          radial-gradient(ellipse 75% 38% at 88% 82%, rgba(78, 42, 133, 0.33), transparent 70%),
+          #09071f;
+      }
+      body[data-accent="cyan"] {
+        background:
+          radial-gradient(ellipse 70% 42% at 52% 48%, rgba(20, 91, 131, 0.4), transparent 72%),
+          radial-gradient(ellipse 90% 28% at 12% 76%, rgba(14, 58, 91, 0.43), transparent 70%),
+          radial-gradient(ellipse 75% 38% at 88% 82%, rgba(22, 79, 116, 0.33), transparent 70%),
+          #050f1d;
+      }
+      body[data-accent="violet"] .browser-window,
+      body[data-accent="violet"] .games-window,
+      body[data-accent="violet"] .settings-window { border-color: rgba(165, 133, 230, 0.42); }
+      body[data-accent="cyan"] .browser-window,
+      body[data-accent="cyan"] .games-window,
+      body[data-accent="cyan"] .settings-window { border-color: rgba(105, 190, 225, 0.42); }
+      .hide-stars .stars { display: none; }
+      .hide-emblem .dragon-mark { display: none; }
+      html.reduce-motion *,
+      html.reduce-motion *::before,
+      html.reduce-motion *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
 
       @media (max-width: 820px) {
@@ -743,16 +976,16 @@
 
       .desk-icon:hover,
       .desk-icon.active {
-        background: rgba(59, 140, 90, 0.13);
-        border-color: rgba(227, 189, 97, 0.25);
+        background: rgba(63, 82, 170, 0.13);
+        border-color: rgba(139, 153, 206, 0.25);
       }
 
       .desk-badge {
         width: 44px;
         height: 44px;
-        border: 1px solid rgba(227, 189, 97, 0.32);
+        border: 1px solid rgba(139, 153, 206, 0.32);
         border-radius: 14px;
-        background: linear-gradient(145deg, #1d5b39, #123421);
+        background: linear-gradient(145deg, #273a7a, #10183f);
         box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         color: var(--gold);
         font-size: 18px;
@@ -773,26 +1006,17 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         gap: 10px;
-        min-height: 66px;
-        padding: 9px 22px 10px;
+        min-height: 72px;
+        padding: 10px 22px;
         border: 0;
-        border-top: 1px solid rgba(227, 189, 97, 0.28);
+        border-top: 1px solid rgba(139, 153, 206, 0.2);
         border-radius: 0;
-        background: linear-gradient(180deg, rgba(13, 37, 23, 0.9), rgba(5, 14, 9, 0.98));
+        background: linear-gradient(180deg, rgba(18, 20, 48, 0.94), rgba(7, 8, 27, 0.98));
         box-shadow: 0 -12px 42px rgba(8, 2, 6, 0.26);
       }
 
       .bottom-dock::before {
-        position: absolute;
-        inset: -4px 0 auto;
-        height: 7px;
-        background:
-          radial-gradient(circle, #d94b52 0 3px, transparent 4px) 0 0 / 48px 7px repeat-x,
-          radial-gradient(circle, var(--gold) 0 3px, transparent 4px) 12px 0 / 48px 7px repeat-x,
-          radial-gradient(circle, #4a9b5b 0 3px, transparent 4px) 24px 0 / 48px 7px repeat-x;
-        content: "";
-        opacity: 0.72;
-        pointer-events: none;
+        display: none;
       }
 
       .dock-group {
@@ -802,6 +1026,7 @@
       .dock-pill {
         display: grid;
         place-items: center;
+        grid-template-rows: 1fr;
         width: 38px;
         height: 38px;
         padding: 0;
@@ -810,7 +1035,15 @@
         font-size: 0;
       }
 
-      .dock-pill svg { width: 17px; height: 17px; }
+      .dock-pill svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+      }
+
+      .dock-pill > span {
+        display: none;
+      }
 
       .dock-tray {
         grid-column: 3;
@@ -818,25 +1051,17 @@
         min-height: 42px;
         border-color: rgba(227, 189, 97, 0.2);
         background: rgba(6, 18, 11, 0.66);
+        display: none;
       }
 
       .taskbar-brand {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: center;
-        color: var(--gold);
-        font-family: var(--serif);
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.4px;
-        pointer-events: none;
-        text-shadow: 0 0 16px rgba(227, 189, 97, 0.24);
+        display: none;
       }
 
       .dock-group:first-child {
-        grid-column: 1;
+        grid-column: 2;
         grid-row: 1;
-        justify-self: start;
+        justify-self: center;
       }
 
       .tray-clock {
@@ -883,6 +1108,9 @@
 
       @media (prefers-reduced-motion: reduce) {
         .meteor, .snowflake { animation: none; }
+        .dock-pill, .start-app, .start-app-icon { transition: none !important; }
+        .dock-pill:hover, .start-app:hover, .start-app:hover .start-app-icon { transform: none; }
+        .start-menu.is-opening > * { animation-duration: 0.01ms !important; }
       }
     </style>
   </head>
@@ -905,32 +1133,39 @@
     </div>
 
     <div class="desktop" id="desktop">
-      <aside class="icon-rail" aria-label="Desktop icons">
-        <button class="desk-icon active" type="button" data-open="home" aria-label="Open Browser">
-          <span class="desk-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-              <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
-            </svg>
-          </span>
-          <span class="desk-label">Browser</span>
-        </button>
-        <button class="desk-icon" type="button" data-open="games" aria-label="Open Games">
-          <span class="desk-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7.5 8h9a4 4 0 0 1 3.8 2.8l1 3.2a2.1 2.1 0 0 1-3.4 2.2l-2.1-1.7H8.2l-2.1 1.7a2.1 2.1 0 0 1-3.4-2.2l1-3.2A4 4 0 0 1 7.5 8Z"></path>
-              <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
-            </svg>
-          </span>
-          <span class="desk-label">Games</span>
-        </button>
-      </aside>
+      <div class="galaxy-brand">Valentino</div>
+      <div class="galaxy-status" aria-label="System status">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9.5a10 10 0 0 1 16 0M7.5 13a5.5 5.5 0 0 1 9 0M11 17.5h2"></path>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a6 6 0 0 0 8.5 0l1.5 1.5a8 8 0 0 1-11.5 0L10 13Z"></path>
+          <path d="M8.5 11.5 5 8M14.5 10.5 18 7M7 16l-3 3M17 16l3 3"></path>
+        </svg>
+        <time id="galaxy-time">--:--</time>
+      </div>
 
       <main class="stage">
         <section class="desktop-welcome" aria-label="Valentino desktop clock">
           <p class="welcome-site-name">Valentino</p>
           <time class="welcome-time" id="desktop-time">--:--</time>
           <p class="welcome-date" id="desktop-date">Today</p>
+          <svg class="dragon-mark" viewBox="0 0 900 620" role="img" aria-label="Gray dragon emblem">
+            <g fill="#9d9d9d" stroke="#9d9d9d" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M55 405c38-24 71-35 104-49l43-15-31-24 76-7c61 10 121 45 150 94 24 40 31 87 57 127 14 21 41 36 70 51H333c-72-33-111-92-105-146-45 38-93 66-137 42-14-8-26-24-36-73Z"/>
+              <path d="M155 330c39-37 90-60 138-64 44-4 84 13 110 49-42 10-70 29-85 63-22 50-18 98 9 139-43-11-72-36-91-69-32-56-58-86-81-118Z"/>
+              <path d="M138 337c-39 18-77 42-111 70-20 16-24 38-10 52 18 18 47 7 67-10l64-56Z"/>
+              <path d="M172 288l31-56 14 45 72-54-33 74Z"/>
+              <path d="M278 277c70-64 145-88 218-58 59 25 87 78 90 151 3 64-29 111-69 166l-21 46H344c42-38 80-85 75-140-5-65-50-100-98-111-20-5-34-23-43-54Z"/>
+              <path d="M482 240c-17-31-40-57-71-78l-47-27 58-4c50 8 92 35 122 76Z"/>
+              <path d="M468 131c58-34 122-52 190-50l79 8-12 30-73-4-68 15-55 41Z"/>
+              <path d="M445 133l37-74 18 58 62-42-13 54Z"/>
+              <path d="M495 256c45-70 121-109 202-99 85 10 118 62 78 118-25 34-69 45-113 47 42 36 90 80 82 132-8 48-58 85-96 128H406c56-60 108-128 106-206-2-57-12-83-17-120Z"/>
+              <path d="M668 143c54-8 108-3 161 18l23 10-17 32-91-4-64-21Z"/>
+              <path d="M724 194c51-5 93 1 129 21l-10 27-92 5Z"/>
+              <path d="M697 124l27-40 45 10-20 31Z"/>
+            </g>
+          </svg>
         </section>
 
         <section class="browser-window" id="browser-window" aria-label="Browser window" hidden>
@@ -996,18 +1231,181 @@
       </main>
     </div>
 
+    <section class="settings-window" id="settings-window" role="dialog" aria-modal="true" aria-labelledby="settings-heading" hidden>
+          <header class="settings-header">
+            <h1 class="settings-heading" id="settings-heading">Valentino Settings</h1>
+            <button class="window-control close" id="close-settings" type="button" aria-label="Close settings">×</button>
+          </header>
+          <div class="settings-body">
+            <nav class="settings-nav" aria-label="Settings sections">
+              <button type="button" data-settings-page="general" aria-current="page">General</button>
+              <button type="button" data-settings-page="customization">Customization</button>
+              <button type="button" data-settings-page="proxy">Proxy backends</button>
+              <button type="button" data-settings-page="cloaks">Cloaks</button>
+              <button type="button" data-settings-page="files">Files</button>
+              <button type="button" data-settings-page="updates">Updates</button>
+              <button type="button" data-settings-page="about">About &amp; privacy</button>
+            </nav>
+            <div class="settings-content">
+              <p class="settings-notice" id="settings-notice" role="status" aria-live="polite"></p>
+
+              <section class="settings-page" data-settings-panel="general">
+                <h2>General</h2>
+                <p class="settings-description">Manage how Valentino behaves on this device.</p>
+                <div class="settings-card">
+                  <div class="settings-control-row">
+                    <div>
+                      <label for="setting-reduced-motion">Reduce motion</label>
+                      <p>Disable animated effects and transitions.</p>
+                    </div>
+                    <input id="setting-reduced-motion" type="checkbox">
+                  </div>
+                  <div class="settings-control-row">
+                    <div>
+                      <span class="settings-control-label">Keyboard shortcuts</span>
+                      <p>Ctrl/⌘ + K opens the launcher. Escape closes the active panel.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-card">
+                  <h3>Reset settings</h3>
+                  <p>Restore Valentino preferences and tab presentation to their defaults. Imported files are cleared too.</p>
+                  <div class="settings-actions">
+                    <button class="settings-button" id="reset-settings" type="button">Restore defaults</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="customization" hidden>
+                <h2>Customization</h2>
+                <p class="settings-description">Personalize the desktop wallpaper and visual effects.</p>
+                <div class="settings-card">
+                  <div class="settings-control-row">
+                    <label for="setting-accent">Color theme</label>
+                    <select id="setting-accent">
+                      <option value="blue">Midnight blue</option>
+                      <option value="violet">Violet</option>
+                      <option value="cyan">Deep cyan</option>
+                    </select>
+                  </div>
+                  <div class="settings-control-row">
+                    <div>
+                      <label for="setting-stars">Show stars</label>
+                      <p>Show the subtle star field on the desktop.</p>
+                    </div>
+                    <input id="setting-stars" type="checkbox">
+                  </div>
+                  <div class="settings-control-row">
+                    <div>
+                      <label for="setting-emblem">Show dragon emblem</label>
+                      <p>Show the center emblem on the desktop.</p>
+                    </div>
+                    <input id="setting-emblem" type="checkbox">
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="proxy" hidden>
+                <h2>Proxy backends</h2>
+                <p class="settings-description">Configure the search provider used by the built-in browser.</p>
+                <div class="settings-card">
+                  <h3>Active backend</h3>
+                  <p>Ultraviolet with the Wisp transport. This installation has one backend configured; custom relay URLs are not supported.</p>
+                </div>
+                <div class="settings-card">
+                  <div class="settings-control-row">
+                    <div>
+                      <label for="setting-provider">Search provider</label>
+                      <p>Search queries are sent to the provider you select.</p>
+                    </div>
+                    <select id="setting-provider">
+                      <option value="Bing">Bing</option>
+                      <option value="DuckDuckGo">DuckDuckGo</option>
+                      <option value="Google">Google</option>
+                      <option value="Brave">Brave</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="cloaks" hidden>
+                <h2>Cloaks</h2>
+                <p class="settings-description">Choose the title and icon shown in this browser tab.</p>
+                <div class="settings-card">
+                  <div class="settings-control-row">
+                    <label for="setting-cloak">Tab presentation</label>
+                    <select id="setting-cloak">
+                      <option value="valentino">Valentino</option>
+                      <option value="notes">Notes</option>
+                      <option value="calendar">Calendar</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="settings-card">
+                  <h3>What this changes</h3>
+                  <p>This only changes the local tab title and icon. It does not hide network traffic, bypass monitoring, or change the address of this site.</p>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="files" hidden>
+                <h2>Files</h2>
+                <p class="settings-description">Import files for temporary, local preview. Files are not uploaded and are cleared when you close or reload this page.</p>
+                <div class="settings-card">
+                  <div class="settings-control-row">
+                    <div>
+                      <label for="settings-file-input">Import files</label>
+                      <p>Text and image files can be previewed. Maximum 20 MB per file; text previews are limited to 1 MB.</p>
+                    </div>
+                    <input id="settings-file-input" type="file" multiple>
+                  </div>
+                  <div class="settings-file-list" id="settings-file-list"></div>
+                  <div class="settings-actions">
+                    <button class="settings-button" id="clear-imported-files" type="button">Clear imported files</button>
+                  </div>
+                  <div class="settings-file-preview" id="settings-file-preview" hidden></div>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="updates" hidden>
+                <h2>Updates</h2>
+                <p class="settings-description">Valentino is self-hosted; updates are managed by whoever maintains this installation.</p>
+                <div class="settings-card">
+                  <h3>Installed version <span id="settings-version">1.0.0</span></h3>
+                  <p>To update, follow the latest project release and your host's deployment process. Valentino does not silently install updates.</p>
+                  <div class="settings-actions">
+                    <a class="settings-link" href="https://github.com/nunezo/proxy/releases" target="_blank" rel="noopener noreferrer">View project releases</a>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-page" data-settings-panel="about" hidden>
+                <h2>About &amp; privacy</h2>
+                <p class="settings-description">Valentino is a responsive search interface using Ultraviolet.</p>
+                <div class="settings-card">
+                  <h3>About Valentino</h3>
+                  <p>Version <span id="about-version">1.0.0</span>. Browser search results are requested through the configured service and selected search provider.</p>
+                </div>
+                <div class="settings-card">
+                  <h3>Privacy &amp; safety</h3>
+                  <p>Search queries go to the selected provider. Imported files stay in this page session. Local preferences are stored in this browser and can be removed with Restore defaults.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+    </section>
+
     <!-- Start Launcher -->
     <div class="start-menu" id="start-menu" role="dialog" aria-labelledby="start-menu-title" hidden>
       <div class="start-menu-header">
         <span class="start-menu-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-5 7h3l-5 6h14l-5-6h3L12 3Z"></path>
-            <path d="M12 16v5m-3 0h6"></path>
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
           </svg>
         </span>
         <div>
           <p class="start-title" id="start-menu-title">Valentino</p>
-          <p class="start-subtitle">Christmas desktop</p>
+          <p class="start-subtitle">Desktop launcher</p>
         </div>
       </div>
       <p class="start-menu-section">Pinned apps</p>
@@ -1041,11 +1439,7 @@
     <footer class="bottom-dock" aria-label="Valentino bottom dock">
       <div class="dock-group">
         <button class="dock-pill brand-start" id="start-btn" type="button" aria-label="Open Valentino menu" aria-expanded="false" aria-controls="start-menu">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-5 7h3l-5 6h14l-5-6h3L12 3Z"></path>
-            <path d="M12 16v5m-3 0h6"></path>
-          </svg>
-          <span>Valentino</span>
+          <span aria-hidden="true"></span>
         </button>
         <button class="dock-pill" type="button" data-open="home" aria-label="Open Browser">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1060,6 +1454,29 @@
             <path d="M8 10.5v3M6.5 12h3M16 11.5h.01M18 13.5h.01"></path>
           </svg>
           <span>Games</span>
+        </button>
+        <button class="dock-pill" type="button" aria-label="Explore">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m15.5 8.5-2 5-5 2 2-5Z"></path>
+          </svg>
+        </button>
+        <button class="dock-pill" type="button" aria-label="Links">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 14.5 14.5 9M7.5 17.5l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M16.5 6.5l1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"></path>
+          </svg>
+        </button>
+        <button class="dock-pill" id="files-dock-button" type="button" aria-label="Open Files">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3Z"></path>
+            <path d="M3 9h18"></path>
+          </svg>
+        </button>
+        <button class="dock-pill" id="settings-btn" type="button" aria-label="Open Settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 3.1a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 3.1h5l.4-3.1a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"></path>
+          </svg>
         </button>
       </div>
 
@@ -1099,17 +1516,76 @@
       const closeGamesButton = document.querySelector("#close-games");
       const startBtn = document.querySelector("#start-btn");
       const startMenu = document.querySelector("#start-menu");
+      const settingsBtn = document.querySelector("#settings-btn");
+      const settingsWindow = document.querySelector("#settings-window");
+      const desktopSurface = document.querySelector("#desktop");
+      const bottomDock = document.querySelector(".bottom-dock");
+      const closeSettingsButton = document.querySelector("#close-settings");
+      const settingsNotice = document.querySelector("#settings-notice");
+      const settingsProvider = document.querySelector("#setting-provider");
+      const settingsAccent = document.querySelector("#setting-accent");
+      const settingsCloak = document.querySelector("#setting-cloak");
+      const settingsReducedMotion = document.querySelector("#setting-reduced-motion");
+      const settingsStars = document.querySelector("#setting-stars");
+      const settingsEmblem = document.querySelector("#setting-emblem");
+      const settingsFileInput = document.querySelector("#settings-file-input");
+      const settingsFileList = document.querySelector("#settings-file-list");
+      const settingsFilePreview = document.querySelector("#settings-file-preview");
+      const siteIcon = document.querySelector("#site-icon");
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      const settingsNavigation = document.querySelector(".settings-nav");
       const launchBrowserButton = document.querySelector("#launch-browser");
       const currentDate = document.querySelector("#current-date");
       const currentTime = document.querySelector("#current-time");
+      const galaxyTime = document.querySelector("#galaxy-time");
       const networkLabel = document.querySelector("#network-label");
       const netDot = document.querySelector("#net-dot");
       const batteryLabel = document.querySelector("#battery-label");
       const browserTaskbarButtons = document.querySelectorAll('.dock-pill[data-open="home"]');
       const gamesTaskbarButtons = document.querySelectorAll('.dock-pill[data-open="games"]');
 
-      const selectedProvider = "Bing";
-      const searchTarget = "https://www.bing.com/search?q=%s";
+      const settingsStorageKey = "valentino.settings";
+      const defaultSettings = {
+        accent: "blue",
+        showStars: true,
+        showEmblem: true,
+        reduceMotion: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
+        searchProvider: "Bing",
+        cloak: "valentino"
+      };
+      const settingsOptions = {
+        accents: ["blue", "violet", "cyan"],
+        providers: ["Bing", "DuckDuckGo", "Google", "Brave"],
+        cloaks: ["valentino", "notes", "calendar"]
+      };
+      const searchTargets = {
+        Bing: "https://www.bing.com/search?q=%s",
+        DuckDuckGo: "https://duckduckgo.com/?q=%s",
+        Google: "https://www.google.com/search?q=%s",
+        Brave: "https://search.brave.com/search?q=%s"
+      };
+      let settings = { ...defaultSettings };
+      let settingsStorageMessage = "";
+      try {
+        const savedSettings = localStorage.getItem(settingsStorageKey);
+        if (savedSettings) {
+          const parsedSettings = JSON.parse(savedSettings);
+          if (!parsedSettings || typeof parsedSettings !== "object" || Array.isArray(parsedSettings)) {
+            throw new Error("Saved settings have an invalid format.");
+          }
+          if (settingsOptions.accents.includes(parsedSettings.accent)) settings.accent = parsedSettings.accent;
+          if (typeof parsedSettings.showStars === "boolean") settings.showStars = parsedSettings.showStars;
+          if (typeof parsedSettings.showEmblem === "boolean") settings.showEmblem = parsedSettings.showEmblem;
+          if (typeof parsedSettings.reduceMotion === "boolean") settings.reduceMotion = parsedSettings.reduceMotion;
+          if (settingsOptions.providers.includes(parsedSettings.searchProvider)) settings.searchProvider = parsedSettings.searchProvider;
+          if (settingsOptions.cloaks.includes(parsedSettings.cloak)) settings.cloak = parsedSettings.cloak;
+        }
+      } catch (error) {
+        console.error("Could not load Valentino settings.", error);
+        settingsStorageMessage = "Saved preferences could not be loaded. Defaults are active.";
+      }
+
+      let selectedProvider = settings.searchProvider;
       const browserTabs = [];
       let activeBrowserTabId = null;
       let nextBrowserTabId = 1;
@@ -1120,13 +1596,160 @@
       let serviceWorkerReady = false;
       let uvPromise;
       let connection;
+      let launcherAnimation;
+      let launcherAnimationId = 0;
+      const importedFiles = [];
+      let nextImportedFileId = 1;
+      let activePreviewUrl = "";
+
+      const saveSettings = () => {
+        try {
+          localStorage.setItem(settingsStorageKey, JSON.stringify(settings));
+          settingsNotice.textContent = "Preferences saved on this device.";
+        } catch (error) {
+          console.error("Could not save Valentino settings.", error);
+          settingsNotice.textContent = "Could not save preferences. Browser storage may be unavailable.";
+        }
+      };
+
+      const applyCloak = (cloak) => {
+        const presentations = {
+          valentino: { title: "Valentino — Desktop", label: "V", color: "#6379d8" },
+          notes: { title: "Notes", label: "N", color: "#597a9f" },
+          calendar: { title: "Calendar", label: "C", color: "#527a76" }
+        };
+        const presentation = presentations[cloak];
+        document.title = presentation.title;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${presentation.color}"/><text x="32" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="white">${presentation.label}</text></svg>`;
+        siteIcon.href = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
+      };
+
+      const applySettings = () => {
+        document.body.dataset.accent = settings.accent;
+        themeColorMeta.content = { blue: "#05071d", violet: "#09071f", cyan: "#050f1d" }[settings.accent];
+        document.body.classList.toggle("hide-stars", !settings.showStars);
+        document.body.classList.toggle("hide-emblem", !settings.showEmblem);
+        document.documentElement.classList.toggle("reduce-motion", settings.reduceMotion);
+        settingsAccent.value = settings.accent;
+        settingsStars.checked = settings.showStars;
+        settingsEmblem.checked = settings.showEmblem;
+        settingsReducedMotion.checked = settings.reduceMotion;
+        settingsProvider.value = settings.searchProvider;
+        settingsCloak.value = settings.cloak;
+        applyCloak(settings.cloak);
+      };
+
+      const setSettingsPage = (pageName) => {
+        const page = document.querySelector(`[data-settings-panel="${pageName}"]`);
+        if (!page) return;
+        document.querySelectorAll("[data-settings-panel]").forEach((panel) => {
+          panel.hidden = panel !== page;
+        });
+        settingsNavigation.querySelectorAll("[data-settings-page]").forEach((button) => {
+          if (button.dataset.settingsPage === pageName) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+      };
+
+      const openSettings = (pageName = "general") => {
+        setLauncherOpen(false);
+        setSettingsPage(pageName);
+        settingsWindow.hidden = false;
+        desktopSurface.inert = true;
+        bottomDock.inert = true;
+        startMenu.inert = true;
+        document.body.classList.add("settings-open");
+        settingsBtn.setAttribute("aria-expanded", "true");
+        if (!settingsNotice.textContent) settingsNotice.textContent = settingsStorageMessage;
+        settingsNavigation.querySelector(`[data-settings-page="${pageName}"]`)?.focus();
+      };
+
+      const closeSettings = () => {
+        settingsWindow.hidden = true;
+        desktopSurface.inert = false;
+        bottomDock.inert = false;
+        startMenu.inert = false;
+        document.body.classList.remove("settings-open");
+        settingsBtn.setAttribute("aria-expanded", "false");
+        settingsBtn.focus();
+      };
+
+      applySettings();
+      if (settingsStorageMessage) settingsNotice.textContent = settingsStorageMessage;
 
       const getActiveBrowserTab = () => browserTabs.find((tab) => tab.id === activeBrowserTabId);
 
       const setLauncherOpen = (open) => {
-        startMenu.hidden = !open;
+        const animationId = ++launcherAnimationId;
+        launcherAnimation?.cancel();
+        launcherAnimation = null;
         startBtn.setAttribute("aria-expanded", String(open));
-        if (open) launchBrowserButton.focus();
+        if (open) {
+          startMenu.hidden = false;
+          startMenu.inert = false;
+          startMenu.classList.remove("is-opening");
+          startMenu.classList.add("is-opening");
+          const menuRect = startMenu.getBoundingClientRect();
+          const buttonRect = startBtn.getBoundingClientRect();
+          const originX = Math.max(0, Math.min(menuRect.width, buttonRect.left + buttonRect.width / 2 - menuRect.left));
+          const originY = Math.max(0, Math.min(menuRect.height, buttonRect.top + buttonRect.height / 2 - menuRect.top));
+          const radius = Math.max(
+            Math.hypot(originX, originY),
+            Math.hypot(menuRect.width - originX, originY),
+            Math.hypot(originX, menuRect.height - originY),
+            Math.hypot(menuRect.width - originX, menuRect.height - originY)
+          );
+          startMenu.style.transformOrigin = `${originX}px ${originY}px`;
+          const reduceMotion = settings.reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          launcherAnimation = startMenu.animate([
+            { clipPath: `circle(0px at ${originX}px ${originY}px)`, opacity: 0, transform: "scale(0.94)" },
+            { clipPath: `circle(${radius}px at ${originX}px ${originY}px)`, opacity: 1, transform: "scale(1)" }
+          ], {
+            duration: reduceMotion ? 1 : 460,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+          });
+          launcherAnimation.onfinish = () => {
+            if (animationId !== launcherAnimationId) return;
+            launcherAnimation = null;
+            startMenu.classList.remove("is-opening");
+            startMenu.style.removeProperty("clip-path");
+            startMenu.style.removeProperty("opacity");
+            startMenu.style.removeProperty("transform");
+          };
+          launchBrowserButton.focus();
+          return;
+        }
+
+        startMenu.inert = true;
+        startMenu.classList.remove("is-opening");
+        if (startMenu.hidden) return;
+        const menuRect = startMenu.getBoundingClientRect();
+        const buttonRect = startBtn.getBoundingClientRect();
+        const originX = Math.max(0, Math.min(menuRect.width, buttonRect.left + buttonRect.width / 2 - menuRect.left));
+        const originY = Math.max(0, Math.min(menuRect.height, buttonRect.top + buttonRect.height / 2 - menuRect.top));
+        const radius = Math.max(
+          Math.hypot(originX, originY),
+          Math.hypot(menuRect.width - originX, originY),
+          Math.hypot(originX, menuRect.height - originY),
+          Math.hypot(menuRect.width - originX, menuRect.height - originY)
+        );
+        const reduceMotion = settings.reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        launcherAnimation = startMenu.animate([
+          { clipPath: `circle(${radius}px at ${originX}px ${originY}px)`, opacity: 1, transform: "scale(1)" },
+          { clipPath: `circle(0px at ${originX}px ${originY}px)`, opacity: 0, transform: "scale(0.94)" }
+        ], {
+          duration: reduceMotion ? 1 : 220,
+          easing: "cubic-bezier(0.4, 0, 1, 1)"
+        });
+        launcherAnimation.onfinish = () => {
+          if (animationId !== launcherAnimationId) return;
+          startMenu.hidden = true;
+          startMenu.classList.remove("is-opening");
+          startMenu.style.removeProperty("clip-path");
+          startMenu.style.removeProperty("opacity");
+          startMenu.style.removeProperty("transform");
+          launcherAnimation = null;
+        };
       };
 
       const updateBrowserTaskbarState = () => {
@@ -1299,7 +1922,6 @@
         maximizeGamesButton.title = "Maximize";
         gamesFrame.removeAttribute("src");
         gamesIsOpen = false;
-        document.querySelector('.desk-icon[data-open="games"]').classList.remove("active");
         updateBrowserTaskbarState();
       };
 
@@ -1314,15 +1936,11 @@
         activeBrowserTabId = null;
         renderBrowserTabs();
         browserIsOpen = false;
-        document.querySelector('.desk-icon[data-open="home"]').classList.remove("active");
         updateBrowserTaskbarState();
       };
 
       const openTarget = (target) => {
         setLauncherOpen(false);
-        document.querySelectorAll(".desk-icon").forEach((icon) => {
-          icon.classList.toggle("active", icon.dataset.open === target);
-        });
         if (target === "home") openBrowser();
         else if (target === "games") openGames();
       };
@@ -1344,7 +1962,7 @@
         const isUrl = /^https?:\/\//i.test(query) || (/^[\w-]+(\.[\w-]+)+/.test(query) && !query.includes(" "));
         const target = isUrl
           ? (/^https?:\/\//i.test(query) ? query : `https://${query}`)
-          : searchTarget.replace("%s", encodeURIComponent(query));
+          : searchTargets[selectedProvider].replace("%s", encodeURIComponent(query));
 
         tab.address = query;
         tab.target = target;
@@ -1405,6 +2023,125 @@
         }
       };
 
+      const clearFilePreview = () => {
+        if (activePreviewUrl) URL.revokeObjectURL(activePreviewUrl);
+        activePreviewUrl = "";
+        settingsFilePreview.replaceChildren();
+        settingsFilePreview.hidden = true;
+      };
+
+      const formatFileSize = (bytes) => {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      };
+
+      const renderImportedFiles = () => {
+        settingsFileList.replaceChildren();
+        if (importedFiles.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "settings-empty";
+          empty.textContent = "No files imported.";
+          settingsFileList.append(empty);
+          return;
+        }
+
+        importedFiles.forEach(({ id, file }) => {
+          const item = document.createElement("div");
+          item.className = "settings-file-item";
+          const details = document.createElement("div");
+          details.className = "settings-file-name";
+          const name = document.createElement("div");
+          name.textContent = file.name;
+          const metadata = document.createElement("div");
+          metadata.className = "settings-file-meta";
+          metadata.textContent = `${file.type || "Unknown type"} · ${formatFileSize(file.size)}`;
+          details.append(name, metadata);
+
+          const actions = document.createElement("div");
+          actions.className = "settings-file-actions";
+          const canPreview = file.type.startsWith("text/") || (file.type.startsWith("image/") && file.type !== "image/svg+xml");
+          const previewButton = document.createElement("button");
+          previewButton.className = "settings-button";
+          previewButton.type = "button";
+          previewButton.textContent = "Preview";
+          previewButton.disabled = !canPreview;
+          previewButton.title = canPreview ? "Preview this file locally" : "Preview is available for text and raster image files";
+          previewButton.addEventListener("click", () => previewImportedFile(id));
+          const removeButton = document.createElement("button");
+          removeButton.className = "settings-button";
+          removeButton.type = "button";
+          removeButton.textContent = "Remove";
+          removeButton.addEventListener("click", () => {
+            const index = importedFiles.findIndex((entry) => entry.id === id);
+            if (index < 0) return;
+            importedFiles.splice(index, 1);
+            clearFilePreview();
+            renderImportedFiles();
+            settingsNotice.textContent = `${file.name} removed.`;
+          });
+          actions.append(previewButton, removeButton);
+          item.append(details, actions);
+          settingsFileList.append(item);
+        });
+      };
+
+      const previewImportedFile = async (id) => {
+        const entry = importedFiles.find((item) => item.id === id);
+        if (!entry) return;
+        clearFilePreview();
+        try {
+          if (entry.file.type.startsWith("text/")) {
+            if (entry.file.size > 1024 * 1024) {
+              settingsNotice.textContent = "Text previews are limited to 1 MB.";
+              return;
+            }
+            const pre = document.createElement("pre");
+            pre.textContent = await entry.file.text();
+            settingsFilePreview.append(pre);
+          } else if (entry.file.type.startsWith("image/") && entry.file.type !== "image/svg+xml") {
+            const image = document.createElement("img");
+            image.alt = entry.file.name;
+            activePreviewUrl = URL.createObjectURL(entry.file);
+            image.src = activePreviewUrl;
+            settingsFilePreview.append(image);
+          } else {
+            settingsNotice.textContent = "Preview is available only for text and raster image files.";
+            return;
+          }
+          settingsFilePreview.hidden = false;
+          settingsNotice.textContent = `Previewing ${entry.file.name} locally.`;
+        } catch (error) {
+          console.error(`Could not preview ${entry.file.name}.`, error);
+          settingsNotice.textContent = `Could not preview ${entry.file.name}.`;
+        }
+      };
+
+      const clearImportedFiles = () => {
+        importedFiles.splice(0, importedFiles.length);
+        settingsFileInput.value = "";
+        clearFilePreview();
+        renderImportedFiles();
+      };
+
+      const resetSettings = () => {
+        if (!window.confirm("Restore default preferences and clear imported files?")) return;
+        settings = { ...defaultSettings };
+        selectedProvider = settings.searchProvider;
+        applySettings();
+        clearImportedFiles();
+        try {
+          localStorage.removeItem(settingsStorageKey);
+          settingsNotice.textContent = "Preferences restored. Imported files cleared.";
+        } catch (error) {
+          console.error("Could not clear saved Valentino settings.", error);
+          settingsNotice.textContent = "Defaults are active, but saved preferences could not be cleared.";
+        }
+      };
+
+      const maxImportedFileBytes = 20 * 1024 * 1024;
+      renderImportedFiles();
+
       searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
         runSearch(searchInput.value);
@@ -1433,6 +2170,68 @@
         maximizeBrowserButton.setAttribute("aria-label", maximized ? "Restore browser" : "Maximize browser");
         maximizeBrowserButton.title = maximized ? "Restore" : "Maximize";
       });
+      settingsBtn.addEventListener("click", () => openSettings());
+      closeSettingsButton.addEventListener("click", closeSettings);
+      settingsNavigation.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-settings-page]");
+        if (button) setSettingsPage(button.dataset.settingsPage);
+      });
+      document.querySelector("#files-dock-button").addEventListener("click", () => openSettings("files"));
+      document.querySelector("#reset-settings").addEventListener("click", resetSettings);
+      document.querySelector("#clear-imported-files").addEventListener("click", () => {
+        clearImportedFiles();
+        settingsNotice.textContent = "Imported files cleared.";
+      });
+      settingsAccent.addEventListener("change", () => {
+        if (!settingsOptions.accents.includes(settingsAccent.value)) return;
+        settings.accent = settingsAccent.value;
+        applySettings();
+        saveSettings();
+      });
+      settingsProvider.addEventListener("change", () => {
+        if (!settingsOptions.providers.includes(settingsProvider.value)) return;
+        settings.searchProvider = settingsProvider.value;
+        selectedProvider = settings.searchProvider;
+        saveSettings();
+      });
+      settingsCloak.addEventListener("change", () => {
+        if (!settingsOptions.cloaks.includes(settingsCloak.value)) return;
+        settings.cloak = settingsCloak.value;
+        applySettings();
+        saveSettings();
+      });
+      settingsReducedMotion.addEventListener("change", () => {
+        settings.reduceMotion = settingsReducedMotion.checked;
+        applySettings();
+        saveSettings();
+      });
+      settingsStars.addEventListener("change", () => {
+        settings.showStars = settingsStars.checked;
+        applySettings();
+        saveSettings();
+      });
+      settingsEmblem.addEventListener("change", () => {
+        settings.showEmblem = settingsEmblem.checked;
+        applySettings();
+        saveSettings();
+      });
+      settingsFileInput.addEventListener("change", () => {
+        let importedCount = 0;
+        let rejectedCount = 0;
+        for (const file of settingsFileInput.files) {
+          if (file.size > maxImportedFileBytes) {
+            rejectedCount += 1;
+            continue;
+          }
+          importedFiles.push({ id: nextImportedFileId++, file });
+          importedCount += 1;
+        }
+        settingsFileInput.value = "";
+        renderImportedFiles();
+        settingsNotice.textContent = rejectedCount
+          ? `${importedCount} file(s) imported. ${rejectedCount} file(s) exceeded the 20 MB limit.`
+          : `${importedCount} file(s) imported for this session.`;
+      });
       startBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         setLauncherOpen(startMenu.hidden);
@@ -1446,10 +2245,12 @@
         const now = new Date();
         currentDate.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(now);
         currentTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
+        galaxyTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
         desktopDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(now);
         desktopTime.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
         currentDate.dateTime = now.toISOString();
         currentTime.dateTime = now.toISOString();
+        galaxyTime.dateTime = now.toISOString();
         desktopDate.dateTime = now.toISOString();
         desktopTime.dateTime = now.toISOString();
       };
@@ -1469,10 +2270,25 @@
       window.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          setLauncherOpen(startMenu.hidden);
+          if (!settingsWindow.hidden) closeSettings();
+          else setLauncherOpen(startMenu.hidden);
+        } else if (e.key === "Escape" && !settingsWindow.hidden) {
+          closeSettings();
         } else if (e.key === "Escape" && !startMenu.hidden) {
           setLauncherOpen(false);
           startBtn.focus();
+        } else if (e.key === "Tab" && !settingsWindow.hidden) {
+          const focusable = [...settingsWindow.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]')]
+            .filter((element) => !element.closest("[hidden]"));
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
 
