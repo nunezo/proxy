@@ -1268,6 +1268,13 @@
                   </div>
                 </div>
                 <div class="settings-card">
+                  <h3>Blank tab</h3>
+                  <p>Open a genuinely empty browser tab at about:blank.</p>
+                  <div class="settings-actions">
+                    <button class="settings-button" id="open-blank-tab" type="button">Open blank tab</button>
+                  </div>
+                </div>
+                <div class="settings-card">
                   <h3>Reset settings</h3>
                   <p>Restore Valentino preferences and tab presentation to their defaults. Imported files are cleared too.</p>
                   <div class="settings-actions">
@@ -2177,6 +2184,15 @@
         if (button) setSettingsPage(button.dataset.settingsPage);
       });
       document.querySelector("#files-dock-button").addEventListener("click", () => openSettings("files"));
+      document.querySelector("#open-blank-tab").addEventListener("click", () => {
+        const blankTab = window.open("about:blank", "_blank");
+        if (!blankTab) {
+          settingsNotice.textContent = "The browser blocked the blank tab. Allow pop-ups for this site and try again.";
+          return;
+        }
+        blankTab.opener = null;
+        settingsNotice.textContent = "Opened a blank browser tab.";
+      });
       document.querySelector("#reset-settings").addEventListener("click", resetSettings);
       document.querySelector("#clear-imported-files").addEventListener("click", () => {
         clearImportedFiles();
