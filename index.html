@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#05071d">
     <title>Valentino — Desktop</title>
     <link id="site-icon" rel="icon">
@@ -49,10 +50,35 @@
       .sky {
         position: fixed;
         inset: 0;
-        z-index: 0;
+        z-index: 1;
         pointer-events: none;
         overflow: hidden;
       }
+
+      .wallpaper-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        will-change: opacity;
+      }
+
+      .wallpaper-layer.visible { opacity: 1; }
+      .wallpaper-foreground {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: brightness(0.96) saturate(0.96);
+      }
+      .photo-wallpaper .stars,
+      .photo-wallpaper .dragon-mark { display: none; }
 
       .stars {
         position: absolute;
@@ -266,7 +292,7 @@
 
       .browser-window[hidden] { display: none; }
       .browser-window.maximized {
-        inset: 0 0 66px;
+        inset: 0 0 42px;
         left: 0;
         width: auto;
         max-width: none;
@@ -298,7 +324,7 @@
 
       .games-window[hidden] { display: none; }
       .games-window.maximized {
-        inset: 0 0 66px;
+        inset: 0 0 42px;
         left: 0;
         width: auto;
         max-width: none;
@@ -679,8 +705,8 @@
       .dock-pill { position: relative; }
 
       .dock-pill.brand-start {
-        width: 42px;
-        height: 42px;
+        width: 28px;
+        height: 28px;
         padding: 0;
         border-radius: 50%;
         background: transparent;
@@ -695,8 +721,8 @@
         .settings-nav { padding-inline: 6px; }
         .settings-nav button { padding-inline: 8px; font-size: 10px; }
         .settings-content { padding: 18px 12px; }
-        .browser-window.maximized { inset: 0 0 58px; left: 0; }
-        .games-window.maximized { inset: 0 0 58px; left: 0; }
+        .browser-window.maximized { inset: 0 0 38px; left: 0; }
+        .games-window.maximized { inset: 0 0 38px; left: 0; }
         .browser-titlebar { gap: 3px; padding-inline: 5px; }
         .browser-tab-item { min-width: 84px; max-width: 160px; }
         .browser-new-tab, .window-control { width: 25px; }
@@ -805,7 +831,7 @@
       .start-menu {
         position: fixed;
         left: 16px;
-        bottom: 78px;
+        bottom: 46px;
         z-index: 30;
         width: min(340px, calc(100vw - 32px));
         padding: 18px;
@@ -899,6 +925,66 @@
         border-top: 1px solid var(--line);
         color: var(--muted);
         font-size: 10px;
+      }
+
+      .wallpaper-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .wallpaper-option {
+        min-width: 0;
+        padding: 5px;
+        overflow: hidden;
+        border: 1px solid rgba(139, 153, 206, 0.2);
+        border-radius: 11px;
+        background: rgba(5, 8, 29, 0.52);
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+      .wallpaper-option:hover {
+        transform: translateY(-2px);
+        border-color: rgba(174, 190, 255, 0.55);
+        background: rgba(34, 44, 104, 0.6);
+      }
+      .wallpaper-option[aria-pressed="true"] {
+        border-color: #9eafff;
+        box-shadow: 0 0 0 2px rgba(110, 135, 238, 0.24);
+      }
+      .wallpaper-thumb {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 7px;
+        background-color: #080b27;
+        background-position: center;
+        background-size: cover;
+      }
+      .wallpaper-option[data-wallpaper="midnight"] .wallpaper-thumb {
+        background-image:
+          radial-gradient(ellipse at 60% 35%, rgba(86, 108, 218, 0.55), transparent 58%),
+          linear-gradient(145deg, #121a4b, #07091f 70%);
+      }
+      .wallpaper-option[data-wallpaper="racing-night"] .wallpaper-thumb { background-image: url("/wallpapers/racing-night.jpg"); }
+      .wallpaper-option[data-wallpaper="ferrari-redline"] .wallpaper-thumb { background-image: url("/wallpapers/ferrari-redline.jpg"); }
+      .wallpaper-option[data-wallpaper="ski-air"] .wallpaper-thumb { background-image: url("/wallpapers/ski-air.jpg"); }
+      .wallpaper-option[data-wallpaper="alpine-touring"] .wallpaper-thumb { background-image: url("/wallpapers/alpine-touring.jpg"); }
+      .wallpaper-option[data-wallpaper="monochrome-dunes"] .wallpaper-thumb { background-image: url("/wallpapers/monochrome-dunes.jpg"); }
+      .wallpaper-option[data-wallpaper="street-racer"] .wallpaper-thumb { background-image: url("/wallpapers/street-racer.jpg"); }
+      .wallpaper-option[data-wallpaper="lego-desert-patrol"] .wallpaper-thumb { background-image: url("/wallpapers/lego-desert-patrol.jpg"); }
+      .wallpaper-option[data-wallpaper="lego-spider-hero"] .wallpaper-thumb { background-image: url("/wallpapers/lego-spider-hero.jpg"); }
+      .wallpaper-option[data-wallpaper="lego-stormtroopers"] .wallpaper-thumb { background-image: url("/wallpapers/lego-stormtroopers.jpg"); }
+      .wallpaper-name {
+        display: block;
+        padding: 7px 4px 3px;
+        overflow: hidden;
+        font-size: 10px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       body[data-accent="violet"] {
@@ -1006,8 +1092,8 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         gap: 10px;
-        min-height: 72px;
-        padding: 10px 22px;
+        min-height: 40px;
+        padding: 4px 22px;
         border: 0;
         border-top: 1px solid rgba(139, 153, 206, 0.2);
         border-radius: 0;
@@ -1027,8 +1113,8 @@
         display: grid;
         place-items: center;
         grid-template-rows: 1fr;
-        width: 38px;
-        height: 38px;
+        width: 30px;
+        height: 28px;
         padding: 0;
         border: 1px solid transparent;
         border-radius: 13px;
@@ -1037,8 +1123,8 @@
 
       .dock-pill svg {
         display: block;
-        width: 17px;
-        height: 17px;
+        width: 14px;
+        height: 14px;
       }
 
       .dock-pill > span {
@@ -1094,15 +1180,16 @@
         .desk-badge { width: 40px; height: 40px; border-radius: 13px; }
         .bottom-dock { grid-template-columns: 1fr auto 1fr; padding-inline: 10px; }
         .dock-group { gap: 4px; }
-        .dock-pill { width: 38px; height: 40px; }
+        .dock-pill { width: 30px; height: 30px; }
         .taskbar-brand { font-size: 14px; }
       }
 
       @media (max-width: 560px) {
-        .bottom-dock { min-height: 58px; padding: 6px 8px; }
+        .bottom-dock { min-height: 36px; padding: 3px 8px; }
         .dock-group { gap: 2px; }
-        .dock-pill { width: 34px; height: 38px; border-radius: 10px; }
-        .dock-pill.brand-start { width: 38px; height: 38px; }
+        .dock-pill { width: 26px; height: 26px; border-radius: 8px; }
+        .dock-pill.brand-start { width: 27px; height: 27px; }
+        .start-menu { bottom: 42px; }
         .dock-tray { gap: 7px; padding-inline: 8px; font-size: 10px; }
       }
 
@@ -1115,6 +1202,12 @@
     </style>
   </head>
   <body>
+    <div class="wallpaper-layer" id="wallpaper-current" aria-hidden="true">
+      <img class="wallpaper-foreground" alt="">
+    </div>
+    <div class="wallpaper-layer" id="wallpaper-next" aria-hidden="true">
+      <img class="wallpaper-foreground" alt="">
+    </div>
     <!-- Winter night sky -->
     <div class="sky" aria-hidden="true">
       <div class="stars"></div>
@@ -1285,7 +1378,53 @@
 
               <section class="settings-page" data-settings-panel="customization" hidden>
                 <h2>Customization</h2>
-                <p class="settings-description">Personalize the desktop wallpaper and visual effects.</p>
+                <p class="settings-description">Choose a wallpaper and personalize the desktop. Your selection is saved on this device.</p>
+                <div class="settings-card">
+                  <h3>Wallpapers</h3>
+                  <p>Pick a full-screen background for your desktop. Wallpapers fade smoothly when you switch.</p>
+                  <div class="wallpaper-grid" id="wallpaper-grid" role="group" aria-label="Choose desktop wallpaper">
+                    <button class="wallpaper-option" type="button" data-wallpaper="midnight" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Midnight</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="racing-night" aria-pressed="true">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">F1 night</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="ferrari-redline" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Ferrari redline</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="ski-air" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Ski jump</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="alpine-touring" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Alpine touring</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="monochrome-dunes" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Monochrome dunes</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="street-racer" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Street racer</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="lego-desert-patrol" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">LEGO desert patrol</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="lego-spider-hero" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Lego spider hero</span>
+                    </button>
+                    <button class="wallpaper-option" type="button" data-wallpaper="lego-stormtroopers" aria-pressed="false">
+                      <span class="wallpaper-thumb" aria-hidden="true"></span>
+                      <span class="wallpaper-name">Lego stormtroopers</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="settings-card">
                   <div class="settings-control-row">
                     <label for="setting-accent">Color theme</label>
@@ -1298,14 +1437,14 @@
                   <div class="settings-control-row">
                     <div>
                       <label for="setting-stars">Show stars</label>
-                      <p>Show the subtle star field on the desktop.</p>
+                      <p>Show the subtle star field on the Midnight wallpaper.</p>
                     </div>
                     <input id="setting-stars" type="checkbox">
                   </div>
                   <div class="settings-control-row">
                     <div>
                       <label for="setting-emblem">Show dragon emblem</label>
-                      <p>Show the center emblem on the desktop.</p>
+                      <p>Show the center emblem on the Midnight wallpaper.</p>
                     </div>
                     <input id="setting-emblem" type="checkbox">
                   </div>
@@ -1394,7 +1533,7 @@
                 </div>
                 <div class="settings-card">
                   <h3>Privacy &amp; safety</h3>
-                  <p>Search queries go to the selected provider. Imported files stay in this page session. Local preferences are stored in this browser and can be removed with Restore defaults.</p>
+                  <p>Search queries pass through the selected provider and Valentino's host; direct websites connect from your browser and may block embedded viewing. Valentino does not save browsing history, but this cannot hide your screen or activity from device, network, or hosting administrators. Imported files stay in this page session. Local preferences are stored in this browser and can be removed with Restore defaults.</p>
                 </div>
               </section>
             </div>
@@ -1538,6 +1677,11 @@
       const settingsFileInput = document.querySelector("#settings-file-input");
       const settingsFileList = document.querySelector("#settings-file-list");
       const settingsFilePreview = document.querySelector("#settings-file-preview");
+      const wallpaperGrid = document.querySelector("#wallpaper-grid");
+      const wallpaperLayers = [
+        document.querySelector("#wallpaper-current"),
+        document.querySelector("#wallpaper-next")
+      ];
       const siteIcon = document.querySelector("#site-icon");
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       const settingsNavigation = document.querySelector(".settings-nav");
@@ -1558,12 +1702,25 @@
         showEmblem: true,
         reduceMotion: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
         searchProvider: "Bing",
-        cloak: "valentino"
+        cloak: "valentino",
+        wallpaper: "racing-night"
+      };
+      const wallpaperAssets = {
+        "racing-night": "/wallpapers/racing-night.jpg",
+        "ferrari-redline": "/wallpapers/ferrari-redline.jpg",
+        "ski-air": "/wallpapers/ski-air.jpg",
+        "alpine-touring": "/wallpapers/alpine-touring.jpg",
+        "monochrome-dunes": "/wallpapers/monochrome-dunes.jpg",
+        "street-racer": "/wallpapers/street-racer.jpg",
+        "lego-desert-patrol": "/wallpapers/lego-desert-patrol.jpg",
+        "lego-spider-hero": "/wallpapers/lego-spider-hero.jpg",
+        "lego-stormtroopers": "/wallpapers/lego-stormtroopers.jpg"
       };
       const settingsOptions = {
         accents: ["blue", "violet", "cyan"],
         providers: ["Bing", "DuckDuckGo", "Google", "Brave"],
-        cloaks: ["valentino", "notes", "calendar"]
+        cloaks: ["valentino", "notes", "calendar"],
+        wallpapers: ["midnight", ...Object.keys(wallpaperAssets)]
       };
       const searchTargets = {
         Bing: "https://www.bing.com/search?q=%s",
@@ -1586,6 +1743,7 @@
           if (typeof parsedSettings.reduceMotion === "boolean") settings.reduceMotion = parsedSettings.reduceMotion;
           if (settingsOptions.providers.includes(parsedSettings.searchProvider)) settings.searchProvider = parsedSettings.searchProvider;
           if (settingsOptions.cloaks.includes(parsedSettings.cloak)) settings.cloak = parsedSettings.cloak;
+          if (settingsOptions.wallpapers.includes(parsedSettings.wallpaper)) settings.wallpaper = parsedSettings.wallpaper;
         }
       } catch (error) {
         console.error("Could not load Valentino settings.", error);
@@ -1598,6 +1756,7 @@
       let nextBrowserTabId = 1;
       let browserIsOpen = false;
       let gamesIsOpen = false;
+      let gamesFrameToken = "";
       let appWindowZIndex = 12;
       let transportReady = false;
       let serviceWorkerReady = false;
@@ -1605,6 +1764,8 @@
       let connection;
       let launcherAnimation;
       let launcherAnimationId = 0;
+      let activeWallpaper = null;
+      let wallpaperSwitchTimer;
       const importedFiles = [];
       let nextImportedFileId = 1;
       let activePreviewUrl = "";
@@ -1619,6 +1780,21 @@
         }
       };
 
+      window.addEventListener("message", (event) => {
+        if (event.source !== gamesFrame.contentWindow || !event.data || typeof event.data !== "object") return;
+        const { type, token, url } = event.data;
+        if (type !== "valentino:navigate" || token !== gamesFrameToken || typeof url !== "string") return;
+        let destination;
+        try {
+          destination = new URL(url);
+        } catch {
+          return;
+        }
+        if (destination.protocol !== "http:" && destination.protocol !== "https:") return;
+        openBrowser();
+        void runSearch(destination.href);
+      });
+
       const applyCloak = (cloak) => {
         const presentations = {
           valentino: { title: "Valentino — Desktop", label: "V", color: "#6379d8" },
@@ -1631,15 +1807,57 @@
         siteIcon.href = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
       };
 
-      const applySettings = () => {
+      const applyWallpaper = (wallpaper, animate = false) => {
+        if (!settingsOptions.wallpapers.includes(wallpaper) || wallpaper === activeWallpaper) return;
+        activeWallpaper = wallpaper;
+        window.clearTimeout(wallpaperSwitchTimer);
+        wallpaperGrid.querySelectorAll("[data-wallpaper]").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.wallpaper === wallpaper));
+        });
+
+        const outgoingLayer = wallpaperLayers.find((layer) => layer.classList.contains("visible"));
+        if (wallpaper === "midnight") {
+          wallpaperLayers.forEach((layer) => layer.classList.remove("visible"));
+          const shouldFade = animate && !settings.reduceMotion;
+          if (!shouldFade) document.body.classList.remove("photo-wallpaper");
+          wallpaperSwitchTimer = window.setTimeout(() => {
+            wallpaperLayers.forEach((layer) => layer.querySelector(".wallpaper-foreground").removeAttribute("src"));
+            document.body.classList.remove("photo-wallpaper");
+          }, shouldFade ? 540 : 0);
+          return;
+        }
+
+        const incomingLayer = wallpaperLayers.find((layer) => layer !== outgoingLayer) ?? wallpaperLayers[0];
+        document.body.classList.add("photo-wallpaper");
+        incomingLayer.querySelector(".wallpaper-foreground").src = wallpaperAssets[wallpaper];
+        if (outgoingLayer && animate && !settings.reduceMotion) {
+          void incomingLayer.offsetWidth;
+          incomingLayer.classList.add("visible");
+          outgoingLayer.classList.remove("visible");
+          wallpaperSwitchTimer = window.setTimeout(() => {
+            outgoingLayer.querySelector(".wallpaper-foreground").removeAttribute("src");
+          }, 540);
+        } else {
+          wallpaperLayers.forEach((layer) => layer.classList.remove("visible"));
+          incomingLayer.classList.add("visible");
+          wallpaperLayers.filter((layer) => layer !== incomingLayer).forEach((layer) => {
+            layer.querySelector(".wallpaper-foreground").removeAttribute("src");
+          });
+        }
+      };
+
+      const applySettings = (animateWallpaper = false) => {
         document.body.dataset.accent = settings.accent;
         themeColorMeta.content = { blue: "#05071d", violet: "#09071f", cyan: "#050f1d" }[settings.accent];
         document.body.classList.toggle("hide-stars", !settings.showStars);
         document.body.classList.toggle("hide-emblem", !settings.showEmblem);
         document.documentElement.classList.toggle("reduce-motion", settings.reduceMotion);
+        applyWallpaper(settings.wallpaper, animateWallpaper);
         settingsAccent.value = settings.accent;
         settingsStars.checked = settings.showStars;
         settingsEmblem.checked = settings.showEmblem;
+        settingsStars.disabled = settings.wallpaper !== "midnight";
+        settingsEmblem.disabled = settings.wallpaper !== "midnight";
         settingsReducedMotion.checked = settings.reduceMotion;
         settingsProvider.value = settings.searchProvider;
         settingsCloak.value = settings.cloak;
@@ -1771,16 +1989,19 @@
       const loadScript = (src) => new Promise((resolve, reject) => {
         const s = document.createElement("script");
         s.src = src;
+        s.async = false;
         s.onload = resolve;
         s.onerror = () => reject(new Error(`Unable to load ${src}`));
         document.head.append(s);
       });
 
       const initializeUltraviolet = async () => {
-        await loadScript("/baremux/index.js");
-        await loadScript("/uv/uv.bundle.js");
-        await loadScript("/uv/uv.config.js");
-        await loadScript("/register-sw.js");
+        await Promise.all([
+          loadScript("/baremux/index.js"),
+          loadScript("/uv/uv.bundle.js"),
+          loadScript("/uv/uv.config.js"),
+          loadScript("/register-sw.js")
+        ]);
         if (!window.BareMux?.BareMuxConnection || !window["__uv$config"] || typeof window.registerSW !== "function") {
           throw new Error("Ultraviolet assets are unavailable.");
         }
@@ -1918,7 +2139,10 @@
         bringWindowToFront(gamesWindow);
         gamesIsOpen = true;
         updateBrowserTaskbarState();
-        if (!gamesFrame.hasAttribute("src")) gamesFrame.src = "/games/";
+        if (!gamesFrame.hasAttribute("src")) {
+          gamesFrameToken = crypto.randomUUID();
+          gamesFrame.src = `/games/#${gamesFrameToken}`;
+        }
       };
 
       const closeGames = () => {
@@ -1928,6 +2152,7 @@
         maximizeGamesButton.setAttribute("aria-label", "Maximize Games");
         maximizeGamesButton.title = "Maximize";
         gamesFrame.removeAttribute("src");
+        gamesFrameToken = "";
         gamesIsOpen = false;
         updateBrowserTaskbarState();
       };
@@ -1977,7 +2202,7 @@
           ? query.replace(/^https?:\/\//i, "").split(/[/?#]/, 1)[0].replace(/^www\./i, "")
           : query;
         tab.title = tab.title.slice(0, 30);
-        tab.status = `Connecting to ${selectedProvider}…`;
+        tab.status = isUrl ? `Opening ${tab.title}…` : `Connecting to ${selectedProvider}…`;
         tab.error = "";
         tab.requestId += 1;
         const requestId = tab.requestId;
@@ -1987,36 +2212,66 @@
         showActiveBrowserTab();
         searchMessage.textContent = tab.status;
 
-        if (location.protocol === "file:") {
-          window.open(target, "_blank", "noopener,noreferrer");
-          tab.status = `Opened ${isUrl ? target : selectedProvider} in a new tab.`;
-          if (tab.id === activeBrowserTabId) searchMessage.textContent = tab.status;
-          return;
-        }
         try {
-          if (!uvPromise) {
-            uvPromise = initializeUltraviolet().catch((err) => { uvPromise = undefined; throw err; });
-          }
-          await uvPromise;
-          if (!serviceWorkerReady) {
-            await window.registerSW();
-            serviceWorkerReady = true;
-          }
-          if (!transportReady) {
-            const wispUrl = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
-            await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
-            transportReady = true;
-          }
-          if (!browserTabs.includes(tab) || tab.requestId !== requestId) return;
-          const uvConfig = window["__uv$config"];
           const frame = document.createElement("iframe");
           frame.className = "results-frame";
           frame.title = `Browser tab: ${tab.title}`;
           frame.referrerPolicy = "no-referrer";
           frame.hidden = tab.id !== activeBrowserTabId;
-          frame.src = uvConfig.prefix + uvConfig.encodeUrl(target);
+          if (isUrl) {
+            const parsedTarget = new URL(target);
+            if (parsedTarget.origin !== location.origin) {
+              frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
+            }
+            frame.src = target;
+          } else {
+            if (location.protocol === "file:") {
+              throw new Error("Search requires running Valentino on localhost or HTTPS.");
+            }
+            if (!uvPromise) {
+              uvPromise = initializeUltraviolet().catch((err) => { uvPromise = undefined; throw err; });
+            }
+            await uvPromise;
+            if (!serviceWorkerReady) {
+              await window.registerSW();
+              serviceWorkerReady = true;
+            }
+            if (!transportReady) {
+              const wispUrl = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
+              await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+              transportReady = true;
+            }
+            const uvConfig = window["__uv$config"];
+            frame.src = uvConfig.prefix + uvConfig.encodeUrl(target);
+          }
+          if (!browserTabs.includes(tab) || tab.requestId !== requestId) return;
+          frame.addEventListener("load", () => {
+            try {
+              const childWindow = frame.contentWindow;
+              const childDocument = frame.contentDocument;
+              if (!childWindow || !childDocument) return;
+              childDocument.addEventListener("click", (event) => {
+                const clickedElement = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+                const link = clickedElement?.closest?.("a[href]");
+                if (!link || link.hasAttribute("download")) return;
+                const linkTarget = link.getAttribute("target");
+                if (linkTarget && linkTarget.toLowerCase() !== "_self") {
+                  event.preventDefault();
+                  void runSearch(link.href);
+                }
+              }, true);
+              childWindow.open = (url) => {
+                if (typeof url === "string" && url.trim()) {
+                  void runSearch(new URL(url, childWindow.location.href).href);
+                }
+                return null;
+              };
+            } catch (error) {
+              if (!(error instanceof DOMException) || error.name !== "SecurityError") throw error;
+            }
+          });
           tab.frame = frame;
-          tab.status = `Viewing ${tab.title}`;
+          tab.status = isUrl ? `Opening ${tab.title} inside Valentino…` : `Viewing ${tab.title}`;
           browserStage.append(frame);
           if (tab.id === activeBrowserTabId) showActiveBrowserTab();
         } catch (err) {
@@ -2204,6 +2459,13 @@
         applySettings();
         saveSettings();
       });
+      wallpaperGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-wallpaper]");
+        if (!button || !settingsOptions.wallpapers.includes(button.dataset.wallpaper)) return;
+        settings.wallpaper = button.dataset.wallpaper;
+        applySettings(true);
+        saveSettings();
+      });
       settingsProvider.addEventListener("change", () => {
         if (!settingsOptions.providers.includes(settingsProvider.value)) return;
         settings.searchProvider = settingsProvider.value;
@@ -2282,6 +2544,10 @@
       setInterval(updateClock, 30000);
       window.addEventListener("online", updateNet);
       window.addEventListener("offline", updateNet);
+      window.addEventListener("beforeunload", (event) => {
+        event.preventDefault();
+        event.returnValue = "";
+      });
 
       window.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

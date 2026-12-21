@@ -142,7 +142,7 @@
         </span>
         <div>
           <h1>Games</h1>
-          <p class="intro">Pick a game. It opens directly, without going through Valentino's proxy.</p>
+          <p class="intro">Choose a game to open it in Valentino's browser window. Some sites may block embedded play.</p>
         </div>
       </header>
 
@@ -160,9 +160,9 @@
       <section class="games-grid" id="games-grid" aria-label="Game catalog"></section>
       <div class="more-wrap"><button class="more" id="load-more" type="button" hidden>Show more games</button></div>
       <p class="attribution">
-        Six games are bundled with Valentino. The featured links open at their publishers.
+        Six games are bundled with Valentino. Featured games load from their publishers.
         The UGS catalog and game files are provided by
-        <a href="https://github.com/bubbls/ugs-singlefile" target="_blank" rel="noopener noreferrer">bubbls/ugs-singlefile</a>.
+        <a href="https://github.com/bubbls/ugs-singlefile">bubbls/ugs-singlefile</a>.
       </p>
     </main>
 
@@ -233,7 +233,14 @@
         ["Bad Ice Cream", "https://www.crazygames.com/game/bad-ice-cream"],
         ["Happy Wheels", "https://www.totaljerkface.com/happy_wheels.tjf"],
         ["Minecraft Classic", "https://classic.minecraft.net/"],
-        ["Roblox", "https://www.roblox.com/discover"]
+        ["Roblox", "https://www.roblox.com/discover"],
+        ["Bloxd.io", "https://bloxd.io/"],
+        ["Venge.io", "https://venge.io/"],
+        ["Geometry Dash", "https://www.crazygames.com/game/geometry-dash"],
+        ["Drift Hunters", "https://www.crazygames.com/game/drift-hunters"],
+        ["Monkey Mart", "https://poki.com/en/g/monkey-mart"],
+        ["8 Ball Pool", "https://www.miniclip.com/games/8-ball-pool-multiplayer/en/"],
+        ["Stickman Climb 2", "https://poki.com/en/g/stickman-climb-2"]
       ].map(([name, url]) => ({ name, url, source: "Publisher", kind: "featured" }));
 
       const searchInput = document.querySelector("#game-search");
@@ -241,6 +248,7 @@
       const summary = document.querySelector("#game-summary");
       const grid = document.querySelector("#games-grid");
       const moreButton = document.querySelector("#load-more");
+      const navigationToken = decodeURIComponent(location.hash.slice(1));
       let games = [...builtGames, ...featuredGames];
       let visibleCount = PAGE_SIZE;
 
@@ -356,6 +364,17 @@
       moreButton.addEventListener("click", () => {
         visibleCount += PAGE_SIZE;
         renderGames();
+      });
+      document.addEventListener("click", (event) => {
+        if (!navigationToken || !(event.target instanceof Element)) return;
+        const link = event.target.closest("a[href]");
+        if (!link || link.hasAttribute("download")) return;
+        event.preventDefault();
+        window.parent.postMessage({
+          type: "valentino:navigate",
+          token: navigationToken,
+          url: link.href
+        }, "*");
       });
 
       renderGames();
